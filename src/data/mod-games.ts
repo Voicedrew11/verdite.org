@@ -27,7 +27,7 @@ export const modGames: ModGame[] = [
       { system: "Windows", path: "%APPDATA%\\holyland\\mods\\" },
       { system: "Linux", path: "~/.local/share/holyland/mods/" },
     ],
-    turn_on: "Start Holyland and turn the mod on in the player menu's Mods page. Mods with code start switched off. Changes take effect at the next start.",
+    turn_on: "Open the player menu's Mods page in Holyland and turn the mod on. Mods with code are off by default. Restart the game to apply changes.",
   },
 ];
 

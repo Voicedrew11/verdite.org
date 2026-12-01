@@ -28,93 +28,88 @@ const needed = mod.requires.map((id) => ({ id, mod: listing.mods.find((m) => m.g
 const shots = (await Promise.all(mod.screenshots.map(async (s) => ({ ...s, image: await screenshotImage(s.url, 1280) }))))
   .filter((s) => s.image !== null);
 const megabytes = (mod.download.size_bytes / (1024 * 1024)).toFixed(mod.download.size_bytes < 10 * 1024 * 1024 ? 1 : 0);
-const released = mod.published ? new Date(mod.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
+const released = mod.published ? new Date(mod.published).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "";
 const repoUrl = `https://github.com/${mod.repo}`;
 const downloads = modDownloads(mod);
 ---
 <Base title={`${mod.name} for ${game.name}`} description={mod.summary} theme={game.theme}>
-  <section class="page-head">
-    <div class="container">
-      <a class="back-link" href={`/mods/${mod.game}/`}>← {game.name} mods</a>
-      <h1>{mod.name}</h1>
-      <p class="lede">{mod.summary}</p>
-      <p class="mod-meta">by <a href={`https://github.com/${mod.owner}`}>{mod.owner}</a> · {mod.version}{released && ` · ${released}`}{mod.tags.map((t) => <span class="pill">{t}</span>)}</p>
-      <div class="actions">
+  <section class="mod-page">
+    <div class="container mod-layout">
+      <header class="mod-head">
+        <a class="back-link" href={`/mods/${mod.game}/`}>← {game.name} mods</a>
+        <h1>{mod.name}</h1>
+        <p class="lede">{mod.summary}</p>
+        <p class="mod-meta">by <a href={`https://github.com/${mod.owner}`}>{mod.owner}</a>{mod.tags.map((t) => <span class="pill">{t}</span>)}</p>
+        {mod.hasCode && (
+          <p class="notice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16.5v.5" /></svg>
+            <span><strong>Contains code.</strong> It runs with the same access to your computer as {game.name}. Only install it if you trust {mod.owner}. The package is checked, the code is not.</span>
+          </p>
+        )}
+      </header>
+
+      <aside class="mod-download">
         <a class="btn btn-primary" href={mod.download.url}><DownloadIcon />Download <span class="file-size">{megabytes} MB</span></a>
-        <a class="btn btn-ghost" href={repoUrl}><GitHubIcon />Source</a>
-      </div>
-      {mod.hasCode && (
-        <p class="notice">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16.5v.5" /></svg>
-          <span><strong>Contains code.</strong> This mod runs its own program inside {game.name}, with the same access to your computer as the game. Install it only if you trust {mod.owner}. We check how a mod is packaged, not what its code does.</span>
-        </p>
-      )}
-    </div>
-  </section>
+        <a class="btn btn-ghost" href={repoUrl} title={mod.repo}><GitHubIcon />Source</a>
+        <dl class="mod-facts">
+          <div><dt>Version</dt><dd><a href={mod.releaseUrl}>{mod.version}</a>{released && <span class="mod-fact-sub">{released}</span>}</dd></div>
+          <div><dt>Downloads</dt><dd>{downloads.total.toLocaleString("en-US")}<span class="mod-fact-sub">{downloads.recent.toLocaleString("en-US")} in last 30 days</span></dd></div>
+          <div><dt>Contains code</dt><dd>{mod.hasCode ? "Yes" : "No"}</dd></div>
+          <div><dt>Mod ID</dt><dd><code>{mod.game_mod_id}</code></dd></div>
+          <div><dt>File</dt><dd>{mod.download.name}</dd></div>
+        </dl>
+        <details class="mod-hash">
+          <summary>SHA-256</summary>
+          <code>{mod.download.sha256}</code>
+        </details>
+      </aside>
 
-  {shots.length > 0 && (
-    <section class="section-tight">
-      <div class="container mod-gallery">
-        {shots.map((s) => (
-          <figure>
-            <a href={s.url}><img src={s.image!.src} width={s.image!.width} height={s.image!.height} alt={s.caption || `${mod.name} screenshot`} loading="lazy" decoding="async" /></a>
-            {s.caption && <figcaption>{s.caption}</figcaption>}
-          </figure>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="section-tight">
-    <div class="container mod-columns">
-      <div class="mod-main">
-        {mod.about.length > 0 && (
-          <div class="prose">
-            <h2>About</h2>
-            {mod.about.map((p) => <p>{p}</p>)}
+      <div class="mod-body">
+        {shots.length > 0 && (
+          <div class="mod-gallery">
+            {shots.map((s, i) => (
+              <figure class={i === 0 ? "mod-shot-lead" : undefined}>
+                <a href={s.url}><img src={s.image!.src} width={s.image!.width} height={s.image!.height} alt={s.caption || `${mod.name} screenshot`} loading={i === 0 ? "eager" : "lazy"} decoding="async" /></a>
+                {s.caption && <figcaption>{s.caption}</figcaption>}
+              </figure>
+            ))}
           </div>
         )}
 
-        <div class="prose">
+        {mod.about.length > 0 && (
+          <section class="mod-section prose">
+            <h2>About</h2>
+            {mod.about.map((p) => <p>{p}</p>)}
+          </section>
+        )}
+
+        <section class="mod-section prose">
           <h2>Install</h2>
           <ol>
             <li>You need <a href={gamePath(game)}>{game.name}</a>.</li>
             {needed.length > 0 && (
-              <li>Install the mods it needs first: {needed.map((n, i) => <>{i > 0 && ", "}{n.mod ? <a href={modPath(n.mod)}>{n.mod.name}</a> : <code>{n.id}</code>}</>)}.</li>
+              <li>Install these first: {needed.map((n, i) => <>{i > 0 && ", "}{n.mod ? <a href={modPath(n.mod)}>{n.mod.name}</a> : <code>{n.id}</code>}</>)}.</li>
             )}
             <li>
               {mod.download.install_as === "zip"
-                ? <>Download <code>{mod.download.name}</code> and put it in the mods folder as it is, without unzipping it:</>
-                : <>Download <code>{mod.download.name}</code> and unzip it into the mods folder, so the folder <code>{mod.download.folder}</code> sits inside it:</>}
+                ? <>Put <code>{mod.download.name}</code> in the mods folder. Don't unzip it.</>
+                : <>Unzip <code>{mod.download.name}</code> into the mods folder. You should end up with a <code>{mod.download.folder}</code> folder inside it.</>}
               <ul>{install.folders.map((f) => <li>{f.system}: <code>{f.path}</code></li>)}</ul>
             </li>
             <li>{install.turn_on}</li>
           </ol>
-        </div>
+        </section>
 
         {(mod.settings.length > 0 || mod.keys.length > 0) && (
-          <div class="prose">
+          <section class="mod-section prose">
             <h2>Settings and keys</h2>
-            <ul>
-              {mod.settings.map((s) => <li><strong>{s.label}</strong>{s.help && `: ${s.help}`}</li>)}
-              {mod.keys.map((k) => <li><strong>{k.label}</strong>{k.default_key && <> (key <code>{k.default_key}</code>)</>}</li>)}
-            </ul>
-          </div>
+            <dl class="mod-options">
+              {mod.keys.map((k) => <div><dt>{k.default_key ? <kbd>{k.default_key}</kbd> : "No key"}</dt><dd><strong>{k.label}</strong></dd></div>)}
+              {mod.settings.map((s) => <div><dt>Setting</dt><dd><strong>{s.label}</strong>{s.help && <span>{s.help}</span>}</dd></div>)}
+            </dl>
+          </section>
         )}
       </div>
-
-      <aside class="mod-facts">
-        <h2>Details</h2>
-        <dl>
-          <dt>Version</dt><dd><a href={mod.releaseUrl}>{mod.version}</a></dd>
-          <dt>Downloads</dt><dd>{downloads.total.toLocaleString("en-US")} ({downloads.recent.toLocaleString("en-US")} in the last 30 days)</dd>
-          <dt>File</dt><dd>{mod.download.name}</dd>
-          <dt>SHA-256</dt><dd class="mod-hash">{mod.download.sha256}</dd>
-          <dt>Code</dt><dd>{mod.hasCode ? "Yes" : "No, data only"}</dd>
-          <dt>In-game id</dt><dd>{mod.game_mod_id}</dd>
-          <dt>Source</dt><dd><a href={repoUrl}>{mod.repo}</a></dd>
-        </dl>
-      </aside>
     </div>
   </section>
 </Base>
