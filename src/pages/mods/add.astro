@@ -22,6 +22,10 @@ const example = `{
     }
   ]
 }`;
+
+// What a modder pastes into an AI coding assistant; the instructions themselves are docs/LIST-A-MOD.md.
+const aiGuide = "https://github.com/Voicedrew11/verdite.org/blob/main/docs/LIST-A-MOD.md";
+const aiPrompt = `Read ${aiGuide} and follow it to list the mod in this repo on verdite.org.`;
 ---
 <Base title="List your mod" description="How to give your mod a page on verdite.org from its GitHub repo.">
   <section class="page-head">
@@ -34,6 +38,11 @@ const example = `{
 
   <section class="section-tight">
     <div class="container"><div class="prose">
+      <h2>Let an AI set it up</h2>
+      <p>Paste this into Claude, ChatGPT or another coding assistant that can see your repo. It does steps 1 and 2 below, following <a href={aiGuide}>our guide for assistants</a>. You still connect the repo yourself.</p>
+      <pre id="ai-prompt"><code>{aiPrompt}</code></pre>
+      <p><button class="btn btn-ghost" type="button" id="copy-ai-prompt">Copy</button></p>
+
       <h2>1. Describe it</h2>
       <p>Add <code>verdite-mods.json</code> to the root of your repo's default branch. One repo can list several mods.</p>
       <pre><code>{example}</code></pre>
@@ -59,3 +68,17 @@ const example = `{
     </div></div>
   </section>
 </Base>
+
+<script>
+  const button = document.getElementById("copy-ai-prompt");
+  const prompt = document.getElementById("ai-prompt");
+  button?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt?.textContent ?? "");
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Select the text above to copy it";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 2000);
+  });
+</script>
