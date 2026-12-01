@@ -31,6 +31,7 @@ const megabytes = (mod.download.size_bytes / (1024 * 1024)).toFixed(mod.download
 const released = mod.published ? new Date(mod.published).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "";
 const repoUrl = `https://github.com/${mod.repo}`;
 const downloads = modDownloads(mod);
+const installLink = install.link_scheme ? `${install.link_scheme}://install/${mod.id}` : null;
 ---
 <Base title={`${mod.name} for ${game.name}`} description={mod.summary} theme={game.theme}>
   <section class="mod-page">
@@ -49,8 +50,21 @@ const downloads = modDownloads(mod);
       </header>
 
       <aside class="mod-download">
-        <a class="btn btn-primary" href={mod.download.url}><DownloadIcon />Download <span class="file-size">{megabytes} MB</span></a>
-        <a class="btn btn-ghost" href={repoUrl} title={mod.repo}><GitHubIcon />Source</a>
+        {installLink ? (
+          <>
+            <a class="btn btn-primary" href={installLink}><DownloadIcon />Install</a>
+            <p class="mod-install-note">Opens the {game.name} launcher</p>
+            <div class="mod-download-row">
+              <a class="btn btn-ghost" href={mod.download.url}><DownloadIcon />Zip <span class="file-size">{megabytes} MB</span></a>
+              <a class="btn btn-ghost" href={repoUrl} title={mod.repo}><GitHubIcon />Source</a>
+            </div>
+          </>
+        ) : (
+          <>
+            <a class="btn btn-primary" href={mod.download.url}><DownloadIcon />Download <span class="file-size">{megabytes} MB</span></a>
+            <a class="btn btn-ghost" href={repoUrl} title={mod.repo}><GitHubIcon />Source</a>
+          </>
+        )}
         <dl class="mod-facts">
           <div><dt>Version</dt><dd><a href={mod.releaseUrl}>{mod.version}</a>{released && <span class="mod-fact-sub">{released}</span>}</dd></div>
           <div><dt>Downloads</dt><dd>{downloads.total.toLocaleString("en-US")}<span class="mod-fact-sub">{downloads.recent.toLocaleString("en-US")} in last 30 days</span></dd></div>
@@ -85,6 +99,7 @@ const downloads = modDownloads(mod);
 
         <section class="mod-section prose">
           <h2>Install</h2>
+          {installLink && <p>Click <strong>Install</strong> to install it with the {game.name} launcher. To install it by hand:</p>}
           <ol>
             <li>You need <a href={gamePath(game)}>{game.name}</a>.</li>
             {needed.length > 0 && (

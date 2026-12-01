@@ -10,6 +10,9 @@ import { formats } from "./formats/index.ts";
 import { assembleListing, NOT_SEEN, type RepoReport, type Rules } from "./listing.ts";
 import { matchesPattern, parseManifest, repoPath } from "./manifest.ts";
 import { newestDownload } from "./sync.ts";
+import { publicKeyHex, signEntries } from "./sign.ts";
+import { generateKeyPairSync, verify } from "node:crypto";
+import { modEntryText } from "../../src/data/mod-entry.ts";
 
 const GAMES = ["holyland"];
 
@@ -181,4 +184,20 @@ test("downloads: one entry a day, and only the last 31 days kept", () => {
   assert.equal(stats.days.length, DAYS_KEPT);
   assert.equal(stats.days.at(-1)?.totals.k, 99);
   assert.equal(stats.days[0]?.date, "2026-01-10");
+});
+
+test("sign: each entry is signed over its exact text, and signs the same again", () => {
+  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+  const mods = [mod("alice/a", "one"), mod("alice/a", "two")];
+  const signed = signEntries(mods, privateKey);
+  assert.deepEqual(Object.keys(signed), ["holyland/one", "holyland/two"]);
+  const one = signed["holyland/one"]!;
+  assert.equal(one.text, modEntryText(mods[0]!));
+  assert.match(one.signature, /^[0-9a-f]{128}$/);
+  assert.ok(verify(null, Buffer.from(one.text, "utf8"), publicKey, Buffer.from(one.signature, "hex")));
+  assert.deepEqual(signEntries(mods, privateKey), signed);
+  // A launcher holds only the 32-byte public key: rebuild it from the hex as Holyland's release_sign.sh does.
+  const der = Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(publicKeyHex(privateKey), "hex")]);
+  const rebuilt = { key: der, format: "der" as const, type: "spki" as const };
+  assert.ok(verify(null, Buffer.from(one.text, "utf8"), rebuilt, Buffer.from(one.signature, "hex")));
 });

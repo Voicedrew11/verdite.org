@@ -17,6 +17,8 @@ export interface ModGame {
   folders: { system: string; path: string }[];
   /** The last install step: how the player turns a mod on. */
   turn_on: string;
+  /** The launcher's link scheme, when it installs from a mod's page: `<scheme>://install/<id>` (docs/MODS.md). */
+  link_scheme?: string;
 }
 
 export const modGames: ModGame[] = [
@@ -28,6 +30,7 @@ export const modGames: ModGame[] = [
       { system: "Linux", path: "~/.local/share/holyland/mods/" },
     ],
     turn_on: "Open the player menu's Mods page in Holyland and turn the mod on. Mods with code are off by default. Restart the game to apply changes.",
+    link_scheme: "holyland",
   },
 ];
 

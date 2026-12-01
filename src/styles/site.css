@@ -730,6 +730,9 @@ body[data-theme] main, body[data-theme] .footer { position: relative; z-index: 1
 
 .mod-download { grid-area: aside; position: sticky; top: calc(var(--nav-h) + 1.5rem); display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .mod-download .btn { width: 100%; }
+.mod-install-note { margin-top: -0.2rem; color: var(--faint); font-size: 0.78rem; text-align: center; }
+.mod-download-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.mod-download-row .btn { padding-inline: 0.5rem; }
 .mod-facts { margin: 0.6rem 0 0; display: flex; flex-direction: column; }
 .mod-facts > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); font-size: 0.88rem; }
 .mod-facts dt { color: var(--muted); }

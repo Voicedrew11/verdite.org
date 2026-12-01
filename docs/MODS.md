@@ -16,7 +16,8 @@ our own: GitHub runs the sync and Cloudflare serves the static pages, both on fr
    the packing, reads the game's own `mod.json` and says whether it holds code.
 4. The result goes in `src/data/mods.generated.json`. When it changed, the workflow commits it, and the push makes
    Cloudflare rebuild the site: `/mods/`, `/mods/<game>/` (search, tags, sort), `/mods/<game>/<id>/`,
-   `/mods/status/`, and the launcher feeds `/mods.json` and `/mods/<game>/mods.json`. The schema modders' editors
+   `/mods/status/`, the launcher feeds `/mods.json` and `/mods/<game>/mods.json`, and each mod's signed
+   `entry.json` (below). The schema modders' editors
    use, `/schema/verdite-mods-1.json`, is built from the same limits and game list the sync checks with.
    Screenshots are fetched from the modder's repo at the pinned commit and resized during the build.
 
@@ -55,6 +56,33 @@ to `src/data/mod-downloads.json` (31 days kept). "Most popular" sorts by the cha
 about the last 30 days. Mod pages show the all-time total too. GitHub counts every download, including automated
 ones and re-downloads; it's the same number GitHub shows on the release.
 
+## Installing from a mod's page
+
+A port whose launcher installs mods has a `link_scheme` in `mod-games.ts` (Holyland: `holyland`). Its mod pages
+then show **Install**, a link to `<scheme>://install/<id>`, with the zip as a second button and the by-hand steps
+kept. The launcher, given that link:
+
+1. fetches `https://verdite.org/mods/<game>/<id>/entry.json` (the mod's entry, the same fields as the feeds'
+   entries: `src/data/mod-entry.ts`) and `entry.json.sig`;
+2. checks the signature against the mod list key compiled into it: Ed25519 over entry.json's exact bytes, written
+   as 128 hex digits and a line end, as Holyland's own release signatures (`tools/release_sign.sh` there);
+3. checks `game` is its own, downloads `download.url`, checks its size and `sha256`, and installs it as a dropped
+   package is installed (the page saying what it is and whether it holds code, then Install or Cancel).
+
+The signing is `tools/mod-sync/sign.ts`, run by `mod-sync.yml` after the sync; the signatures are kept in
+`src/data/mod-entries.signed.json`. Ed25519 signs the same entry the same way, so an unchanged listing commits
+nothing. An entry changed since the last signing is served unsigned, never with an old signature, so a launcher
+refuses it until the next run (at most 30 minutes). Without the key the step only warns.
+
+The mod list key is its own key, not Holyland's release key: it vouches for the listing, not for a Holyland
+release. To make it (once):
+
+    openssl genpkey -algorithm ed25519 -out mod-list-key.pem
+    MOD_LIST_SIGNING_KEY="$(cat mod-list-key.pem)" node tools/mod-sync/sign.ts public-key   # 64 hex digits
+
+Add the whole `.pem` as the `MOD_LIST_SIGNING_KEY` secret in this repo, give the 64 hex digits to each launcher, and
+keep the `.pem` offline. A new key means new launchers: ones built before it refuse every entry.
+
 ## Approving and hiding (src/data/mod-rules.json)
 
 - `approved_owners`: GitHub accounts whose mods are listed. The sync opens an issue labelled `mod-approval` for each
@@ -75,7 +103,7 @@ On GitHub: Settings → Developer settings → GitHub Apps → New GitHub App, o
 - Where can it be installed: **Any account**
 
 Then generate a private key, and in this repo's Settings → Secrets and variables → Actions add `MOD_APP_ID` (the
-app's ID) and `MOD_APP_KEY` (the whole `.pem` file).
+app's ID) and `MOD_APP_KEY` (the whole `.pem` file). For install links, also `MOD_LIST_SIGNING_KEY` (above).
 
 ## Working on it
 
