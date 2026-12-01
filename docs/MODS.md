@@ -90,6 +90,10 @@ release. To make it (once):
 Add the whole `.pem` as the `MOD_LIST_SIGNING_KEY` secret in this repo, give the 64 hex digits to each launcher, and
 keep the `.pem` offline. A new key means new launchers: ones built before it refuse every entry.
 
+The current key's public half (made 2026-11-30):
+
+    28e42a4cdc831779bdd298305d95bdb9e6bed99fe0b3177ea15e4d2609328e67
+
 ## Approving and hiding (src/data/mod-rules.json)
 
 - `approved_owners`: GitHub accounts whose mods are listed. The sync opens an issue labelled `mod-approval` for each
