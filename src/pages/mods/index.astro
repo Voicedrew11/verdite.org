@@ -1,7 +1,8 @@
 ---
 // Mods: a sidebar of ports (open ones first, then those not yet open for
-// mods), beside the newest releases across all ports as compact rows.
-// Each port's full list is /mods/<game>/.
+// mods), beside a feed of mods across all ports as compact rows that takes
+// turns between the newest releases and the most downloaded, the cards coming
+// in one by one. Each port's full list is /mods/<game>/.
 import Base from "../../layouts/Base.astro";
 import ModCard from "../../components/ModCard.astro";
 import PortIcon from "../../components/PortIcon.astro";
@@ -9,9 +10,20 @@ import { listing, modsForGame } from "../../data/mods";
 import { games, gameSlug } from "../../data/games";
 import { modGame } from "../../data/mod-games";
 import { modPort } from "../../data/mod-ports";
+import { modDownloads } from "../../data/mod-downloads";
 
-const RECENT = 12;
-const recent = [...listing.mods].sort((a, b) => b.published.localeCompare(a.published)).slice(0, RECENT);
+const FEED_SIZE = 12;
+const recent = [...listing.mods].sort((a, b) => b.published.localeCompare(a.published)).slice(0, FEED_SIZE);
+function byPopularity(a: (typeof listing.mods)[number], b: (typeof listing.mods)[number]): number {
+  const da = modDownloads(a);
+  const db = modDownloads(b);
+  return db.recent - da.recent || db.total - da.total || b.published.localeCompare(a.published);
+}
+const popular = [...listing.mods].sort(byPopularity).slice(0, FEED_SIZE);
+const feeds = [
+  { title: "Recently updated", mods: recent },
+  { title: "Most popular", mods: popular },
+];
 const openGames = games.filter((g) => modGame(gameSlug(g)) !== undefined);
 const soonGames = games.filter((g) => modGame(gameSlug(g)) === undefined);
 
@@ -65,13 +77,78 @@ function countLabel(count: number): string {
       </aside>
 
       <div class="mods-main">
-        <h2 class="mods-section-title">Recently updated</h2>
         {recent.length === 0 ? (
-          <p class="muted-text">No mods yet. <a href="/mods/add/">List a mod</a></p>
+          <>
+            <h2 class="mods-section-title">Recently updated</h2>
+            <p class="muted-text">No mods yet. <a href="/mods/add/">List a mod</a></p>
+          </>
         ) : (
-          <div class="mod-rows">{recent.map((mod) => <ModCard mod={mod} portName={modPort(mod.game).game.name} />)}</div>
+          <div class="mod-feed" data-mod-feed>
+            <h2 class="mods-section-title" data-feed-title>{feeds[0].title}</h2>
+            {feeds.map((feed, index) => (
+              <div class="mod-rows" data-feed-list data-title={feed.title} hidden={index > 0}>
+                {feed.mods.map((mod) => <ModCard mod={mod} portName={modPort(mod.game).game.name} />)}
+              </div>
+            ))}
+            {/* Before first paint, so the first list's cards start hidden rather than flashing. */}
+            <script is:inline>
+              (function () {
+                var feed = document.currentScript.parentElement;
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                feed.querySelectorAll("[data-feed-list]").forEach(function (list) {
+                  Array.prototype.forEach.call(list.children, function (card, i) { card.style.setProperty("--i", i); });
+                });
+                feed.querySelector("[data-feed-list]").classList.add("is-entering");
+              })();
+            </script>
+          </div>
         )}
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  // Takes turns between the feeds: the shown list's cards leave top to bottom,
+  // the title swaps, and the next list's cards come in one by one. Waits while
+  // the pointer or keyboard focus is on the feed, and stays put for reduced motion.
+  const SHOW_MS = 9000;
+  const LEAVE_MS = 750; // last card's delay (11 × 35ms) plus its 340ms exit, rounded up
+
+  const feed = document.querySelector<HTMLElement>("[data-mod-feed]");
+  const title = feed?.querySelector<HTMLElement>("[data-feed-title]");
+  const lists = feed ? [...feed.querySelectorAll<HTMLElement>("[data-feed-list]")] : [];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (feed && title && lists.length > 1 && !reduceMotion) {
+    let shown = 0;
+    let held = false;
+    feed.addEventListener("pointerenter", () => (held = true));
+    feed.addEventListener("pointerleave", () => (held = false));
+    feed.addEventListener("focusin", () => (held = true));
+    feed.addEventListener("focusout", () => (held = feed.matches(":focus-within")));
+
+    const showNext = () => {
+      if (held || document.hidden) {
+        setTimeout(showNext, 1000);
+        return;
+      }
+      const leaving = lists[shown];
+      shown = (shown + 1) % lists.length;
+      const entering = lists[shown];
+      leaving.classList.remove("is-entering");
+      leaving.classList.add("is-leaving");
+      title.classList.add("is-leaving");
+      setTimeout(() => {
+        leaving.hidden = true;
+        leaving.classList.remove("is-leaving");
+        title.textContent = entering.dataset.title ?? "";
+        title.classList.remove("is-leaving");
+        entering.hidden = false;
+        entering.classList.add("is-entering");
+        setTimeout(showNext, SHOW_MS);
+      }, LEAVE_MS);
+    };
+    setTimeout(showNext, SHOW_MS);
+  }
+</script>
