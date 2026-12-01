@@ -737,12 +737,27 @@ body[data-theme] main, body[data-theme] .footer { position: relative; z-index: 1
 .mod-hash { font: 400 0.75rem var(--mono); color: var(--muted); }
 @media (max-width: 52rem) { .mod-columns { grid-template-columns: 1fr; } }
 
+.status-filter { margin-bottom: 1.25rem; }
+.status-filter .chip { cursor: pointer; font-family: inherit; }
+.status-filter .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.status-filter .chip-warn[aria-pressed="false"] { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.status-count { font-variant-numeric: tabular-nums; opacity: 0.75; }
+
 .mod-status-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-.mod-status { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); }
+.mod-status { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.mod-status[hidden] { display: none; }
+.mod-status[data-state="problems"] { border-left: 3px solid var(--warn); }
 .mod-status:target { border-color: var(--accent); }
 .mod-status-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; font-weight: 600; }
-.mod-status-mods { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
-.mod-status-problems { margin: 0.5rem 0 0; padding-left: 1.2rem; color: #ecdcb6; font-size: 0.9rem; }
+.mod-status-repo { min-width: 0; overflow-wrap: anywhere; }
+.status-pill { font-family: var(--sans); font-weight: 600; }
+.status-pill-accent { border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); color: var(--accent); }
+.status-pill-warn { border-color: color-mix(in srgb, var(--warn) 35%, transparent); background: color-mix(in srgb, var(--warn) 6%, transparent); color: var(--warn); }
+.mod-status-mods { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.mod-status-issues { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius-small); background: color-mix(in srgb, var(--warn) 5%, transparent); }
+.mod-status-issues-title { color: var(--warn); font-size: 0.8rem; font-weight: 600; }
+.mod-status-issues ul { margin: 0.35rem 0 0; padding-left: 1.2rem; color: #ecdcb6; font-size: 0.9rem; overflow-wrap: anywhere; }
+.mod-status-note { margin-top: 0.5rem; color: var(--faint); font-size: 0.85rem; }
 
 .prose pre { overflow-x: auto; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface-2); font-size: 0.85rem; line-height: 1.5; }
 .prose pre code { padding: 0; border: 0; background: none; }

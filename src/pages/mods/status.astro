@@ -1,40 +1,146 @@
 ---
 // Every connected repo and what the last mod sync made of it, so modders can
-// see why a mod isn't listed without asking.
+// see why a mod isn't listed without asking. Repos that need something done
+// come first. All rows are in the page; the script filters by state and
+// search and shows them 50 at a time, so the page works without it and stays
+// usable at a few thousand repos. A link to #owner--name always shows its row.
 import Base from "../../layouts/Base.astro";
-import { listing } from "../../data/mods";
+import { listing, modPath, type RepoStatus } from "../../data/mods";
+import { site } from "../../data/site";
 
-const stateText: Record<string, string> = {
-  listed: "Listed",
-  "awaiting-approval": "Waiting for approval",
-  hidden: "Hidden by Verdite",
-  problems: "Not listed",
-};
-const updated = new Date(listing.updated).toUTCString();
+type State = RepoStatus["state"];
+
+/** One entry per state, in the order the page lists them. A new state is a new entry. */
+const states: { state: State; label: string; tone: "warn" | "accent" | "plain"; note: string; help?: { text: string; href: string } }[] = [
+  { state: "problems", label: "Not listed", tone: "warn", note: "Rechecked within 30 minutes of a push." },
+  { state: "awaiting-approval", label: "Waiting for approval", tone: "plain", note: "First mod from each author needs approval. Later releases are listed automatically." },
+  { state: "hidden", label: "Hidden by Verdite", tone: "plain", note: "Removed from the site.", help: { text: "Ask on Discord", href: site.discord } },
+  { state: "listed", label: "Listed", tone: "accent", note: "" },
+];
+const stateInfo = new Map(states.map((s) => [s.state, s]));
+const rank = (s: State) => states.findIndex((x) => x.state === s);
+
+const repos = [...listing.repos].sort((a, b) => rank(a.state) - rank(b.state) || a.repo.localeCompare(b.repo));
+const counts = states.map((s) => ({ ...s, count: repos.filter((r) => r.state === s.state).length })).filter((s) => s.count > 0);
+
+// Listed mods link to their pages; the rest are just ids.
+const listedPaths = new Map(listing.mods.map((m) => [`${m.repo}/${m.id}`, modPath(m)]));
+
+const updated = new Date(listing.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 ---
-<Base title="Mod status" description="Each repo connected to verdite.org and what the mod sync found in it.">
+<Base title="Mod status" description="Listing status of each repo connected to verdite.org mods.">
   <section class="page-head">
     <div class="container">
       <a class="back-link" href="/mods/">← Mods</a>
       <h1>Mod status</h1>
-      <p class="lede">Each connected repo and what we found in it. Last changed {updated}.</p>
+      <p class="muted-text">Updated {updated} · Checked every 30 minutes</p>
     </div>
   </section>
   <section class="section-tight">
     <div class="container">
-      {listing.repos.length === 0 && <p class="muted-text">No repos are connected yet.</p>}
-      <ul class="mod-status-list">
-        {listing.repos.map((r) => (
-          <li class="mod-status" id={r.repo.replace("/", "--")}>
-            <div class="mod-status-head">
-              <a href={`https://github.com/${r.repo}`}>{r.repo}</a>
-              <span class:list={["pill", r.state === "listed" && "pill-accent"]}>{stateText[r.state]}</span>
-            </div>
-            {r.mods.length > 0 && <p class="mod-status-mods">Mods: {r.mods.join(", ")}</p>}
-            {r.problems.length + r.conflicts.length > 0 && <ul class="mod-status-problems">{[...r.problems, ...r.conflicts].map((p) => <li>{p}</li>)}</ul>}
-          </li>
-        ))}
-      </ul>
+      {repos.length === 0 ? (
+        <p class="muted-text">No repos connected yet. <a href="/mods/add/">Add a mod</a></p>
+      ) : (
+        <div data-status-list>
+          <div class="mod-tools">
+            <input class="mod-search" type="search" placeholder="Search repos and mods" aria-label="Search repos and mods" data-search />
+          </div>
+          <div class="chip-row status-filter" role="group" aria-label="Filter by status">
+            <button type="button" class="chip" aria-pressed="true" data-filter="">All <span class="status-count">{repos.length}</span></button>
+            {counts.map((s) => (
+              <button type="button" class:list={["chip", `chip-${s.tone}`]} aria-pressed="false" data-filter={s.state}>{s.label} <span class="status-count">{s.count}</span></button>
+            ))}
+          </div>
+          <ul class="mod-status-list" data-rows>
+            {repos.map((r) => {
+              const info = stateInfo.get(r.state)!;
+              const issues = [...r.problems, ...r.conflicts];
+              return (
+                <li class="mod-status" id={r.repo.replace("/", "--")} data-state={r.state} data-search={[r.repo, ...r.mods].join(" ").toLowerCase()}>
+                  <div class="mod-status-head">
+                    <a class="mod-status-repo" href={`https://github.com/${r.repo}`}>{r.repo}</a>
+                    <span class:list={["pill", "status-pill", `status-pill-${info.tone}`]}>{info.label}</span>
+                  </div>
+                  {r.mods.length > 0 && (
+                    <p class="mod-status-mods">
+                      {r.mods.length === 1 ? "Mod" : `${r.mods.length} mods`}:{" "}
+                      {r.mods.map((id, i) => {
+                        const path = listedPaths.get(`${r.repo}/${id}`);
+                        return <>{i > 0 && ", "}{path ? <a href={path}>{id}</a> : <code>{id}</code>}</>;
+                      })}
+                    </p>
+                  )}
+                  {issues.length > 0 && (
+                    <div class="mod-status-issues">
+                      <p class="mod-status-issues-title">{issues.length === 1 ? "1 problem" : `${issues.length} problems`}</p>
+                      <ul>{issues.map((p) => <li>{p}</li>)}</ul>
+                    </div>
+                  )}
+                  {info.note && <p class="mod-status-note">{info.note}{info.help && <> <a href={info.help.href}>{info.help.text}</a></>}</p>}
+                </li>
+              );
+            })}
+          </ul>
+          <p class="muted-text" data-none hidden>No repos found. New repos show up within 30 minutes.</p>
+          <div class="center-row" data-more-row hidden><button type="button" class="btn btn-ghost" data-more>Show more</button></div>
+        </div>
+      )}
     </div>
   </section>
 </Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-status-list]");
+  if (root) {
+    const rows = [...root.querySelectorAll<HTMLElement>(".mod-status")];
+    const search = root.querySelector<HTMLInputElement>("[data-search]")!;
+    const filters = [...root.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const none = root.querySelector<HTMLElement>("[data-none]")!;
+    const moreRow = root.querySelector<HTMLElement>("[data-more-row]")!;
+    const more = root.querySelector<HTMLButtonElement>("[data-more]")!;
+    const PAGE = 50;
+    let limit = PAGE;
+
+    function chosenState(): string {
+      return filters.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.filter ?? "";
+    }
+
+    function update(): void {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const state = chosenState();
+      const target = location.hash.slice(1);
+      let matched = 0;
+      for (const row of rows) {
+        const match = (!state || row.dataset.state === state) && words.every((w) => (row.dataset.search ?? "").includes(w));
+        // A linked row shows even past the page limit.
+        row.hidden = !match || (matched >= limit && row.id !== target);
+        if (match) matched++;
+      }
+      none.hidden = matched > 0;
+      moreRow.hidden = matched <= limit;
+      more.textContent = `Show more (${matched - limit} left)`;
+    }
+
+    function restart(): void {
+      limit = PAGE;
+      update();
+    }
+
+    search.addEventListener("input", restart);
+    more.addEventListener("click", () => {
+      limit += PAGE;
+      update();
+    });
+    for (const button of filters) {
+      button.addEventListener("click", () => {
+        for (const b of filters) b.setAttribute("aria-pressed", String(b === button));
+        restart();
+      });
+    }
+    window.addEventListener("hashchange", () => {
+      update();
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
+    update();
+  }
+</script>
