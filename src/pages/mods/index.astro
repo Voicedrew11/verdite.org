@@ -1,0 +1,77 @@
+---
+// Mods: a sidebar of ports (open ones first, then those not yet open for
+// mods), beside the newest releases across all ports as compact rows.
+// Each port's full list is /mods/<game>/.
+import Base from "../../layouts/Base.astro";
+import ModCard from "../../components/ModCard.astro";
+import PortIcon from "../../components/PortIcon.astro";
+import { listing, modsForGame } from "../../data/mods";
+import { games, gameSlug } from "../../data/games";
+import { modGame } from "../../data/mod-games";
+import { modPort } from "../../data/mod-ports";
+
+const RECENT = 12;
+const recent = [...listing.mods].sort((a, b) => b.published.localeCompare(a.published)).slice(0, RECENT);
+const openGames = games.filter((g) => modGame(gameSlug(g)) !== undefined);
+const soonGames = games.filter((g) => modGame(gameSlug(g)) === undefined);
+
+function countLabel(count: number): string {
+  if (count === 0) return "No mods yet";
+  return count === 1 ? "1 mod" : `${count} mods`;
+}
+---
+<Base title="Mods" description="Mods for the Verdite ports, listed straight from their makers' GitHub repos.">
+  <section class="mods-head">
+    <div class="container">
+      <h1>Mods</h1>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/mods/add/">List your mod</a>
+        <a class="btn btn-ghost" href="/mods/status/">Check your repo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container mods-layout">
+      <aside class="mods-ports" aria-label="Ports">
+        <p class="mods-ports-label">Ports</p>
+        <ul>
+          {openGames.map((game) => {
+            const slug = gameSlug(game);
+            return (
+              <li>
+                <a class="mods-port" href={`/mods/${slug}/`}>
+                  <PortIcon class="mods-port-icon" game={game} size_px={40} />
+                  <span class="mods-port-name">{game.name}</span>
+                  <span class="mods-port-count">{countLabel(modsForGame(slug).length)}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        {soonGames.length > 0 && (
+          <>
+            <p class="mods-ports-label">Coming soon</p>
+            <ul>
+              {soonGames.map((game) => (
+                <li class="mods-port mods-port-soon">
+                  <PortIcon class="mods-port-icon" game={game} size_px={28} />
+                  <span class="mods-port-name">{game.name}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </aside>
+
+      <div class="mods-main">
+        <h2 class="mods-section-title">Recently updated</h2>
+        {recent.length === 0 ? (
+          <p class="muted-text">No mods listed yet. <a href="/mods/add/">Yours could be the first.</a></p>
+        ) : (
+          <div class="mod-rows">{recent.map((mod) => <ModCard mod={mod} portName={modPort(mod.game).game.name} />)}</div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,40 @@
+---
+// Every connected repo and what the last mod sync made of it, so modders can
+// see why a mod isn't listed without asking.
+import Base from "../../layouts/Base.astro";
+import { listing } from "../../data/mods";
+
+const stateText: Record<string, string> = {
+  listed: "Listed",
+  "awaiting-approval": "Waiting for approval",
+  hidden: "Hidden by Verdite",
+  problems: "Not listed",
+};
+const updated = new Date(listing.updated).toUTCString();
+---
+<Base title="Mod status" description="Each repo connected to verdite.org and what the mod sync found in it.">
+  <section class="page-head">
+    <div class="container">
+      <a class="back-link" href="/mods/">← Mods</a>
+      <h1>Mod status</h1>
+      <p class="lede">Each connected repo and what we found in it. Last changed {updated}.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      {listing.repos.length === 0 && <p class="muted-text">No repos are connected yet.</p>}
+      <ul class="mod-status-list">
+        {listing.repos.map((r) => (
+          <li class="mod-status" id={r.repo.replace("/", "--")}>
+            <div class="mod-status-head">
+              <a href={`https://github.com/${r.repo}`}>{r.repo}</a>
+              <span class:list={["pill", r.state === "listed" && "pill-accent"]}>{stateText[r.state]}</span>
+            </div>
+            {r.mods.length > 0 && <p class="mod-status-mods">Mods: {r.mods.join(", ")}</p>}
+            {r.problems.length + r.conflicts.length > 0 && <ul class="mod-status-problems">{[...r.problems, ...r.conflicts].map((p) => <li>{p}</li>)}</ul>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

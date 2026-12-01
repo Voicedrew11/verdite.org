@@ -1,0 +1,59 @@
+---
+// How a modder lists a mod: a verdite-mods.json, a release, and the app.
+import Base from "../../layouts/Base.astro";
+import GitHubIcon from "../../components/GitHubIcon.astro";
+import { site } from "../../data/site";
+import { modPorts } from "../../data/mod-ports";
+
+const example = `{
+  "$schema": "https://verdite.org/schema/verdite-mods-1.json",
+  "mods": [
+    {
+      "id": "kf4-journal",
+      "game": "holyland",
+      "summary": "A Bestiary, Recollection and Chronicle journal.",
+      "about": "Longer text for the mod's page.\\n\\nA blank line starts a new paragraph.",
+      "tags": ["interface"],
+      "screenshots": [
+        { "file": "screenshots/bestiary.png", "caption": "The Bestiary" }
+      ],
+      "download": "kf4-journal-*.zip"
+    }
+  ]
+}`;
+---
+<Base title="List your mod" description="How to give your mod a page on verdite.org from its GitHub repo.">
+  <section class="page-head">
+    <div class="container">
+      <a class="back-link" href="/mods/">← Mods</a>
+      <h1>List your mod</h1>
+      <p class="lede">Your mod stays in your own GitHub repo. We read it from there, and each new release updates its page.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container"><div class="prose">
+      <h2>1. Describe it</h2>
+      <p>Add <code>verdite-mods.json</code> to the root of your repo's default branch. One repo can list several mods.</p>
+      <pre><code>{example}</code></pre>
+      <ul>
+        <li><strong>id</strong>: the page's address, <code>/mods/&lt;game&gt;/&lt;id&gt;/</code>. Lower-case letters, digits and dashes.</li>
+        <li><strong>game</strong>: one of {modPorts.map((p, i) => <>{i > 0 && ", "}<code>{p.mods.slug}</code></>)}.</li>
+        <li><strong>summary</strong>: one line for the mod's card. Everything else is optional.</li>
+        <li><strong>name</strong>: taken from your <code>mod.json</code> if you leave it out.</li>
+        <li><strong>screenshots</strong>: up to 8 PNG, JPEG or WebP files in the repo, 8 MB each at most.</li>
+        <li><strong>download</strong>: which release file is the mod, where <code>*</code> matches anything. Leave it out if each release has one zip.</li>
+      </ul>
+      <p>Editors that understand JSON Schema check the file as you type, from the <code>$schema</code> line.</p>
+
+      <h2>2. Publish a release</h2>
+      <p>Make a GitHub release with a zip of your mod. Pre-releases and drafts are skipped.</p>
+      <p>The zip holds exactly one folder, your mod's, with its <code>mod.json</code>, <code>files/</code> and the rest, the way it goes into Holyland's mods folder. A <code>.dll</code> or <code>.so</code> in it marks the mod as containing code.</p>
+
+      <h2>3. Connect the repo</h2>
+      <p>Install the Verdite Mods app on your repo. It can only read the repos you pick, and it can't change anything. The repo must be public.</p>
+      <p><a class="btn btn-primary" href={site.modsApp}><GitHubIcon />Connect a repo</a></p>
+      <p>We check connected repos about every half hour. A Verdite member approves your first mod; after that, new releases go up on their own. Our <a href="/mods/status/">status page</a> shows what we found in your repo, and any problems.</p>
+    </div></div>
+  </section>
+</Base>

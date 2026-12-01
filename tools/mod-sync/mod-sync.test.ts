@@ -1,0 +1,184 @@
+// node --test tools/mod-sync/   (npm run test:mods)
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { strToU8, zipSync } from "fflate";
+import type { ListedMod, ModListing } from "../../src/data/mods.ts";
+import { addDay, downloadCounts, DAYS_KEPT } from "./download-stats.ts";
+import { checkDownload, sha256Hex } from "./download.ts";
+import { formats } from "./formats/index.ts";
+import { assembleListing, NOT_SEEN, type RepoReport, type Rules } from "./listing.ts";
+import { matchesPattern, parseManifest, repoPath } from "./manifest.ts";
+import { newestDownload } from "./sync.ts";
+
+const GAMES = ["holyland"];
+
+test("manifest: a full mod is read", () => {
+  const result = parseManifest(JSON.stringify({
+    mods: [{
+      id: "kf4-journal", game: "holyland", summary: "A journal.", about: "One\nline.\n\nTwo.",
+      tags: ["interface"], screenshots: ["shots/a.png", { file: "./shots/b.webp", caption: "B" }], download: "journal-*.zip",
+    }],
+  }), GAMES);
+  assert.deepEqual(result.problems, []);
+  assert.deepEqual(result.mods[0], {
+    id: "kf4-journal", game: "holyland", name: "", summary: "A journal.", about: ["One line.", "Two."], tags: ["interface"],
+    screenshots: [{ file: "shots/a.png", caption: "" }, { file: "shots/b.webp", caption: "B" }], download: "journal-*.zip",
+  });
+});
+
+test("manifest: bad JSON and missing list are problems, not crashes", () => {
+  assert.equal(parseManifest("{", GAMES).mods.length, 0);
+  assert.match(parseManifest("{", GAMES).problems[0] ?? "", /not valid JSON/);
+  assert.match(parseManifest("[]", GAMES).problems[0] ?? "", /"mods" list/);
+});
+
+test("manifest: a bad mod is left out, the good one kept", () => {
+  const result = parseManifest(JSON.stringify({
+    mods: [
+      { id: "Bad Id", game: "holyland", summary: "x" },
+      { id: "ok", game: "verdite9", summary: "x" },
+      { id: "fine", game: "holyland", summary: "x" },
+      { id: "fine", game: "holyland", summary: "again" },
+    ],
+  }), GAMES);
+  assert.deepEqual(result.mods.map((m) => m.id), ["fine"]);
+  assert.equal(result.problems.length, 3);
+});
+
+test("manifest: screenshots must stay inside the repo", () => {
+  for (const file of ["../x.png", "/etc/x.png", "a\\b.png", "shots/x.gif", "a/../../b.png"]) {
+    const result = parseManifest(JSON.stringify({ mods: [{ id: "m1", game: "holyland", summary: "x", screenshots: [file] }] }), GAMES);
+    assert.equal(result.mods.length, 0, file);
+  }
+  assert.equal(repoPath("./a//b.png"), "a/b.png");
+});
+
+test("manifest: download patterns", () => {
+  assert.ok(matchesPattern("journal-1.2.zip", "journal-*.zip"));
+  assert.ok(!matchesPattern("journal-1.2.zip.sig", "journal-*.zip"));
+  assert.ok(!matchesPattern("journalX1.zip", "journal.1.zip"));
+  const bad = parseManifest(JSON.stringify({ mods: [{ id: "m1", game: "holyland", summary: "x", download: "x.7z" }] }), GAMES);
+  assert.equal(bad.mods.length, 0);
+});
+
+function zip(files: Record<string, string>): Uint8Array {
+  return zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strToU8(v)])));
+}
+function holyland(bytes: Uint8Array, sha = "") {
+  return checkDownload("k", bytes, sha, formats.holyland);
+}
+
+
+test("download: one folder with mod.json is read", () => {
+  const bytes = zip({
+    "kf4-journal/mod.json": JSON.stringify({
+      name: "Journal", plugin: { "windows-x64": "bin/j.dll" },
+      settings: [{ key: "a", label: "Show All", help: "h" }], keys: [{ key: "o", label: "Open", default: "B" }],
+    }),
+    "kf4-journal/bin/j.dll": "MZ",
+  });
+  const facts = holyland(bytes, sha256Hex(bytes));
+  assert.deepEqual(facts.problems, []);
+  assert.equal(facts.folder, "kf4-journal");
+  assert.equal(facts.install_as, "folder");
+  assert.equal(facts.game_mod_id, "kf4-journal");
+  assert.equal(facts.name, "Journal");
+  assert.equal(facts.hasCode, true);
+  assert.deepEqual(facts.settings, [{ label: "Show All", help: "h" }]);
+  assert.deepEqual(facts.keys, [{ label: "Open", default_key: "B" }]);
+});
+
+test("download: a data mod without mod.json has no code", () => {
+  const facts = holyland(zip({ "signs/signs/m0034.png": "x" }));
+  assert.deepEqual(facts.problems, []);
+  assert.equal(facts.hasCode, false);
+});
+
+test("download: layouts players can't unzip into mods/ are refused", () => {
+  assert.match(holyland(zip({ "a/x": "1", "b/y": "2" })).problems[0] ?? "", /exactly one folder/);
+  assert.match(holyland(zip({ "mod.json": "{}" })).problems[0] ?? "", /exactly one folder/);
+  assert.match(holyland(zip({ "_off/x": "1" })).problems[0] ?? "", /skip it/);
+  assert.match(holyland(zip({ "a/../../x": "1" })).problems[0] ?? "", /unsafe path/);
+  assert.match(holyland(strToU8("not a zip")).problems[0] ?? "", /zip/);
+});
+
+test("download: a checksum mismatch is refused", () => {
+  const bytes = zip({ "a/x": "1" });
+  assert.match(holyland(bytes, "00".repeat(32)).problems[0] ?? "", /checksum/);
+});
+
+test("download: plugins are found without mod.json", () => {
+  assert.equal(holyland(zip({ "a/bin/x.so": "1" })).hasCode, true);
+});
+
+test("release: newest with exactly one match", () => {
+  const asset = (id: number, name: string) => ({ id, name, url: "", size_bytes: 1, updated_at: "", sha256: "" });
+  const releases = [
+    { tag: "v3", published: "", page: "", assets: [asset(1, "other.zip")] },
+    { tag: "v2", published: "", page: "", assets: [asset(2, "mine-2.zip")] },
+    { tag: "v1", published: "", page: "", assets: [asset(3, "mine-1.zip")] },
+  ];
+  const found = newestDownload(releases, "mine-*.zip");
+  assert.ok(typeof found !== "string");
+  assert.equal(found.release.tag, "v2");
+  assert.match(newestDownload([{ tag: "v1", published: "", page: "", assets: [asset(1, "a.zip"), asset(2, "b.zip")] }], "*.zip") as string, /2 files/);
+  assert.match(newestDownload([], "*.zip") as string, /no published release/);
+});
+
+function mod(repo: string, id: string): ListedMod {
+  return {
+    id, game: "holyland", repo, owner: repo.split("/")[0] ?? "", name: id, summary: "", about: [], tags: [], version: "v1",
+    published: "", releaseUrl: "", download: { name: "", pattern: "*.zip", url: "", size_bytes: 0, sha256: "", install_as: "folder", folder: id },
+    hasCode: false, game_mod_id: id, requires: [], settings: [], keys: [], screenshots: [], sourceCommit: "",
+  };
+}
+function report(repo: string, mods: ListedMod[], unreachable = false): RepoReport {
+  return { repo, owner: repo.split("/")[0] ?? "", mods, failedIds: [], problems: [], seen: NOT_SEEN, unreachable };
+}
+const EMPTY: ModListing = { updated: "then", mods: [], repos: [], checked: [] };
+const RULES: Rules = { approved_owners: ["Alice", "bob"], hidden_repos: ["bob/hidden"] };
+
+test("listing: approval and hiding", () => {
+  const listing = assembleListing(
+    [report("alice/a", [mod("alice/a", "a")]), report("eve/e", [mod("eve/e", "e")]), report("bob/hidden", [mod("bob/hidden", "h")])],
+    RULES, EMPTY, [], "now",
+  );
+  assert.deepEqual(listing.mods.map((m) => m.id), ["a"]);
+  assert.deepEqual(listing.repos.map((r) => [r.repo, r.state]), [["alice/a", "listed"], ["bob/hidden", "hidden"], ["eve/e", "awaiting-approval"]]);
+  assert.equal(listing.updated, "now");
+});
+
+test("listing: the repo that had an id keeps it", () => {
+  const previous: ModListing = { ...EMPTY, mods: [mod("bob/b", "same")] };
+  const listing = assembleListing([report("alice/a", [mod("alice/a", "same")]), report("bob/b", [mod("bob/b", "same")])], RULES, previous, [], "now");
+  assert.deepEqual(listing.mods.map((m) => m.repo), ["bob/b"]);
+  const alice = listing.repos.find((r) => r.repo === "alice/a");
+  assert.equal(alice?.state, "problems");
+  assert.match(alice?.conflicts[0] ?? "", /already bob\/b's/);
+});
+
+test("listing: an unreachable repo keeps its earlier mods, and nothing new means no change", () => {
+  const previous = assembleListing([report("alice/a", [mod("alice/a", "a")])], RULES, EMPTY, [], "first");
+  const again = assembleListing([report("alice/a", [], true)], RULES, previous, [], "second");
+  assert.deepEqual(again.mods.map((m) => m.id), ["a"]);
+  assert.equal(again.updated, "first");
+});
+
+test("downloads: recent is the change since the oldest day kept", () => {
+  let stats = addDay({ days: [] }, "2026-11-01", { "g/old": 100 });
+  assert.deepEqual(downloadCounts(stats, "g/old"), { total: 100, recent: 100 });
+  stats = addDay(stats, "2026-11-30", { "g/old": 130, "g/new": 50 });
+  assert.deepEqual(downloadCounts(stats, "g/old"), { total: 130, recent: 30 });
+  assert.deepEqual(downloadCounts(stats, "g/new"), { total: 50, recent: 50 });
+  assert.deepEqual(downloadCounts(stats, "g/none"), { total: 0, recent: 0 });
+});
+
+test("downloads: one entry a day, and only the last 31 days kept", () => {
+  let stats = { days: [] as { date: string; totals: Record<string, number> }[] };
+  for (let day = 1; day <= 40; day++) stats = addDay(stats, `2026-01-${String(day).padStart(2, "0")}`, { k: day });
+  stats = addDay(stats, "2026-01-40", { k: 99 });
+  assert.equal(stats.days.length, DAYS_KEPT);
+  assert.equal(stats.days.at(-1)?.totals.k, 99);
+  assert.equal(stats.days[0]?.date, "2026-01-10");
+});

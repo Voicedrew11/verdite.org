@@ -7,6 +7,8 @@ export const site = {
   github: "https://github.com/Voicedrew11",
   discord: "https://discord.gg/R4EKCs8RWH",
   wiki: "https://wiki.verdite.org",
+  /** Installing the Verdite Mods GitHub App on a repo is how a modder lists mods (docs/MODS.md). */
+  modsApp: "https://github.com/apps/verdite-mods/installations/new",
 };
 
 export interface Tab {

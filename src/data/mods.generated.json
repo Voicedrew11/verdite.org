@@ -1,0 +1,156 @@
+{
+  "updated": "2026-11-30T00:00:00.000Z",
+  "mods": [
+    {
+      "id": "kf4-journal",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Journal",
+      "summary": "A Bestiary, Recollection and Chronicle journal drawn with the game's own models.",
+      "about": [
+        "SAMPLE DATA for a local preview; not a real listing.",
+        "A second paragraph, to show how longer descriptions read."
+      ],
+      "tags": [
+        "interface"
+      ],
+      "version": "v1.0",
+      "published": "2026-11-28T12:00:00Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases",
+      "download": {
+        "name": "kf4-journal-1.0.zip",
+        "pattern": "kf4-journal-*.zip",
+        "url": "https://example.invalid/sample.zip",
+        "size_bytes": 3456789,
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "install_as": "folder",
+        "folder": "kf4-journal"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-journal",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show Everything",
+          "help": "Shows every entry, even ones not yet seen."
+        }
+      ],
+      "keys": [
+        {
+          "label": "Journal",
+          "default_key": "B"
+        }
+      ],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/Voicedrew11/holyland/4b9d57cb4a6403617b9db0fe7fb97bffc95d420a/packaging/shared/holyland.png",
+          "caption": "Sample screenshot"
+        }
+      ],
+      "sourceCommit": "sample"
+    },
+    {
+      "id": "kf4-signs",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Finer Signs",
+      "summary": "The signs and inscriptions redrawn at four times the detail.",
+      "about": [
+        "SAMPLE DATA for a local preview; not a real listing.",
+        "A second paragraph, to show how longer descriptions read."
+      ],
+      "tags": [
+        "graphics"
+      ],
+      "version": "v1.0",
+      "published": "2026-11-20T12:00:00Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases",
+      "download": {
+        "name": "kf4-signs-1.0.zip",
+        "pattern": "kf4-signs-*.zip",
+        "url": "https://example.invalid/sample.zip",
+        "size_bytes": 18874368,
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "install_as": "folder",
+        "folder": "kf4-signs"
+      },
+      "hasCode": false,
+      "game_mod_id": "kf4-signs",
+      "requires": [],
+      "settings": [],
+      "keys": [],
+      "screenshots": [],
+      "sourceCommit": "sample"
+    },
+    {
+      "id": "kf4-retranslation",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "New Translation",
+      "summary": "A new English translation from the Japanese release.",
+      "about": [
+        "SAMPLE DATA for a local preview; not a real listing.",
+        "A second paragraph, to show how longer descriptions read."
+      ],
+      "tags": [
+        "translation",
+        "text"
+      ],
+      "version": "v1.0",
+      "published": "2026-11-25T12:00:00Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases",
+      "download": {
+        "name": "kf4-retranslation-1.0.zip",
+        "pattern": "kf4-retranslation-*.zip",
+        "url": "https://example.invalid/sample.zip",
+        "size_bytes": 3456789,
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "install_as": "folder",
+        "folder": "kf4-retranslation"
+      },
+      "hasCode": false,
+      "game_mod_id": "kf4-retranslation",
+      "requires": [],
+      "settings": [],
+      "keys": [],
+      "screenshots": [],
+      "sourceCommit": "sample"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "PerdueEgg/holyland-mods",
+      "state": "listed",
+      "mods": [
+        "kf4-journal",
+        "kf4-signs",
+        "kf4-retranslation"
+      ],
+      "problems": [],
+      "conflicts": [],
+      "seen": {
+        "commit": "",
+        "commit_etag": "",
+        "releases_etag": ""
+      }
+    },
+    {
+      "repo": "newcomer/sample-mod",
+      "state": "awaiting-approval",
+      "mods": [
+        "sample"
+      ],
+      "problems": [],
+      "conflicts": [],
+      "seen": {
+        "commit": "",
+        "commit_etag": "",
+        "releases_etag": ""
+      }
+    }
+  ],
+  "checked": []
+}

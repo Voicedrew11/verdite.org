@@ -1,0 +1,42 @@
+# Once a day: each listed mod's download count from GitHub, for the mod lists'
+# "Most popular" sort. Commits src/data/mod-downloads.json, so the site
+# rebuilds once a day for it. See docs/MODS.md.
+name: Mod download counts
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with mod-sync.yml: both commit to main.
+  group: mod-data
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run mods:stats
+        env:
+          MOD_APP_ID: ${{ secrets.MOD_APP_ID }}
+          MOD_APP_KEY: ${{ secrets.MOD_APP_KEY }}
+      - name: Commit the counts if they changed
+        run: |
+          if git diff --quiet -- src/data/mod-downloads.json; then exit 0; fi
+          git config user.name "verdite-mod-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/mod-downloads.json
+          git commit -m "Update mod download counts"
+          git pull --rebase
+          git push

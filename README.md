@@ -8,7 +8,9 @@ The Verdite project website. Plain Astro, no theme, no UI framework.
   appears in the hero chips, the port cards (home and downloads) and gets its own
   page at `/games/<name>/` (`src/pages/games/[slug].astro`).
 - Links and tabs: `src/data/site.ts`.
-- Page text: `src/pages/` (`index.astro` is the front page; mods, guides and archive are Markdown).
+- Page text: `src/pages/` (`index.astro` is the front page; guides and archive are Markdown).
+- Mods: listed from modders' own GitHub repos by a scheduled sync; who may list is
+  `src/data/mod-rules.json`. How it works and how to set it up: `docs/MODS.md`.
   The port cards with live GitHub numbers are `src/components/PortsSection.astro`.
 - Look: `src/styles/site.css` (colours and fonts at the top). Nav and footer: `src/layouts/Base.astro`.
 - Logo: `src/assets/verdite-project.webp` (white on transparent).

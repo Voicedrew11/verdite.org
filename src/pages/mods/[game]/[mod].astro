@@ -1,0 +1,120 @@
+---
+// One page per listed mod: screenshots, what it is, the download and how to
+// install it. Everything shown comes from the modder's repo and release
+// (src/data/mods.generated.json); Astro escapes all of it.
+import Base from "../../../layouts/Base.astro";
+import DownloadIcon from "../../../components/DownloadIcon.astro";
+import GitHubIcon from "../../../components/GitHubIcon.astro";
+import { gamePath } from "../../../data/games";
+import { listing, modPath, type ListedMod } from "../../../data/mods";
+import { modPort } from "../../../data/mod-ports";
+import { screenshotImage } from "../../../data/mod-images";
+import { modDownloads } from "../../../data/mod-downloads";
+
+import.meta.glob("../../../styles/themes/*.css", { eager: true });
+
+export function getStaticPaths() {
+  return listing.mods.map((mod) => ({ params: { game: mod.game, mod: mod.id }, props: { mod } }));
+}
+
+interface Props {
+  mod: ListedMod;
+}
+const { mod } = Astro.props;
+const { game, mods: install } = modPort(mod.game);
+// Other listed mods for this port, by the id the game knows them by, for "Needs".
+const needed = mod.requires.map((id) => ({ id, mod: listing.mods.find((m) => m.game === mod.game && m.game_mod_id === id) }));
+
+const shots = (await Promise.all(mod.screenshots.map(async (s) => ({ ...s, image: await screenshotImage(s.url, 1280) }))))
+  .filter((s) => s.image !== null);
+const megabytes = (mod.download.size_bytes / (1024 * 1024)).toFixed(mod.download.size_bytes < 10 * 1024 * 1024 ? 1 : 0);
+const released = mod.published ? new Date(mod.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
+const repoUrl = `https://github.com/${mod.repo}`;
+const downloads = modDownloads(mod);
+---
+<Base title={`${mod.name} for ${game.name}`} description={mod.summary} theme={game.theme}>
+  <section class="page-head">
+    <div class="container">
+      <a class="back-link" href={`/mods/${mod.game}/`}>← {game.name} mods</a>
+      <h1>{mod.name}</h1>
+      <p class="lede">{mod.summary}</p>
+      <p class="mod-meta">by <a href={`https://github.com/${mod.owner}`}>{mod.owner}</a> · {mod.version}{released && ` · ${released}`}{mod.tags.map((t) => <span class="pill">{t}</span>)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={mod.download.url}><DownloadIcon />Download <span class="file-size">{megabytes} MB</span></a>
+        <a class="btn btn-ghost" href={repoUrl}><GitHubIcon />Source</a>
+      </div>
+      {mod.hasCode && (
+        <p class="notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16.5v.5" /></svg>
+          <span><strong>Contains code.</strong> This mod runs its own program inside {game.name}, with the same access to your computer as the game. Install it only if you trust {mod.owner}. We check how a mod is packaged, not what its code does.</span>
+        </p>
+      )}
+    </div>
+  </section>
+
+  {shots.length > 0 && (
+    <section class="section-tight">
+      <div class="container mod-gallery">
+        {shots.map((s) => (
+          <figure>
+            <a href={s.url}><img src={s.image!.src} width={s.image!.width} height={s.image!.height} alt={s.caption || `${mod.name} screenshot`} loading="lazy" decoding="async" /></a>
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section-tight">
+    <div class="container mod-columns">
+      <div class="mod-main">
+        {mod.about.length > 0 && (
+          <div class="prose">
+            <h2>About</h2>
+            {mod.about.map((p) => <p>{p}</p>)}
+          </div>
+        )}
+
+        <div class="prose">
+          <h2>Install</h2>
+          <ol>
+            <li>You need <a href={gamePath(game)}>{game.name}</a>.</li>
+            {needed.length > 0 && (
+              <li>Install the mods it needs first: {needed.map((n, i) => <>{i > 0 && ", "}{n.mod ? <a href={modPath(n.mod)}>{n.mod.name}</a> : <code>{n.id}</code>}</>)}.</li>
+            )}
+            <li>
+              {mod.download.install_as === "zip"
+                ? <>Download <code>{mod.download.name}</code> and put it in the mods folder as it is, without unzipping it:</>
+                : <>Download <code>{mod.download.name}</code> and unzip it into the mods folder, so the folder <code>{mod.download.folder}</code> sits inside it:</>}
+              <ul>{install.folders.map((f) => <li>{f.system}: <code>{f.path}</code></li>)}</ul>
+            </li>
+            <li>{install.turn_on}</li>
+          </ol>
+        </div>
+
+        {(mod.settings.length > 0 || mod.keys.length > 0) && (
+          <div class="prose">
+            <h2>Settings and keys</h2>
+            <ul>
+              {mod.settings.map((s) => <li><strong>{s.label}</strong>{s.help && `: ${s.help}`}</li>)}
+              {mod.keys.map((k) => <li><strong>{k.label}</strong>{k.default_key && <> (key <code>{k.default_key}</code>)</>}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <aside class="mod-facts">
+        <h2>Details</h2>
+        <dl>
+          <dt>Version</dt><dd><a href={mod.releaseUrl}>{mod.version}</a></dd>
+          <dt>Downloads</dt><dd>{downloads.total.toLocaleString("en-US")} ({downloads.recent.toLocaleString("en-US")} in the last 30 days)</dd>
+          <dt>File</dt><dd>{mod.download.name}</dd>
+          <dt>SHA-256</dt><dd class="mod-hash">{mod.download.sha256}</dd>
+          <dt>Code</dt><dd>{mod.hasCode ? "Yes" : "No, data only"}</dd>
+          <dt>In-game id</dt><dd>{mod.game_mod_id}</dd>
+          <dt>Source</dt><dd><a href={repoUrl}>{mod.repo}</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>

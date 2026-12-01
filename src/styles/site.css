@@ -333,6 +333,7 @@ code {
 .stat dt { color: var(--muted); font-size: 0.8rem; }
 
 .center-row { display: flex; justify-content: center; margin-top: 2rem; }
+.center-row[hidden] { display: none; }
 
 /* Features */
 
@@ -695,4 +696,104 @@ body[data-theme] main, body[data-theme] .footer { position: relative; z-index: 1
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+/* Mods */
+
+.mods-game-title { margin-bottom: 1.25rem; font-size: 2rem; }
+.mods-game-title span { color: var(--muted); font: 500 1rem var(--sans); margin-left: 0.5rem; }
+
+.mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+
+.mod-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; transition: border-color 0.15s; }
+.mod-card:hover, .mod-card:focus-within { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.mod-card-link { display: flex; flex-direction: column; height: 100%; color: var(--text); text-decoration: none; }
+.mod-card-link:hover { color: var(--text); }
+.mod-card-link:hover .mod-card-name { color: var(--accent); }
+.mod-card-shot { aspect-ratio: 16 / 9; background: var(--surface-2); display: grid; place-items: center; }
+.mod-card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.mod-card-shot .mod-card-noshot { width: 64px; height: 64px; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-small); opacity: 0.35; filter: grayscale(0.4); }
+.mod-card-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.15rem 1.2rem; }
+.mod-card-name { font-size: 1.35rem; }
+.mod-card-by { color: var(--faint); font-size: 0.8rem; }
+.mod-card-summary { color: var(--muted); font-size: 0.92rem; }
+.mod-code-pill { align-self: flex-start; margin-top: 0.35rem; padding: 0.2rem 0.6rem; border: 1px solid rgba(242, 198, 109, 0.35); border-radius: 999px; color: var(--warn); font-size: 0.75rem; }
+
+.mod-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+.mod-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+.mod-gallery figure { margin: 0; }
+.mod-gallery img { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-small); }
+.mod-gallery figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+
+.mod-columns { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 2.5rem; align-items: start; }
+.mod-main { display: flex; flex-direction: column; gap: 2.5rem; }
+.mod-main .prose h2 { margin-top: 0; }
+.mod-facts { padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.mod-facts h2 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+.mod-facts dl { margin: 0; display: grid; gap: 0.15rem; }
+.mod-facts dt { color: var(--faint); font-size: 0.75rem; margin-top: 0.6rem; }
+.mod-facts dd { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.mod-hash { font: 400 0.75rem var(--mono); color: var(--muted); }
+@media (max-width: 52rem) { .mod-columns { grid-template-columns: 1fr; } }
+
+.mod-status-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.mod-status { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); }
+.mod-status:target { border-color: var(--accent); }
+.mod-status-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; font-weight: 600; }
+.mod-status-mods { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+.mod-status-problems { margin: 0.5rem 0 0; padding-left: 1.2rem; color: #ecdcb6; font-size: 0.9rem; }
+
+.prose pre { overflow-x: auto; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface-2); font-size: 0.85rem; line-height: 1.5; }
+.prose pre code { padding: 0; border: 0; background: none; }
+
+.mods-section-title { margin-bottom: 1.25rem; font-size: 2rem; }
+
+
+.mod-card-port { color: var(--accent); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.mod-tools { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.mod-search, .mod-sort { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); font: 400 0.95rem var(--sans); }
+.mod-search { flex: 1 1 18rem; }
+.mod-search:focus, .mod-sort:focus { outline: none; border-color: var(--accent); }
+.mod-tags { margin-bottom: 1.25rem; }
+.mod-tags .chip { cursor: pointer; font-family: inherit; }
+.mod-tags .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+/* /mods/: a compact head with the actions beside it, then ports in a sidebar
+   beside the recent mods as rows. */
+.mods-head { padding-block: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 3vw, 2.25rem); }
+.mods-head .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+
+.mods-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.mods-ports { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.mods-ports ul { list-style: none; margin: 0 0 0.75rem; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.mods-ports-label { color: var(--faint); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.mods-port { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.8rem; align-items: center; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
+.mods-port:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.mods-port:hover .mods-port-name { color: var(--accent); }
+.mods-port-icon { grid-row: span 2; border-radius: 6px; }
+.mods-port-name { font: 600 1.3rem/1 var(--display); font-stretch: 80%; }
+.mods-port-count { color: var(--muted); font-size: 0.8rem; }
+.mods-port-soon { grid-template-rows: auto; padding: 0.35rem 0.6rem; border-color: transparent; background: none; opacity: 0.55; }
+.mods-port-soon .mods-port-icon { grid-row: auto; filter: grayscale(0.6); }
+.mods-port-soon .mods-port-name { font-size: 1.05rem; }
+
+.mods-main .mods-section-title { font-size: 1.6rem; margin-bottom: 1rem; }
+.mod-rows { display: flex; flex-direction: column; gap: 0.75rem; }
+.mod-rows .mod-card-link { flex-direction: row; }
+.mod-rows .mod-card-shot { flex: none; width: 13rem; align-self: stretch; aspect-ratio: auto; min-height: 7.3rem; }
+.mod-rows .mod-card-shot img:not(.mod-card-noshot) { height: 100%; aspect-ratio: auto; }
+.mod-rows .mod-card-body { flex: 1; min-width: 0; padding: 0.85rem 1.1rem; gap: 0.25rem; }
+.mod-rows .mod-card-name { font-size: 1.25rem; }
+
+@media (max-width: 52rem) {
+  .mods-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .mods-ports { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .mods-ports ul { flex-direction: row; flex-wrap: wrap; margin: 0; }
+  .mods-ports-label:first-child { display: none; }
+}
+@media (max-width: 34rem) {
+  .mod-rows .mod-card-shot { width: 7.5rem; min-height: 0; }
+  .mod-rows .mod-card-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }

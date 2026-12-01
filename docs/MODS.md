@@ -1,0 +1,83 @@
+# Mods on verdite.org
+
+Modders keep their mods in their own GitHub repos. The site lists them from there, with no server of
+our own: GitHub runs the sync and Cloudflare serves the static pages, both on free plans.
+
+## How it fits together
+
+1. A modder adds `verdite-mods.json` to the root of their repo (format: `/mods/add/`, schema:
+   `public/schema/verdite-mods-1.json`, checked by `tools/mod-sync/manifest.ts`) and publishes a GitHub release
+   with a zip holding one folder, the mod's.
+2. They install the **Verdite Mods** GitHub App on the repo (`site.modsApp` in `src/data/site.ts`). That is the
+   sign-in: GitHub hosts it, and the app can only read the repos they pick.
+3. Every 30 minutes, `.github/workflows/mod-sync.yml` runs `tools/mod-sync/sync.ts`. For each repo with the app it
+   reads `verdite-mods.json` at the default branch's newest commit, picks each mod's newest release with a matching
+   zip, downloads it once, checks GitHub's SHA-256, and hands the zip to its game's format (below), which checks
+   the packing, reads the game's own `mod.json` and says whether it holds code.
+4. The result goes in `src/data/mods.generated.json`. When it changed, the workflow commits it, and the push makes
+   Cloudflare rebuild the site: `/mods/`, `/mods/<game>/` (search, tags, sort), `/mods/<game>/<id>/`,
+   `/mods/status/`, and the launcher feeds `/mods.json` and `/mods/<game>/mods.json`. The schema modders' editors
+   use, `/schema/verdite-mods-1.json`, is built from the same limits and game list the sync checks with.
+   Screenshots are fetched from the modder's repo at the pinned commit and resized during the build.
+
+## Ports and formats
+
+`src/data/mod-games.ts` lists the ports that take mods: where each keeps its mods folder, how a mod is turned on,
+and its format. Each format is a checker in `tools/mod-sync/formats/`:
+
+- `holyland`: the zip holds one folder (the mod's), with an optional `mod.json` (settings, keys, plugin). Code is a
+  plugin, `.dll`/`.so`. See `docs/port/MODS.md` and `MODDING.md` in holyland.
+
+The other ports show "Coming soon" on `/mods/` until they're added. Verdite1-3 already load C# mods
+(`RecompOne.Runtime/Modding/ModLoader.cs`): `mod.json` with an `id`, a zip with it at the root or one folder
+holding it, and `dependencies`; the listing already has `install_as`, `game_mod_id` and `requires` for that.
+
+To open mods for another port, add its entry to `mod-games.ts`; if its mods are packed differently, add a format
+file and its name in `formats/index.ts`. Pages, the schema and the feeds follow from the table.
+
+## Many mods
+
+- A repo whose branch and releases haven't changed is skipped: the sync sends GitHub the ETags from last time, and
+  "not modified" answers don't count against GitHub's rate limit. Six repos are read at once.
+- A download is checked once; its result is kept in the listing (`checked`) under its asset id and upload time.
+- Turn on **Build cache** for the Worker (Cloudflare dashboard → Workers & Pages → verdite-org → Settings → Build →
+  Build cache). It keeps Astro's resized screenshots (`node_modules/.astro`) between builds, so each picture is
+  fetched and resized once, not on every build. Cloudflare drops cache entries 7 days after they're made, so the
+  pictures are redone about weekly.
+- Each port's list page holds every card and filters them in the browser: fine up to a few thousand mods. Past
+  that, split it into pages.
+
+## Download counts
+
+`.github/workflows/mod-stats.yml` runs `tools/mod-sync/stats.ts` once a day. For each listed mod it adds up GitHub's
+download counts of every release file matching the mod's `download` pattern, over all its releases, and adds the day
+to `src/data/mod-downloads.json` (31 days kept). "Most popular" sorts by the change over those days: downloads in
+about the last 30 days. Mod pages show the all-time total too. GitHub counts every download, including automated
+ones and re-downloads; it's the same number GitHub shows on the release.
+
+## Approving and hiding (src/data/mod-rules.json)
+
+- `approved_owners`: GitHub accounts whose mods are listed. The sync opens an issue labelled `mod-approval` for each
+  new account. To approve, add the account here and close the issue; editing this file runs the sync straight away.
+- `hidden_repos`: `owner/name` to take off the site, whoever owns them.
+
+If GitHub doesn't answer for a repo, its earlier listing is kept. If a repo breaks its manifest or a release,
+its mods drop off and `/mods/status/` says why.
+
+## Setting up the app (once)
+
+On GitHub: Settings → Developer settings → GitHub Apps → New GitHub App, owned by the Verdite account:
+
+- Name **Verdite Mods** (its URL slug must match `site.modsApp`, `verdite-mods`)
+- Homepage `https://verdite.org/mods/`; Setup URL `https://verdite.org/mods/status/`
+- Webhook: off (untick Active)
+- Repository permissions: **Contents: Read-only** (Metadata: Read-only comes with it). Nothing else.
+- Where can it be installed: **Any account**
+
+Then generate a private key, and in this repo's Settings → Secrets and variables → Actions add `MOD_APP_ID` (the
+app's ID) and `MOD_APP_KEY` (the whole `.pem` file).
+
+## Working on it
+
+    npm test               # the sync's checks (tools/mod-sync/mod-sync.test.ts)
+    MOD_APP_ID=... MOD_APP_KEY="$(cat key.pem)" npm run mods:sync

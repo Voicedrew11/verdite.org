@@ -1,0 +1,35 @@
+---
+// A mod in a list: its first screenshot (or its port's icon), name, author and one line. The data-*
+// attributes are what the game's mod list filters and sorts on.
+import { modPath, type ListedMod } from "../data/mods";
+import { screenshotImage } from "../data/mod-images";
+import { modDownloads, shortCount } from "../data/mod-downloads";
+import { modPort } from "../data/mod-ports";
+import PortIcon from "./PortIcon.astro";
+
+interface Props {
+  mod: ListedMod;
+  /** The port's name, on lists that mix ports. */
+  portName?: string;
+}
+const { mod, portName } = Astro.props;
+const first = mod.screenshots[0];
+const shot = first ? await screenshotImage(first.url, 640) : null;
+const downloads = modDownloads(mod);
+const port = modPort(mod.game).game;
+const searchText = [mod.name, mod.summary, mod.owner, ...mod.tags].join(" ").toLowerCase();
+---
+<article class="mod-card" data-search={searchText} data-tags={mod.tags.join(" ")} data-name={mod.name.toLowerCase()} data-published={mod.published} data-popular={downloads.recent}>
+  <a class="mod-card-link" href={modPath(mod)}>
+    <div class="mod-card-shot">
+      {shot ? <img src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" decoding="async" /> : <PortIcon class="mod-card-noshot" game={port} size_px={64} />}
+    </div>
+    <div class="mod-card-body">
+      {portName && <p class="mod-card-port">{portName}</p>}
+      <h3 class="mod-card-name">{mod.name}</h3>
+      <p class="mod-card-by">by {mod.owner} · {mod.version}{downloads.total > 0 && ` · ${shortCount(downloads.total)} downloads`}</p>
+      <p class="mod-card-summary">{mod.summary}</p>
+      {mod.hasCode && <p class="mod-code-pill">Contains code</p>}
+    </div>
+  </a>
+</article>

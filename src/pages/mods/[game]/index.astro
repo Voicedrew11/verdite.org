@@ -1,0 +1,128 @@
+---
+// Every mod for one port, in the port's theme, with search, tags and sort.
+// All cards are in the page; the script hides, reorders and shows them 48 at
+// a time ("Show more"), so the list works without it and stays quick to a few
+// thousand mods. Images load only as they scroll into view.
+import Base from "../../../layouts/Base.astro";
+import ModCard from "../../../components/ModCard.astro";
+import { modsForGame } from "../../../data/mods";
+import { modPort, modPorts } from "../../../data/mod-ports";
+import { modDownloads } from "../../../data/mod-downloads";
+
+import.meta.glob("../../../styles/themes/*.css", { eager: true });
+
+export function getStaticPaths() {
+  return modPorts.map((p) => ({ params: { game: p.mods.slug } }));
+}
+
+const slug = Astro.params.game ?? "";
+const { game } = modPort(slug);
+// Popular first: downloads in about the last 30 days, counted daily.
+const mods = modsForGame(slug).sort((a, b) => modDownloads(b).recent - modDownloads(a).recent || b.published.localeCompare(a.published));
+const tagCounts = new Map<string, number>();
+for (const tag of mods.flatMap((m) => m.tags)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const tags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 24).map(([t]) => t);
+---
+<Base title={`${game.name} mods`} description={`Mods for ${game.name} (${game.game}), from their makers' GitHub repos.`} theme={game.theme}>
+  <section class="page-head">
+    <div class="container">
+      <a class="back-link" href="/mods/">← All mods</a>
+      <h1>{game.name} mods</h1>
+      <p class="lede">For {game.game}. Each comes straight from its maker's GitHub repo.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      {mods.length === 0 ? (
+        <p class="muted-text">No mods listed yet. <a href="/mods/add/">Yours could be the first.</a></p>
+      ) : (
+        <div data-mod-list>
+          <div class="mod-tools">
+            <input class="mod-search" type="search" placeholder={`Search ${mods.length} mods`} aria-label="Search mods" data-search />
+            <select class="mod-sort" aria-label="Sort" data-sort>
+              <option value="popular">Most popular</option>
+              <option value="published">Newest</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+          {tags.length > 0 && (
+            <div class="chip-row mod-tags" role="group" aria-label="Tags">
+              {tags.map((t) => <button type="button" class="chip" aria-pressed="false" data-tag={t}>{t}</button>)}
+            </div>
+          )}
+          <div class="mod-grid" data-grid>{mods.map((mod) => <ModCard mod={mod} />)}</div>
+          <p class="muted-text" data-none hidden>No mods match.</p>
+          <div class="center-row" data-more-row hidden><button type="button" class="btn btn-ghost" data-more>Show more</button></div>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-mod-list]");
+  if (root) {
+    const grid = root.querySelector<HTMLElement>("[data-grid]")!;
+    const search = root.querySelector<HTMLInputElement>("[data-search]")!;
+    const sort = root.querySelector<HTMLSelectElement>("[data-sort]")!;
+    const none = root.querySelector<HTMLElement>("[data-none]")!;
+    const moreRow = root.querySelector<HTMLElement>("[data-more-row]")!;
+    const more = root.querySelector<HTMLButtonElement>("[data-more]")!;
+    const PAGE = 48;
+    let limit = PAGE;
+    const tagButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-tag]")];
+    const cards = [...grid.querySelectorAll<HTMLElement>(".mod-card")];
+
+    function update(): void {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const tags = tagButtons.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.tag ?? "");
+      let matched = 0;
+      // In the grid's current order, so "Show more" follows the sort.
+      for (const card of grid.querySelectorAll<HTMLElement>(".mod-card")) {
+        const text = card.dataset.search ?? "";
+        const cardTags = (card.dataset.tags ?? "").split(" ");
+        const match = words.every((w) => text.includes(w)) && tags.every((t) => cardTags.includes(t));
+        card.hidden = !match || matched >= limit;
+        if (match) matched++;
+      }
+      none.hidden = matched > 0;
+      moreRow.hidden = matched <= limit;
+      more.textContent = `Show more (${matched - limit} left)`;
+    }
+
+    function restart(): void {
+      limit = PAGE;
+      update();
+    }
+
+    function newest(a: HTMLElement, b: HTMLElement): number {
+      return (b.dataset.published ?? "").localeCompare(a.dataset.published ?? "");
+    }
+
+    function reorder(): void {
+      const orders: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        popular: (a, b) => Number(b.dataset.popular) - Number(a.dataset.popular) || newest(a, b),
+        published: (a, b) => newest(a, b),
+        name: (a, b) => (a.dataset.name ?? "").localeCompare(b.dataset.name ?? ""),
+      };
+      const sorted = [...cards].sort(orders[sort.value] ?? orders.popular);
+      grid.append(...sorted);
+      restart();
+    }
+
+    search.addEventListener("input", restart);
+    more.addEventListener("click", () => {
+      limit += PAGE;
+      update();
+    });
+    sort.addEventListener("change", reorder);
+    for (const button of tagButtons) {
+      button.addEventListener("click", () => {
+        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        restart();
+      });
+    }
+    update();
+  }
+</script>

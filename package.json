@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tools/mod-sync/*.test.ts",
+    "mods:sync": "node tools/mod-sync/sync.ts",
+    "mods:stats": "node tools/mod-sync/stats.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -16,6 +19,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "fflate": "^0.8.3",
     "typescript": "^6.0.3"
   }
 }
