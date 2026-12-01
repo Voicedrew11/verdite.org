@@ -1,5 +1,6 @@
 ---
-// Every mod for one port, in the port's theme, with search, tags and sort.
+// Every mod for one port, in the port's theme: categories in a sidebar, then
+// search, sort and the cards.
 // All cards are in the page; the script hides, reorders and shows them 48 at
 // a time ("Show more"), so the list works without it and stays quick to a few
 // thousand mods. Images load only as they scroll into view.
@@ -8,6 +9,8 @@ import ModCard from "../../../components/ModCard.astro";
 import { modsForGame } from "../../../data/mods";
 import { modPort, modPorts } from "../../../data/mod-ports";
 import { modDownloads } from "../../../data/mod-downloads";
+import { modCategories } from "../../../data/mod-categories";
+import PortIcon from "../../../components/PortIcon.astro";
 
 import.meta.glob("../../../styles/themes/*.css", { eager: true });
 
@@ -19,41 +22,57 @@ const slug = Astro.params.game ?? "";
 const { game } = modPort(slug);
 // Popular first: downloads in about the last 30 days, counted daily.
 const mods = modsForGame(slug).sort((a, b) => modDownloads(b).recent - modDownloads(a).recent || b.published.localeCompare(a.published));
-const tagCounts = new Map<string, number>();
-for (const tag of mods.flatMap((m) => m.tags)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-const tags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 24).map(([t]) => t);
+// Only categories that have mods, in the table's order.
+const categories = modCategories
+  .map((c) => ({ ...c, count: mods.filter((m) => m.categories.includes(c.id)).length }))
+  .filter((c) => c.count > 0);
+const modCount = mods.length === 1 ? "1 mod" : `${mods.length} mods`;
 ---
 <Base title={`${game.name} mods`} description={`Mods for ${game.name} (${game.game}), from their makers' GitHub repos.`} theme={game.theme}>
-  <section class="page-head">
+  <section class="port-mods-head">
     <div class="container">
       <a class="back-link" href="/mods/">← All mods</a>
-      <h1>{game.name} mods</h1>
-      <p class="lede">For {game.game}. Each comes straight from its maker's GitHub repo.</p>
+      <div class="port-mods-title">
+        <PortIcon class="port-mods-icon" game={game} size_px={64} />
+        <div>
+          <h1>{game.name} mods</h1>
+          <p class="port-mods-sub">{game.game}<span aria-hidden="true"> · </span>{modCount}</p>
+        </div>
+        <a class="btn btn-ghost btn-small" href="/mods/add/">List a mod</a>
+      </div>
     </div>
   </section>
 
   <section class="section-tight">
     <div class="container">
       {mods.length === 0 ? (
-        <p class="muted-text">No mods listed yet. <a href="/mods/add/">Yours could be the first.</a></p>
+        <p class="muted-text">No mods yet. <a href="/mods/add/">List a mod</a></p>
       ) : (
-        <div data-mod-list>
-          <div class="mod-tools">
-            <input class="mod-search" type="search" placeholder={`Search ${mods.length} mods`} aria-label="Search mods" data-search />
-            <select class="mod-sort" aria-label="Sort" data-sort>
-              <option value="popular">Most popular</option>
-              <option value="published">Newest</option>
-              <option value="name">Name</option>
-            </select>
-          </div>
-          {tags.length > 0 && (
-            <div class="chip-row mod-tags" role="group" aria-label="Tags">
-              {tags.map((t) => <button type="button" class="chip" aria-pressed="false" data-tag={t}>{t}</button>)}
+        <div class="port-mods" data-mod-list>
+          <nav class="port-mods-filter" aria-label="Categories">
+            <p class="mods-ports-label">Categories</p>
+            <ul role="list">
+              <li><button type="button" class="category" aria-pressed="true" data-category="">All<span>{mods.length}</span></button></li>
+              {categories.map((c) => (
+                <li><button type="button" class="category" aria-pressed="false" data-category={c.id}>{c.label}<span>{c.count}</span></button></li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="port-mods-main">
+            <div class="mod-tools">
+              <input class="mod-search" type="search" placeholder="Search mods" aria-label="Search mods" data-search />
+              <select class="mod-sort" aria-label="Sort" data-sort>
+                <option value="popular">Most popular</option>
+                <option value="published">Newest</option>
+                <option value="name">Name</option>
+              </select>
             </div>
-          )}
-          <div class="mod-grid" data-grid>{mods.map((mod) => <ModCard mod={mod} />)}</div>
-          <p class="muted-text" data-none hidden>No mods match.</p>
-          <div class="center-row" data-more-row hidden><button type="button" class="btn btn-ghost" data-more>Show more</button></div>
+            <p class="mod-results" aria-live="polite" data-results hidden></p>
+            <div class="mod-grid" data-grid>{mods.map((mod) => <ModCard mod={mod} />)}</div>
+            <p class="muted-text" data-none hidden>No mods match.</p>
+            <div class="center-row" data-more-row hidden><button type="button" class="btn btn-ghost" data-more>Show more</button></div>
+          </div>
         </div>
       )}
     </div>
@@ -71,22 +90,26 @@ const tags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0
     const more = root.querySelector<HTMLButtonElement>("[data-more]")!;
     const PAGE = 48;
     let limit = PAGE;
-    const tagButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-tag]")];
+    const results = root.querySelector<HTMLElement>("[data-results]")!;
+    const categoryButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-category]")];
+    let category = "";
     const cards = [...grid.querySelectorAll<HTMLElement>(".mod-card")];
 
     function update(): void {
       const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-      const tags = tagButtons.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.tag ?? "");
       let matched = 0;
       // In the grid's current order, so "Show more" follows the sort.
       for (const card of grid.querySelectorAll<HTMLElement>(".mod-card")) {
         const text = card.dataset.search ?? "";
-        const cardTags = (card.dataset.tags ?? "").split(" ");
-        const match = words.every((w) => text.includes(w)) && tags.every((t) => cardTags.includes(t));
+        const inCategory = category === "" || (card.dataset.categories ?? "").split(" ").includes(category);
+        const match = inCategory && words.every((w) => text.includes(w));
         card.hidden = !match || matched >= limit;
         if (match) matched++;
       }
       none.hidden = matched > 0;
+      // The heading already gives the full count; this shows only once filtered.
+      results.hidden = matched === cards.length;
+      results.textContent = matched === 1 ? "1 mod" : `${matched} mods`;
       moreRow.hidden = matched <= limit;
       more.textContent = `Show more (${matched - limit} left)`;
     }
@@ -117,12 +140,24 @@ const tags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0
       update();
     });
     sort.addEventListener("change", reorder);
-    for (const button of tagButtons) {
+    function choose(id: string): void {
+      const button = categoryButtons.find((b) => b.dataset.category === id) ?? categoryButtons[0]!;
+      category = button.dataset.category ?? "";
+      for (const b of categoryButtons) b.setAttribute("aria-pressed", b === button ? "true" : "false");
+    }
+
+    // ?category=<id> picks one on load (mod pages link to it), and follows the choice.
+    for (const button of categoryButtons) {
       button.addEventListener("click", () => {
-        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        choose(button.dataset.category ?? "");
+        const url = new URL(location.href);
+        if (category) url.searchParams.set("category", category);
+        else url.searchParams.delete("category");
+        history.replaceState(null, "", url);
         restart();
       });
     }
+    choose(new URLSearchParams(location.search).get("category") ?? "");
     update();
   }
 </script>

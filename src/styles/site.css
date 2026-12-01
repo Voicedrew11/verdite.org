@@ -710,14 +710,14 @@ body[data-theme] main, body[data-theme] .footer { position: relative; z-index: 1
 .mod-card-link { display: flex; flex-direction: column; height: 100%; color: var(--text); text-decoration: none; }
 .mod-card-link:hover { color: var(--text); }
 .mod-card-link:hover .mod-card-name { color: var(--accent); }
-.mod-card-shot { aspect-ratio: 16 / 9; background: var(--surface-2); display: grid; place-items: center; }
+.mod-card-shot { aspect-ratio: 16 / 9; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 9%, var(--surface-2)), var(--surface-2) 70%); display: grid; place-items: center; overflow: hidden; }
 .mod-card-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.mod-card-shot .mod-card-noshot { width: 64px; height: 64px; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-small); opacity: 0.35; filter: grayscale(0.4); }
-.mod-card-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.15rem 1.2rem; }
+.mod-card-shot .mod-card-noshot { width: 96px; height: 96px; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-small); opacity: 0.5; }
+.mod-card-body { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.15rem 1.2rem; }
 .mod-card-name { font-size: 1.35rem; }
 .mod-card-by { color: var(--faint); font-size: 0.8rem; }
 .mod-card-summary { color: var(--muted); font-size: 0.92rem; }
-.mod-code-pill { align-self: flex-start; margin-top: 0.35rem; padding: 0.2rem 0.6rem; border: 1px solid rgba(242, 198, 109, 0.35); border-radius: 999px; color: var(--warn); font-size: 0.75rem; }
+.mod-code-pill { align-self: flex-start; margin-top: auto; padding: 0.2rem 0.6rem; border: 1px solid rgba(242, 198, 109, 0.35); border-radius: 999px; color: var(--warn); font-size: 0.75rem; }
 
 .mod-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 
@@ -802,9 +802,42 @@ body[data-theme] main, body[data-theme] .footer { position: relative; z-index: 1
 .mod-search, .mod-sort { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); font: 400 0.95rem var(--sans); }
 .mod-search { flex: 1 1 18rem; }
 .mod-search:focus, .mod-sort:focus { outline: none; border-color: var(--accent); }
-.mod-tags { margin-bottom: 1.25rem; }
-.mod-tags .chip { cursor: pointer; font-family: inherit; }
-.mod-tags .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.mod-results { margin: -0.25rem 0 1rem; color: var(--muted); font-size: 0.9rem; }
+.mod-results[hidden] { display: none; }
+.mod-meta a.pill { font-family: var(--sans); text-decoration: none; }
+.mod-meta a.pill:hover { color: var(--text); border-color: var(--accent); }
+
+/* /mods/<game>/: a compact head with the port's icon, then categories in a
+   sidebar beside search and the cards. */
+.port-mods-head { padding-block: clamp(2rem, 5vw, 3rem) clamp(1.75rem, 3.5vw, 2.5rem); }
+.port-mods-head .container { display: flex; flex-direction: column; gap: 1.25rem; }
+.port-mods-title { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; }
+.port-mods-icon { border-radius: var(--radius-small); }
+.port-mods-title h1 { font-size: clamp(2.2rem, 4.5vw, 3.25rem); }
+.port-mods-sub { margin-top: 0.35rem; color: var(--muted); }
+
+.port-mods { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.port-mods-filter { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.port-mods-filter ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.category { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; width: 100%; padding: 0.5rem 0.75rem; border: 1px solid transparent; border-radius: var(--radius-small); background: none; color: var(--muted); font: 500 0.95rem var(--sans); text-align: left; cursor: pointer; transition: color 0.15s, background 0.15s; }
+.category span { color: var(--faint); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.category:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+.category[aria-pressed="true"] { color: var(--text); background: var(--surface); border-color: var(--line-strong); }
+.category[aria-pressed="true"] span { color: var(--accent); }
+
+@media (max-width: 52rem) {
+  .port-mods { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .port-mods-filter { position: static; min-width: 0; }
+  .port-mods .mod-search { flex-basis: 10rem; min-width: 0; }
+  .port-mods-filter .mods-ports-label { display: none; }
+  .port-mods-filter ul { flex-direction: row; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.25rem; }
+  .category { width: auto; flex: none; border-color: var(--line-strong); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.88rem; }
+}
+@media (max-width: 34rem) {
+  .port-mods-title { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .port-mods-icon { width: 48px; height: 48px; }
+  .port-mods-title .btn { grid-column: 1 / -1; justify-self: start; }
+}
 
 /* /mods/: a compact head with the actions beside it, then ports in a sidebar
    beside the recent mods as rows. */

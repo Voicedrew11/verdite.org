@@ -20,14 +20,24 @@ test("manifest: a full mod is read", () => {
   const result = parseManifest(JSON.stringify({
     mods: [{
       id: "kf4-journal", game: "holyland", summary: "A journal.", about: "One\nline.\n\nTwo.",
-      tags: ["interface"], screenshots: ["shots/a.png", { file: "./shots/b.webp", caption: "B" }], download: "journal-*.zip",
+      categories: ["interface"], screenshots: ["shots/a.png", { file: "./shots/b.webp", caption: "B" }], download: "journal-*.zip",
     }],
   }), GAMES);
   assert.deepEqual(result.problems, []);
   assert.deepEqual(result.mods[0], {
-    id: "kf4-journal", game: "holyland", name: "", summary: "A journal.", about: ["One line.", "Two."], tags: ["interface"],
+    id: "kf4-journal", game: "holyland", name: "", summary: "A journal.", about: ["One line.", "Two."], categories: ["interface"],
     screenshots: [{ file: "shots/a.png", caption: "" }, { file: "shots/b.webp", caption: "B" }], download: "journal-*.zip",
   });
+});
+
+test("manifest: categories come from the fixed set", () => {
+  const read = (extra: object) => parseManifest(JSON.stringify({ mods: [{ id: "m1", game: "holyland", summary: "S.", ...extra }] }), GAMES);
+  assert.deepEqual(read({ categories: ["graphics", "fixes", "graphics"] }).mods[0]?.categories, ["graphics", "fixes"]);
+  assert.deepEqual(read({}).mods[0]?.categories, []);
+  assert.match(read({ categories: ["shaders"] }).problems[0] ?? "", /isn't one of the categories/);
+  assert.match(read({ categories: ["gameplay", "audio", "tools", "fixes"] }).problems[0] ?? "", /at most 3/);
+  // Old free tags: the ones that are categories still count, the rest are dropped.
+  assert.deepEqual(read({ tags: ["translation", "text"] }).mods[0]?.categories, ["translation"]);
 });
 
 test("manifest: bad JSON and missing list are problems, not crashes", () => {
@@ -131,7 +141,7 @@ test("release: newest with exactly one match", () => {
 
 function mod(repo: string, id: string): ListedMod {
   return {
-    id, game: "holyland", repo, owner: repo.split("/")[0] ?? "", name: id, summary: "", about: [], tags: [], version: "v1",
+    id, game: "holyland", repo, owner: repo.split("/")[0] ?? "", name: id, summary: "", about: [], categories: [], version: "v1",
     published: "", releaseUrl: "", download: { name: "", pattern: "*.zip", url: "", size_bytes: 0, sha256: "", install_as: "folder", folder: id },
     hasCode: false, game_mod_id: id, requires: [], settings: [], keys: [], screenshots: [], sourceCommit: "",
   };

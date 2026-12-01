@@ -10,6 +10,7 @@ import { listing, modPath, type ListedMod } from "../../../data/mods";
 import { modPort } from "../../../data/mod-ports";
 import { screenshotImage } from "../../../data/mod-images";
 import { modDownloads } from "../../../data/mod-downloads";
+import { categoryLabel } from "../../../data/mod-categories";
 
 import.meta.glob("../../../styles/themes/*.css", { eager: true });
 
@@ -40,7 +41,7 @@ const installLink = install.link_scheme ? `${install.link_scheme}://install/${mo
         <a class="back-link" href={`/mods/${mod.game}/`}>← {game.name} mods</a>
         <h1>{mod.name}</h1>
         <p class="lede">{mod.summary}</p>
-        <p class="mod-meta">by <a href={`https://github.com/${mod.owner}`}>{mod.owner}</a>{mod.tags.map((t) => <span class="pill">{t}</span>)}</p>
+        <p class="mod-meta">by <a href={`https://github.com/${mod.owner}`}>{mod.owner}</a>{mod.categories.map((c) => <a class="pill" href={`/mods/${mod.game}/?category=${c}`}>{categoryLabel(c)}</a>)}</p>
         {mod.hasCode && (
           <p class="notice">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16.5v.5" /></svg>

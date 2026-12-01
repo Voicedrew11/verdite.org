@@ -15,11 +15,18 @@ our own: GitHub runs the sync and Cloudflare serves the static pages, both on fr
    zip, downloads it once, checks GitHub's SHA-256, and hands the zip to its game's format (below), which checks
    the packing, reads the game's own `mod.json` and says whether it holds code.
 4. The result goes in `src/data/mods.generated.json`. When it changed, the workflow commits it, and the push makes
-   Cloudflare rebuild the site: `/mods/`, `/mods/<game>/` (search, tags, sort), `/mods/<game>/<id>/`,
+   Cloudflare rebuild the site: `/mods/`, `/mods/<game>/` (categories, search, sort), `/mods/<game>/<id>/`,
    `/mods/status/`, the launcher feeds `/mods.json` and `/mods/<game>/mods.json`, and each mod's signed
    `entry.json` (below). The schema modders' editors
    use, `/schema/verdite-mods-1.json`, is built from the same limits and game list the sync checks with.
    Screenshots are fetched from the modder's repo at the pinned commit and resized during the build.
+
+## Categories
+
+A mod picks up to three from the fixed list in `src/data/mod-categories.ts` (`"categories"` in its manifest). The
+schema, the sync's checks, the add page and the port lists' filters all read that table; to add a category, add a
+row. Never rename an id: mods using it would drop off at the next sync. Manifests from before categories had free
+`"tags"`; any of those that are category ids still count, so old repos keep their place until they switch.
 
 ## Ports and formats
 

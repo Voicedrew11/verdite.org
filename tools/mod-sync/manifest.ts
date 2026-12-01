@@ -4,6 +4,8 @@
 // The published schema (src/pages/schema/verdite-mods-1.json.ts) says the
 // same for editors; keep them alike.
 
+import { MAX_CATEGORIES, modCategoryIds } from "../../src/data/mod-categories.ts";
+
 export const MANIFEST_FILE = "verdite-mods.json";
 
 /** A mod as its repo describes it, checked. */
@@ -14,7 +16,8 @@ export interface ManifestMod {
   name: string;
   summary: string;
   about: string[];
-  tags: string[];
+  /** Ids from mod-categories.ts, at most MAX_CATEGORIES. */
+  categories: string[];
   screenshots: { file: string; caption: string }[];
   /** Which release asset is the download: a file name where * matches anything. */
   download: string;
@@ -30,15 +33,12 @@ export const LIMITS = {
   name_chars: 60,
   summary_chars: 160,
   about_chars: 4000,
-  tags: 6,
-  tag_chars: 24,
   screenshots: 8,
   caption_chars: 120,
   path_chars: 200,
 };
 
 const ID = /^[a-z0-9][a-z0-9-]{1,39}$/;
-const TAG = /^[a-z0-9][a-z0-9-]*$/;
 const PATTERN = /^[A-Za-z0-9._+*-]+\.zip$/;
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 
@@ -93,7 +93,7 @@ function parseMod(entry: unknown, games: readonly string[], where: string, probl
   const summary = optionalText(entry.summary, "summary", LIMITS.summary_chars, failMod);
   if (!summary) failMod(`"summary" is needed: one line for the mod's card.`);
   const about = paragraphs(optionalText(entry.about, "about", LIMITS.about_chars, failMod));
-  const tags = parseTags(entry.tags, failMod);
+  const categories = parseCategories(entry, failMod);
   const screenshots = parseScreenshots(entry.screenshots, failMod);
 
   const download = entry.download === undefined ? "*.zip" : entry.download;
@@ -102,7 +102,7 @@ function parseMod(entry: unknown, games: readonly string[], where: string, probl
   }
 
   if (problems.length > before) return null;
-  return { id, game, name, summary, about, tags, screenshots, download: download as string };
+  return { id, game, name, summary, about, categories, screenshots, download: download as string };
 }
 
 function optionalText(value: unknown, field: string, max: number, fail: (m: string) => void): string {
@@ -122,21 +122,27 @@ function paragraphs(text: string): string[] {
   return text.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
 }
 
-function parseTags(value: unknown, fail: (m: string) => void): string[] {
-  if (value === undefined) return [];
-  if (!Array.isArray(value) || value.length > LIMITS.tags) {
-    fail(`"tags" is a list of at most ${LIMITS.tags} words.`);
+function parseCategories(entry: Record<string, unknown>, fail: (m: string) => void): string[] {
+  // Before categories, mods had free "tags": the ones that are category ids still count.
+  if (entry.categories === undefined) {
+    const tags = Array.isArray(entry.tags) ? entry.tags : [];
+    return [...new Set(tags.filter((t): t is string => typeof t === "string" && modCategoryIds.includes(t)))].slice(0, MAX_CATEGORIES);
+  }
+  const value = entry.categories;
+  const known = `one of: ${modCategoryIds.join(", ")}`;
+  if (!Array.isArray(value) || value.length > MAX_CATEGORIES) {
+    fail(`"categories" is a list of at most ${MAX_CATEGORIES}, each ${known}.`);
     return [];
   }
-  const tags: string[] = [];
-  for (const tag of value) {
-    if (typeof tag !== "string" || !TAG.test(tag) || tag.length > LIMITS.tag_chars) {
-      fail(`each tag is lower-case letters, digits and dashes, at most ${LIMITS.tag_chars} long.`);
+  const categories: string[] = [];
+  for (const id of value) {
+    if (typeof id !== "string" || !modCategoryIds.includes(id)) {
+      fail(`category "${String(id).slice(0, 40)}" isn't one of the categories. Use ${known}.`);
       return [];
     }
-    if (!tags.includes(tag)) tags.push(tag);
+    if (!categories.includes(id)) categories.push(id);
   }
-  return tags;
+  return categories;
 }
 
 function parseScreenshots(value: unknown, fail: (m: string) => void): ManifestMod["screenshots"] {

@@ -3,6 +3,7 @@
 // with (tools/mod-sync/manifest.ts, src/data/mod-games.ts).
 import type { APIRoute } from "astro";
 import { modGameSlugs } from "../../data/mod-games";
+import { MAX_CATEGORIES, modCategories } from "../../data/mod-categories";
 import { LIMITS } from "../../../tools/mod-sync/manifest";
 
 const picture = "\\.([Pp][Nn][Gg]|[Jj][Pp][Ee]?[Gg]|[Ww][Ee][Bb][Pp])$";
@@ -30,7 +31,13 @@ const schema = {
           name: { type: "string", maxLength: LIMITS.name_chars, description: "Defaults to mod.json's name, then the id." },
           summary: { type: "string", minLength: 1, maxLength: LIMITS.summary_chars, description: "One line for the mod's card." },
           about: { type: "string", maxLength: LIMITS.about_chars, description: "Plain text for the mod's page; a blank line starts a paragraph." },
-          tags: { type: "array", maxItems: LIMITS.tags, items: { type: "string", pattern: "^[a-z0-9][a-z0-9-]*$", maxLength: LIMITS.tag_chars } },
+          categories: {
+            type: "array",
+            maxItems: MAX_CATEGORIES,
+            uniqueItems: true,
+            items: { enum: modCategories.map((c) => c.id) },
+            description: `Where the mod is filed: up to ${MAX_CATEGORIES} of ${modCategories.map((c) => c.id).join(", ")}.`,
+          },
           screenshots: {
             type: "array",
             maxItems: LIMITS.screenshots,

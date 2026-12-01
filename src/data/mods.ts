@@ -21,7 +21,8 @@ export interface ListedMod {
   summary: string;
   /** Paragraphs of plain text. */
   about: string[];
-  tags: string[];
+  /** Ids from mod-categories.ts. */
+  categories: string[];
   /** The release tag the download comes from. */
   version: string;
   /** ISO date the release was published. */

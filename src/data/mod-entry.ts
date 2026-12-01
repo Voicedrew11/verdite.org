@@ -19,7 +19,8 @@ export function modEntry(m: ListedMod) {
     published: m.published,
     has_code: m.hasCode,
     requires: m.requires,
-    tags: m.tags,
+    // Named "tags" since version 1; now always category ids (mod-categories.ts).
+    tags: m.categories,
     page: `${SITE}/mods/${m.game}/${m.id}/`,
     source: `https://github.com/${m.repo}`,
     download: {

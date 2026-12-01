@@ -67,7 +67,7 @@ function countLabel(count: number): string {
       <div class="mods-main">
         <h2 class="mods-section-title">Recently updated</h2>
         {recent.length === 0 ? (
-          <p class="muted-text">No mods listed yet. <a href="/mods/add/">Yours could be the first.</a></p>
+          <p class="muted-text">No mods yet. <a href="/mods/add/">List a mod</a></p>
         ) : (
           <div class="mod-rows">{recent.map((mod) => <ModCard mod={mod} portName={modPort(mod.game).game.name} />)}</div>
         )}

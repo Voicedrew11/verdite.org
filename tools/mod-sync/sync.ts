@@ -161,7 +161,7 @@ async function readMod(
     name: mod.name || facts.name || mod.id,
     summary: mod.summary,
     about: mod.about,
-    tags: mod.tags,
+    categories: mod.categories,
     version: release.tag,
     published: release.published,
     releaseUrl: release.page,
