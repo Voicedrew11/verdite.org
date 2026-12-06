@@ -1,6 +1,113 @@
 {
-  "updated": "2026-11-30T00:00:00.000Z",
+  "updated": "2026-12-06T08:40:03.148Z",
   "mods": [],
-  "repos": [],
-  "checked": []
+  "repos": [
+    {
+      "repo": "PerdueEgg/holyland-mods",
+      "state": "awaiting-approval",
+      "mods": [
+        "kf4-retranslation",
+        "kf4-signs",
+        "kf4-journal",
+        "kf4-modern-menus"
+      ],
+      "problems": [],
+      "conflicts": [],
+      "seen": {
+        "commit": "be108af61c6ea251fe15ba6870d40c740b156b26",
+        "commit_etag": "W/\"2edb92c74a4e6ffd676076623d9ebda0a181e26191ad131c7ecbabe8259ce4fe\"",
+        "releases_etag": "W/\"f810bc3871a391d42af00c522d73de309fa0104908507773f001c7913f258529\""
+      }
+    }
+  ],
+  "checked": [
+    {
+      "key": "holyland:839460813:2026-12-06T04:23:03Z@kf4-retranslation-1.0.zip",
+      "sha256": "4a4eec103bdb27c82b443efe6ed1301d45463e39076187c3b77f6ce04aa07110",
+      "install_as": "folder",
+      "folder": "kf4-retranslation",
+      "game_mod_id": "kf4-retranslation",
+      "hasCode": false,
+      "name": "Retranslation",
+      "requires": [],
+      "settings": [],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:839460624:2026-12-06T04:22:57Z@kf4-signs-1.0.zip",
+      "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
+      "install_as": "folder",
+      "folder": "kf4-signs",
+      "game_mod_id": "kf4-signs",
+      "hasCode": false,
+      "name": "Sharper Signs",
+      "requires": [],
+      "settings": [],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:839460012:2026-12-06T04:22:43Z@kf4-journal-1.0.zip",
+      "sha256": "a1f8d2e3268b270fb7f67e0528054b260f6f87e97448946617d2f920cc99b0d2",
+      "install_as": "folder",
+      "folder": "kf4-journal",
+      "game_mod_id": "kf4-journal",
+      "hasCode": true,
+      "name": "Journal",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show Everything",
+          "help": "Every creature, person and chronicle page, as if all were found. Off again brings back what this game has found: nothing is lost."
+        }
+      ],
+      "keys": [
+        {
+          "label": "Journal",
+          "default_key": "B"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "key": "holyland:839440638:2026-12-06T04:15:47Z@kf4-modern-menus-1.0.1.zip",
+      "sha256": "6bfd14f18d2a0ae4d6b45658dfdb7d14398ef64a503949c57726b99e5f804606",
+      "install_as": "folder",
+      "folder": "kf4-modern-menus",
+      "game_mod_id": "kf4-modern-menus",
+      "hasCode": true,
+      "name": "Modern Menus",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Replace the Game's Menu",
+          "help": "The game's menu button opens this mod's main menu in place of the game's own. Its System line opens the game's own menu."
+        }
+      ],
+      "keys": [
+        {
+          "label": "Main Menu",
+          "default_key": ""
+        },
+        {
+          "label": "Equipment",
+          "default_key": "E"
+        },
+        {
+          "label": "Items",
+          "default_key": ""
+        },
+        {
+          "label": "Magic",
+          "default_key": ""
+        },
+        {
+          "label": "Arrange",
+          "default_key": ""
+        }
+      ],
+      "problems": []
+    }
+  ]
 }
