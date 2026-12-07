@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T05:47:49.631Z",
+  "updated": "2026-12-07T06:17:12.857Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -216,13 +216,13 @@
       "conflicts": [],
       "seen": {
         "commit": "e0f036a5120bd5666544106cb354937b34349415",
-        "commit_etag": "W/\"673fae7e51c46bb4c8ab3743b2ddc1b6441be3c5d1ba55b6c7459448c789254b\"",
-        "releases_etag": "W/\"4851e3d7b58783771406ca1c593836321fa0d245374e35a8182f1d12f38c9e05\""
+        "commit_etag": "W/\"2991f84db3bba2695c209aa89388a92421586df7d3a6d7ac12b5321615a5a0d1\"",
+        "releases_etag": "W/\"7e588b2451a078f8c41a2144b03fa28ccc1627d69a4bbf93e8f84489d1ecec2e\""
       }
     },
     {
       "repo": "Veruskaaaa/Wand-Enhancer",
-      "state": "awaiting-approval",
+      "state": "hidden",
       "mods": [],
       "problems": [],
       "conflicts": [],
