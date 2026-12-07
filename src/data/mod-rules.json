@@ -1,5 +1,8 @@
 {
-  "approved_owners": ["Voicedrew11"],
+  "approved_owners": [
+    "Voicedrew11",
+    "PerdueEgg"
+  ],
   "declined_owners": [],
   "hidden_repos": []
 }
