@@ -1,10 +1,211 @@
 {
-  "updated": "2026-12-07T05:47:15.710Z",
-  "mods": [],
+  "updated": "2026-12-07T05:47:49.631Z",
+  "mods": [
+    {
+      "id": "kf4-journal",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Journal",
+      "summary": "A Journal on B: a bestiary with each enemy's turning model, stats and drops, the people you have met, and the lore pages.",
+      "about": [
+        "A Journal on its own key (B), in three parts.",
+        "Bestiary: every enemy, in the order you are likely to meet them, with its model turning in the window. An enemy shows as ??? until one of you lands a blow on the other; kill one to learn the rest: its description, life, experience, gold, offense, defense and kill count. Each drop shows once it has dropped.",
+        "Recollection: the people you have met, with their models, descriptions and the words you have heard.",
+        "Chronicle: the lore pages, one entry a subject, each part filled in as you read it.",
+        "Progress is kept with each save. The enemy names come from Prima's official strategy guide; with the Retranslation mod on, they follow the retranslation. It works on its own, and is also the Journal of the Modern Menus mod's main menu."
+      ],
+      "categories": [
+        "interface",
+        "content"
+      ],
+      "version": "v1.0.1",
+      "published": "2026-12-06T04:24:50Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "download": {
+        "name": "kf4-journal-1.0.zip",
+        "pattern": "kf4-journal-*.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-journal-1.0.zip",
+        "size_bytes": 3158980,
+        "sha256": "a1f8d2e3268b270fb7f67e0528054b260f6f87e97448946617d2f920cc99b0d2",
+        "install_as": "folder",
+        "folder": "kf4-journal"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-journal",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show Everything",
+          "help": "Every creature, person and chronicle page, as if all were found. Off again brings back what this game has found: nothing is lost."
+        }
+      ],
+      "keys": [
+        {
+          "label": "Journal",
+          "default_key": "B"
+        }
+      ],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/journal-bestiary.png",
+          "caption": "The Bestiary"
+        }
+      ],
+      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+    },
+    {
+      "id": "kf4-modern-menus",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Modern Menus",
+      "summary": "All of the game's menus remade in the style of Dark Souls and Elden Ring. Needs the Journal mod for its Journal.",
+      "about": [
+        "All of the menus of King's Field: The Ancient City remade in the style of Dark Souls and Elden Ring, each the whole screen over the world, with the HUD hidden.",
+        "Main menu: in place of the game's own, opened by its menu button, with the game's own buttons and your status. Its System line opens the game's original menu for loading, settings and quitting.",
+        "Equipment: a box for each slot with the game's pictures of the items, a grid of what can go in it, and your character in their gear, built from the game's own equipment models. It works with Holyland's weapon swap: two weapons, two spells and five shortcuts.",
+        "Status: everything about your character, with records kept with each save (play time, distance traveled, enemies killed, hits, spells cast, items used).",
+        "Items and Magic: grids of what you carry, by category, and your spells, to use or cast. Arrange: what the other menus show.",
+        "The main menu's Journal line needs the Journal mod, which is styled to match; without it that line is dimmed."
+      ],
+      "categories": [
+        "interface"
+      ],
+      "version": "v1.0.1",
+      "published": "2026-12-06T04:24:50Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "download": {
+        "name": "kf4-modern-menus-1.0.1.zip",
+        "pattern": "kf4-modern-menus-*.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-modern-menus-1.0.1.zip",
+        "size_bytes": 2209780,
+        "sha256": "6bfd14f18d2a0ae4d6b45658dfdb7d14398ef64a503949c57726b99e5f804606",
+        "install_as": "folder",
+        "folder": "kf4-modern-menus"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-modern-menus",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Replace the Game's Menu",
+          "help": "The game's menu button opens this mod's main menu in place of the game's own. Its System line opens the game's own menu."
+        }
+      ],
+      "keys": [
+        {
+          "label": "Main Menu",
+          "default_key": ""
+        },
+        {
+          "label": "Equipment",
+          "default_key": "E"
+        },
+        {
+          "label": "Items",
+          "default_key": ""
+        },
+        {
+          "label": "Magic",
+          "default_key": ""
+        },
+        {
+          "label": "Arrange",
+          "default_key": ""
+        }
+      ],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/modern-menus-equipment.png",
+          "caption": "Equipment: a box for each slot, with the weapon swap's slots"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/modern-menus-equipment-grid.png",
+          "caption": "Choosing a weapon, with what it would change"
+        }
+      ],
+      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+    },
+    {
+      "id": "kf4-retranslation",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Retranslation",
+      "summary": "A new English translation from the Japanese release: all the text, item and spell names, and the signs as new pictures.",
+      "about": [
+        "A new English translation of King's Field: The Ancient City, made from the Japanese release (King's Field IV). It covers every message, item and spell description, lore page, character profile and line of dialogue, the item and spell names, and the signs, gravestones and inscriptions, which are new pictures in the game's style, drawn four times as fine for higher resolutions.",
+        "It works with the US disc. With the Journal and Modern Menus mods, their names and descriptions follow the translation. With Sharper Signs also on, each sign this mod translates shows its own picture.",
+        "The translation is made from a workbook (KF4_retranslation.ods in the mod's folder) with the Japanese, the US text and the new English side by side; build_text.py builds the game's text from it."
+      ],
+      "categories": [
+        "translation"
+      ],
+      "version": "v1.0.1",
+      "published": "2026-12-06T04:24:50Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "download": {
+        "name": "kf4-retranslation-1.0.zip",
+        "pattern": "kf4-retranslation-*.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-retranslation-1.0.zip",
+        "size_bytes": 25567573,
+        "sha256": "4a4eec103bdb27c82b443efe6ed1301d45463e39076187c3b77f6ce04aa07110",
+        "install_as": "folder",
+        "folder": "kf4-retranslation"
+      },
+      "hasCode": false,
+      "game_mod_id": "kf4-retranslation",
+      "requires": [],
+      "settings": [],
+      "keys": [],
+      "screenshots": [],
+      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+    },
+    {
+      "id": "kf4-signs",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Sharper Signs",
+      "summary": "The US signs, gravestones and inscriptions redrawn four times as fine, so they stay sharp at higher resolutions.",
+      "about": [
+        "The US release's signs, gravestones and inscriptions redrawn four times as fine, in the game's own style, with new sign arrows. Holyland draws them in place of the game's pictures, so they stay sharp at higher resolutions.",
+        "With the Retranslation mod also on, each sign it translates shows its own picture instead."
+      ],
+      "categories": [
+        "graphics"
+      ],
+      "version": "v1.0.1",
+      "published": "2026-12-06T04:24:50Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "download": {
+        "name": "kf4-signs-1.0.zip",
+        "pattern": "kf4-signs-*.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-signs-1.0.zip",
+        "size_bytes": 22936150,
+        "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
+        "install_as": "folder",
+        "folder": "kf4-signs"
+      },
+      "hasCode": false,
+      "game_mod_id": "kf4-signs",
+      "requires": [],
+      "settings": [],
+      "keys": [],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/signs.png",
+          "caption": "A shop sign, four times as fine"
+        }
+      ],
+      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+    }
+  ],
   "repos": [
     {
       "repo": "PerdueEgg/holyland-mods",
-      "state": "awaiting-approval",
+      "state": "listed",
       "mods": [
         "kf4-retranslation",
         "kf4-signs",
@@ -15,8 +216,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e0f036a5120bd5666544106cb354937b34349415",
-        "commit_etag": "W/\"ea724ce950111df7f88a2d45ee906ec3c36f97ab1a2718836ba239150fd23796\"",
-        "releases_etag": "W/\"672277b8da4908449cf2bf9f15a71fd4c5a982cacb4bf22c417046a03d998fd3\""
+        "commit_etag": "W/\"673fae7e51c46bb4c8ab3743b2ddc1b6441be3c5d1ba55b6c7459448c789254b\"",
+        "releases_etag": "W/\"4851e3d7b58783771406ca1c593836321fa0d245374e35a8182f1d12f38c9e05\""
       }
     },
     {
