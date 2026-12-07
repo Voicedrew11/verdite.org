@@ -1,5 +1,5 @@
 // Turns what the sync found in each repo into the site's listing: applies the
-// rules (approved owners, hidden repos), settles two repos claiming one id,
+// rules (approved and declined owners, hidden repos), settles two repos claiming one id,
 // and keeps a repo's earlier listing when GitHub failed to answer for it.
 // No I/O here, so it is tested directly (mod-sync.test.ts).
 
@@ -8,6 +8,8 @@ import type { CheckedAsset, ListedMod, ModListing, RepoStatus } from "../../src/
 /** src/data/mod-rules.json */
 export interface Rules {
   approved_owners: string[];
+  /** Accounts turned down: never listed, and never asked about again. */
+  declined_owners: string[];
   hidden_repos: string[];
 }
 
@@ -28,11 +30,16 @@ export interface RepoReport {
 export const NOT_SEEN: RepoStatus["seen"] = { commit: "", commit_etag: "", releases_etag: "" };
 
 export function isApproved(rules: Rules, owner: string): boolean {
-  return rules.approved_owners.some((o) => o.toLowerCase() === owner.toLowerCase());
+  return hasOwner(rules.approved_owners, owner);
 }
 
 export function isHidden(rules: Rules, repo: string): boolean {
-  return rules.hidden_repos.some((r) => r.toLowerCase() === repo.toLowerCase());
+  const owner = repo.split("/")[0] ?? "";
+  return rules.hidden_repos.some((r) => r.toLowerCase() === repo.toLowerCase()) || hasOwner(rules.declined_owners, owner);
+}
+
+function hasOwner(owners: string[], owner: string): boolean {
+  return owners.some((o) => o.toLowerCase() === owner.toLowerCase());
 }
 
 export function assembleListing(

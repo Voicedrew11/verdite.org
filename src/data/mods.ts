@@ -2,7 +2,7 @@
 // written to mods.generated.json and committed, so each change is a commit and
 // a site build. Pages read it here; nothing else is fetched to list mods.
 //
-// Who may list: mod-rules.json (edited by hand). Which ports take mods, and
+// Who may list: mod-rules.json (by /approve and /decline comments, or by hand). Which ports take mods, and
 // their formats: mod-games.ts.
 
 import generated from "./mods.generated.json";

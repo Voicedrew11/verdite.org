@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { strToU8, zipSync } from "fflate";
 import type { ListedMod, ModListing } from "../../src/data/mods.ts";
+import { decide, decisionIn, ownerIn } from "./approval.ts";
 import { addDay, downloadCounts, DAYS_KEPT } from "./download-stats.ts";
 import { checkDownload, sha256Hex } from "./download.ts";
 import { formats } from "./formats/index.ts";
@@ -150,15 +151,15 @@ function report(repo: string, mods: ListedMod[], unreachable = false): RepoRepor
   return { repo, owner: repo.split("/")[0] ?? "", mods, failedIds: [], problems: [], seen: NOT_SEEN, unreachable };
 }
 const EMPTY: ModListing = { updated: "then", mods: [], repos: [], checked: [] };
-const RULES: Rules = { approved_owners: ["Alice", "bob"], hidden_repos: ["bob/hidden"] };
+const RULES: Rules = { approved_owners: ["Alice", "bob"], declined_owners: ["Mallory"], hidden_repos: ["bob/hidden"] };
 
 test("listing: approval and hiding", () => {
   const listing = assembleListing(
-    [report("alice/a", [mod("alice/a", "a")]), report("eve/e", [mod("eve/e", "e")]), report("bob/hidden", [mod("bob/hidden", "h")])],
+    [report("alice/a", [mod("alice/a", "a")]), report("eve/e", [mod("eve/e", "e")]), report("bob/hidden", [mod("bob/hidden", "h")]), report("mallory/m", [mod("mallory/m", "m")])],
     RULES, EMPTY, [], "now",
   );
   assert.deepEqual(listing.mods.map((m) => m.id), ["a"]);
-  assert.deepEqual(listing.repos.map((r) => [r.repo, r.state]), [["alice/a", "listed"], ["bob/hidden", "hidden"], ["eve/e", "awaiting-approval"]]);
+  assert.deepEqual(listing.repos.map((r) => [r.repo, r.state]), [["alice/a", "listed"], ["bob/hidden", "hidden"], ["eve/e", "awaiting-approval"], ["mallory/m", "hidden"]]);
   assert.equal(listing.updated, "now");
 });
 
@@ -210,4 +211,22 @@ test("sign: each entry is signed over its exact text, and signs the same again",
   const der = Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(publicKeyHex(privateKey), "hex")]);
   const rebuilt = { key: der, format: "der" as const, type: "spki" as const };
   assert.ok(verify(null, Buffer.from(one.text, "utf8"), rebuilt, Buffer.from(one.signature, "hex")));
+});
+
+test("approval: commands, owners and the rules they make", () => {
+  assert.equal(decisionIn("/approve"), "approve");
+  assert.equal(decisionIn("  /Decline\nnot this one"), "decline");
+  assert.equal(decisionIn("Looks good, /approve"), null);
+  assert.equal(ownerIn("Mod approval: PerdueEgg"), "PerdueEgg");
+  assert.equal(ownerIn("Mod approval: a b"), null);
+  assert.equal(ownerIn("Mod approval: x\"; rm -rf /"), null);
+  assert.equal(ownerIn("Something else: alice"), null);
+
+  const approved = decide(RULES, "mallory", "approve");
+  assert.deepEqual(approved.approved_owners, ["Alice", "bob", "mallory"]);
+  assert.deepEqual(approved.declined_owners, []);
+  const declined = decide(RULES, "BOB", "decline");
+  assert.deepEqual(declined.approved_owners, ["Alice"]);
+  assert.deepEqual(declined.declined_owners, ["Mallory", "BOB"]);
+  assert.deepEqual(decide(RULES, "alice", "approve").approved_owners, ["bob", "alice"]);
 });

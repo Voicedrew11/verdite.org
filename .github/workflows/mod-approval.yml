@@ -1,0 +1,71 @@
+# A member comments /approve or /decline on a "Mod approval: <owner>" issue
+# (opened by mod-sync.yml): this updates src/data/mod-rules.json, closes the
+# issue, and runs the sync so approved mods show within minutes. Comments
+# from anyone without write access to this repo are ignored. See docs/MODS.md.
+name: Mod approval
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  # Shared with mod-sync.yml and mod-stats.yml: all commit to main.
+  group: mod-data
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'mod-approval') &&
+      (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/decline'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      COMMENTER: ${{ github.event.comment.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      COMMENT_BODY: ${{ github.event.comment.body }}
+    steps:
+      - name: Only members with write access decide
+        run: |
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENTER/permission" --jq .permission)
+          case "$permission" in
+            admin|maintain|write) ;;
+            *) echo "$COMMENTER has $permission access; ignored."; exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Update the rules
+        id: rules
+        run: echo "result=$(node tools/mod-sync/approval.ts)" >> "$GITHUB_OUTPUT"
+      - name: Commit, close the issue and run the sync
+        if: steps.rules.outputs.result != ''
+        env:
+          RESULT: ${{ steps.rules.outputs.result }}
+        run: |
+          decision=${RESULT%% *}
+          owner=${RESULT#* }
+          if ! git diff --quiet -- src/data/mod-rules.json; then
+            git config user.name "verdite-mod-sync"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/mod-rules.json
+            git commit -m "Mod rules: ${decision} ${owner} (by ${COMMENTER}, #${ISSUE})"
+            git pull --rebase
+            git push
+          fi
+          if [ "$decision" = approve ]; then
+            note="Approved by @${COMMENTER}. Their mods appear on the site within a few minutes."
+          else
+            note="Declined by @${COMMENTER}. Their repos show as hidden on /mods/status/; comment /approve here to change that."
+          fi
+          gh issue close "$ISSUE" --comment "$note"
+          gh workflow run mod-sync.yml

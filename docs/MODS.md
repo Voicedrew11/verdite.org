@@ -96,9 +96,19 @@ The current key's public half (made 2026-11-30):
 
 ## Approving and hiding (src/data/mod-rules.json)
 
-- `approved_owners`: GitHub accounts whose mods are listed. The sync opens an issue labelled `mod-approval` for each
-  new account. To approve, add the account here and close the issue; editing this file runs the sync straight away.
-- `hidden_repos`: `owner/name` to take off the site, whoever owns them.
+The sync opens an issue labelled `mod-approval` for each new account ("Mod approval: <owner>"). Comment on it:
+
+- `/approve`: the account goes in `approved_owners`, the issue closes, and the sync runs, so their mods show within
+  minutes. Later releases publish on their own.
+- `/decline`: the account goes in `declined_owners`. Its repos show as hidden on `/mods/status/` and it isn't asked
+  about again. `/approve` on the same issue later undoes it.
+
+`.github/workflows/mod-approval.yml` does this, and only for people with write access to this repo. Editing the file
+by hand works too, and also runs the sync straight away. The third list, `hidden_repos`, takes single `owner/name`
+repos off the site, whoever owns them.
+
+Before approving, look at the repo: whether the mods are what they say, and, for a mod with code (`.dll`/`.so`),
+that its source is there. The site doesn't read the code; approving says Verdite trusts the account.
 
 If GitHub doesn't answer for a repo, its earlier listing is kept. If a repo breaks its manifest or a release,
 its mods drop off and `/mods/status/` says why.

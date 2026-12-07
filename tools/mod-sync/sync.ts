@@ -232,7 +232,10 @@ async function askForApprovals(listing: ModListing): Promise<void> {
       "",
       ...repos.map((r) => `- [${r.repo}](https://github.com/${r.repo}): ${r.mods.join(", ") || "no mods read yet"}${r.problems.length ? ` (${r.problems.length} problem(s))` : ""}`),
       "",
-      `To approve, add \`${owner}\` to \`approved_owners\` in \`src/data/mod-rules.json\` and close this issue. Their mods appear at the next sync, and later releases publish on their own.`,
+      "Comment `/approve` to list their mods: they appear within a few minutes, and later releases publish on their own.",
+      "Comment `/decline` to leave them off: their repos show as hidden and they aren't asked about again.",
+      "",
+      "Either one updates `src/data/mod-rules.json` and closes this issue (`.github/workflows/mod-approval.yml`).",
     ].join("\n");
     await github.json(`/repos/${here}/issues`, {
       method: "POST",
