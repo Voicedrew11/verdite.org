@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T22:40:46.120Z",
+  "updated": "2026-12-08T08:05:37.353Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -216,8 +216,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e0f036a5120bd5666544106cb354937b34349415",
-        "commit_etag": "W/\"f92d317a7ac645d720335d612b1351a6526a4b2b7e93b4a4ec5408fb0daaf811\"",
-        "releases_etag": "W/\"514016e028cae5c4f072fbe9756d8e1cde1006e4edbf13067b4547efc769c740\""
+        "commit_etag": "W/\"2aa01a9e587e27ef6a9b42c320d9e4709364dd4faa0a1ae41a3b5896aa81791f\"",
+        "releases_etag": "W/\"4477ba7ccd81c8af52daf6fad537da01c4b1dd43315f01e1c09a973ed286f66c\""
       }
     },
     {
