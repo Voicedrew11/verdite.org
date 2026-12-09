@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T20:45:45.181Z",
+  "updated": "2026-12-09T05:25:03.794Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -19,15 +19,15 @@
         "interface",
         "content"
       ],
-      "version": "v1.0.1",
-      "published": "2026-12-06T04:24:50Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "version": "v1.0.5",
+      "published": "2026-12-09T03:40:56Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
       "download": {
-        "name": "kf4-journal-1.0.zip",
+        "name": "kf4-journal-1.0.2.zip",
         "pattern": "kf4-journal-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-journal-1.0.zip",
-        "size_bytes": 3158980,
-        "sha256": "a1f8d2e3268b270fb7f67e0528054b260f6f87e97448946617d2f920cc99b0d2",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-journal-1.0.2.zip",
+        "size_bytes": 3203474,
+        "sha256": "a9a18f39f32da7b91080d767833e9ff479d5c954830bcaca855f6c020d9e84a4",
         "install_as": "folder",
         "folder": "kf4-journal"
       },
@@ -48,11 +48,11 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/journal-bestiary.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/journal-bestiary.png",
           "caption": "The Bestiary"
         }
       ],
-      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
     },
     {
       "id": "kf4-modern-menus",
@@ -63,7 +63,7 @@
       "summary": "All of the game's menus remade in the style of Dark Souls and Elden Ring. Needs the Journal mod for its Journal.",
       "about": [
         "All of the menus of King's Field: The Ancient City remade in the style of Dark Souls and Elden Ring, each the whole screen over the world, with the HUD hidden.",
-        "Main menu: in place of the game's own, opened by its menu button, with the game's own buttons and your status. Its System line opens the game's original menu for loading, settings and quitting.",
+        "Main menu: in place of the game's own, opened by its menu button, with the game's own buttons and your status. Its System line opens the game's own System screen for loading, settings and quitting.",
         "Equipment: a box for each slot with the game's pictures of the items, a grid of what can go in it, and your character in their gear, built from the game's own equipment models. It works with Holyland's weapon swap: two weapons, two spells and five shortcuts.",
         "Status: everything about your character, with records kept with each save (play time, distance traveled, enemies killed, hits, spells cast, items used).",
         "Items and Magic: grids of what you carry, by category, and your spells, to use or cast. Arrange: what the other menus show.",
@@ -72,15 +72,15 @@
       "categories": [
         "interface"
       ],
-      "version": "v1.0.1",
-      "published": "2026-12-06T04:24:50Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "version": "v1.0.5",
+      "published": "2026-12-09T03:40:56Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
       "download": {
-        "name": "kf4-modern-menus-1.0.1.zip",
+        "name": "kf4-modern-menus-1.0.5.zip",
         "pattern": "kf4-modern-menus-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-modern-menus-1.0.1.zip",
-        "size_bytes": 2209780,
-        "sha256": "6bfd14f18d2a0ae4d6b45658dfdb7d14398ef64a503949c57726b99e5f804606",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-modern-menus-1.0.5.zip",
+        "size_bytes": 2320595,
+        "sha256": "3a39e3a0712e6a8abc5423028af5b5d148e0bfb5493823d41cff7cbeefac01df",
         "install_as": "folder",
         "folder": "kf4-modern-menus"
       },
@@ -90,7 +90,11 @@
       "settings": [
         {
           "label": "Replace the Game's Menu",
-          "help": "The game's menu button opens this mod's main menu in place of the game's own. Its System line opens the game's own menu."
+          "help": "The game's menu button opens this mod's main menu in place of the game's own. Its System line opens the game's own System screen."
+        },
+        {
+          "label": "Item Details Under the Boxes",
+          "help": "On the Equipment page, the focused item's picture, name, numbers and description go under the boxes (made smaller to fit), so they never cover the character. Off: over the character, as Dark Souls has them, hidden with Space (Square)."
         }
       ],
       "keys": [
@@ -100,7 +104,7 @@
         },
         {
           "label": "Equipment",
-          "default_key": "E"
+          "default_key": ""
         },
         {
           "label": "Items",
@@ -113,19 +117,27 @@
         {
           "label": "Arrange",
           "default_key": ""
+        },
+        {
+          "label": "Turn Character Left",
+          "default_key": "Z"
+        },
+        {
+          "label": "Turn Character Right",
+          "default_key": "C"
         }
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/modern-menus-equipment.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/modern-menus-equipment.png",
           "caption": "Equipment: a box for each slot, with the weapon swap's slots"
         },
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/modern-menus-equipment-grid.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/modern-menus-equipment-grid.png",
           "caption": "Choosing a weapon, with what it would change"
         }
       ],
-      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
     },
     {
       "id": "kf4-retranslation",
@@ -133,8 +145,9 @@
       "repo": "PerdueEgg/holyland-mods",
       "owner": "PerdueEgg",
       "name": "Retranslation",
-      "summary": "A new English translation from the Japanese release: all the text, item and spell names, and the signs as new pictures.",
+      "summary": "A new English translation from the Japanese release: all the text, item and spell names, and the signs as new pictures. A draft, mostly written with AI.",
       "about": [
+        "A draft, looking for a translator or writer: most of this translation was written with AI (Claude) from the Japanese text, then edited by hand in places. No professional translator or editor has been through it yet, so expect mistakes and stiff lines. If you would like to help polish it, please open an issue on the mod's GitHub repository; corrections from players are welcome too.",
         "A new English translation of King's Field: The Ancient City, made from the Japanese release (King's Field IV). It covers every message, item and spell description, lore page, character profile and line of dialogue, the item and spell names, and the signs, gravestones and inscriptions, which are new pictures in the game's style, drawn four times as fine for higher resolutions.",
         "It works with the US disc. With the Journal and Modern Menus mods, their names and descriptions follow the translation. With Sharper Signs also on, each sign this mod translates shows its own picture.",
         "The translation is made from a workbook (KF4_retranslation.ods in the mod's folder) with the Japanese, the US text and the new English side by side; build_text.py builds the game's text from it."
@@ -142,15 +155,15 @@
       "categories": [
         "translation"
       ],
-      "version": "v1.0.1",
-      "published": "2026-12-06T04:24:50Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "version": "v1.0.5",
+      "published": "2026-12-09T03:40:56Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
       "download": {
-        "name": "kf4-retranslation-1.0.zip",
+        "name": "kf4-retranslation-1.0.1.zip",
         "pattern": "kf4-retranslation-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-retranslation-1.0.zip",
-        "size_bytes": 25567573,
-        "sha256": "4a4eec103bdb27c82b443efe6ed1301d45463e39076187c3b77f6ce04aa07110",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-retranslation-1.0.1.zip",
+        "size_bytes": 25558806,
+        "sha256": "89a2b4692ced87b4090f636adb811e840cabbabaabec1baaaca211b02cf84665",
         "install_as": "folder",
         "folder": "kf4-retranslation"
       },
@@ -160,7 +173,7 @@
       "settings": [],
       "keys": [],
       "screenshots": [],
-      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
     },
     {
       "id": "kf4-signs",
@@ -176,13 +189,13 @@
       "categories": [
         "graphics"
       ],
-      "version": "v1.0.1",
-      "published": "2026-12-06T04:24:50Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.1",
+      "version": "v1.0.5",
+      "published": "2026-12-09T03:40:56Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
       "download": {
         "name": "kf4-signs-1.0.zip",
         "pattern": "kf4-signs-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.1/kf4-signs-1.0.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-signs-1.0.zip",
         "size_bytes": 22936150,
         "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
         "install_as": "folder",
@@ -195,11 +208,11 @@
       "keys": [],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/e0f036a5120bd5666544106cb354937b34349415/screenshots/signs.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/signs.png",
           "caption": "A shop sign, four times as fine"
         }
       ],
-      "sourceCommit": "e0f036a5120bd5666544106cb354937b34349415"
+      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
     }
   ],
   "repos": [
@@ -215,9 +228,9 @@
       "problems": [],
       "conflicts": [],
       "seen": {
-        "commit": "e0f036a5120bd5666544106cb354937b34349415",
-        "commit_etag": "W/\"32659087a8ca9f5d5482049dee85bc1ce89b723ce692643e1285a56575b4eec1\"",
-        "releases_etag": "W/\"8da7ff12846274914a7c17814e9c945829cea864109c18fb3cd2fc76360d9306\""
+        "commit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc",
+        "commit_etag": "W/\"39f14eaa902717022a264a3b883381796c6be5e449c82f181c48408ab8eee933\"",
+        "releases_etag": "W/\"38f332feb6d0e6dee8737d8211b14dd9d0a349816612405e8c6f6bd279f2ef66\""
       }
     },
     {
@@ -235,8 +248,8 @@
   ],
   "checked": [
     {
-      "key": "holyland:839460813:2026-12-06T04:23:03Z@kf4-retranslation-1.0.zip",
-      "sha256": "4a4eec103bdb27c82b443efe6ed1301d45463e39076187c3b77f6ce04aa07110",
+      "key": "holyland:853556732:2026-12-09T03:39:29Z@kf4-retranslation-1.0.1.zip",
+      "sha256": "89a2b4692ced87b4090f636adb811e840cabbabaabec1baaaca211b02cf84665",
       "install_as": "folder",
       "folder": "kf4-retranslation",
       "game_mod_id": "kf4-retranslation",
@@ -248,7 +261,7 @@
       "problems": []
     },
     {
-      "key": "holyland:839460624:2026-12-06T04:22:57Z@kf4-signs-1.0.zip",
+      "key": "holyland:853560659:2026-12-09T03:40:52Z@kf4-signs-1.0.zip",
       "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
       "install_as": "folder",
       "folder": "kf4-signs",
@@ -261,8 +274,8 @@
       "problems": []
     },
     {
-      "key": "holyland:839460012:2026-12-06T04:22:43Z@kf4-journal-1.0.zip",
-      "sha256": "a1f8d2e3268b270fb7f67e0528054b260f6f87e97448946617d2f920cc99b0d2",
+      "key": "holyland:853556701:2026-12-09T03:39:27Z@kf4-journal-1.0.2.zip",
+      "sha256": "a9a18f39f32da7b91080d767833e9ff479d5c954830bcaca855f6c020d9e84a4",
       "install_as": "folder",
       "folder": "kf4-journal",
       "game_mod_id": "kf4-journal",
@@ -284,8 +297,8 @@
       "problems": []
     },
     {
-      "key": "holyland:839440638:2026-12-06T04:15:47Z@kf4-modern-menus-1.0.1.zip",
-      "sha256": "6bfd14f18d2a0ae4d6b45658dfdb7d14398ef64a503949c57726b99e5f804606",
+      "key": "holyland:853555649:2026-12-09T03:39:07Z@kf4-modern-menus-1.0.5.zip",
+      "sha256": "3a39e3a0712e6a8abc5423028af5b5d148e0bfb5493823d41cff7cbeefac01df",
       "install_as": "folder",
       "folder": "kf4-modern-menus",
       "game_mod_id": "kf4-modern-menus",
@@ -295,7 +308,11 @@
       "settings": [
         {
           "label": "Replace the Game's Menu",
-          "help": "The game's menu button opens this mod's main menu in place of the game's own. Its System line opens the game's own menu."
+          "help": "The game's menu button opens this mod's main menu in place of the game's own. Its System line opens the game's own System screen."
+        },
+        {
+          "label": "Item Details Under the Boxes",
+          "help": "On the Equipment page, the focused item's picture, name, numbers and description go under the boxes (made smaller to fit), so they never cover the character. Off: over the character, as Dark Souls has them, hidden with Space (Square)."
         }
       ],
       "keys": [
@@ -305,7 +322,7 @@
         },
         {
           "label": "Equipment",
-          "default_key": "E"
+          "default_key": ""
         },
         {
           "label": "Items",
@@ -318,6 +335,14 @@
         {
           "label": "Arrange",
           "default_key": ""
+        },
+        {
+          "label": "Turn Character Left",
+          "default_key": "Z"
+        },
+        {
+          "label": "Turn Character Right",
+          "default_key": "C"
         }
       ],
       "problems": []
