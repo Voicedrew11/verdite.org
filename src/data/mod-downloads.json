@@ -37,6 +37,15 @@
         "holyland/kf4-retranslation": 20,
         "holyland/kf4-signs": 13
       }
+    },
+    {
+      "date": "2026-12-10",
+      "totals": {
+        "holyland/kf4-journal": 38,
+        "holyland/kf4-modern-menus": 44,
+        "holyland/kf4-retranslation": 22,
+        "holyland/kf4-signs": 16
+      }
     }
   ]
 }
