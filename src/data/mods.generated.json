@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T02:28:02.628Z",
+  "updated": "2026-12-11T18:37:15.978Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -217,6 +217,34 @@
   ],
   "repos": [
     {
+      "repo": "nell-otsuka/kf4-move-speed",
+      "state": "awaiting-approval",
+      "mods": [
+        "kf4-move-speed"
+      ],
+      "problems": [],
+      "conflicts": [],
+      "seen": {
+        "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
+        "commit_etag": "W/\"26234b8539011dfc677d6e7d7fe78da052ef3cf0da1bef3b5a3f4e757de6a9cf\"",
+        "releases_etag": "W/\"1d7cfbfd9b461d84a323bda44d72e0d26af2639e1a6c4fe799ce1b582b421c64\""
+      }
+    },
+    {
+      "repo": "nell-otsuka/kf4-swing-speed",
+      "state": "awaiting-approval",
+      "mods": [
+        "kf4-swing-speed"
+      ],
+      "problems": [],
+      "conflicts": [],
+      "seen": {
+        "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
+        "commit_etag": "W/\"cca2e31161d8d50cc2ac2d12a9b949d8596f7a8ff6f6e0fa181c901bc5979f22\"",
+        "releases_etag": "W/\"75116c9175f041ea032cdd848dc30323f01b1ab01af642d0ccb3b4a4bb75a0a4\""
+      }
+    },
+    {
       "repo": "PerdueEgg/holyland-mods",
       "state": "listed",
       "mods": [
@@ -229,8 +257,8 @@
       "conflicts": [],
       "seen": {
         "commit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc",
-        "commit_etag": "W/\"7818d670eb7105e4c37652213d03bd22d0eac38d71d43d55c888171b248f3a94\"",
-        "releases_etag": "W/\"d9f6b8c8a09dbfdc63de334f605512d830671e74184c835330867a5f46db9cf6\""
+        "commit_etag": "W/\"f29c7837274698146d6b6f497654e2b46e916150a8bcab2e37951ccca5c7a2c7\"",
+        "releases_etag": "W/\"d8b6261c6ac43c6f3257b1173a5beb5731e16c1175668f4d2d5cebcd7f908f8e\""
       }
     },
     {
@@ -247,6 +275,62 @@
     }
   ],
   "checked": [
+    {
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
+      "hasCode": true,
+      "name": "Movement Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "install_as": "folder",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
     {
       "key": "holyland:853556732:2026-12-09T03:39:29Z@kf4-retranslation-1.0.1.zip",
       "sha256": "89a2b4692ced87b4090f636adb811e840cabbabaabec1baaaca211b02cf84665",
