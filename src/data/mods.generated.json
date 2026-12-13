@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T02:12:32.696Z",
+  "updated": "2026-12-13T16:32:10.416Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -13,7 +13,7 @@
         "Bestiary: every enemy, in the order you are likely to meet them, with its model turning in the window. An enemy shows as ??? until one of you lands a blow on the other; kill one to learn the rest: its description, life, experience, gold, offense, defense and kill count. Each drop shows once it has dropped.",
         "Recollection: the people you have met, with their models, descriptions and the words you have heard.",
         "Chronicle: the lore pages, one entry a subject, each part filled in as you read it.",
-        "Progress is kept with each save. The enemy names come from Prima's official strategy guide; with the Retranslation mod on, they follow the retranslation. It works on its own, and is also the Journal of the Modern Menus mod's main menu."
+        "Progress is kept with each save. The enemy names come from Prima's official strategy guide; with the Retranslation mod on, they follow its Character Names and Enemies and Terms toggles. With Holyland's Arachnophobia mode on, the spiders' entries show Holyland's puppy in place of the spider, as the game does. It works on its own, and is also the Journal of the Modern Menus mod's main menu."
       ],
       "categories": [
         "interface",
@@ -48,11 +48,11 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/journal-bestiary.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/journal-bestiary.png",
           "caption": "The Bestiary"
         }
       ],
-      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
+      "sourceCommit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74"
     },
     {
       "id": "kf4-modern-menus",
@@ -129,51 +129,15 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/modern-menus-equipment.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/modern-menus-equipment.png",
           "caption": "Equipment: a box for each slot, with the weapon swap's slots"
         },
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/modern-menus-equipment-grid.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/modern-menus-equipment-grid.png",
           "caption": "Choosing a weapon, with what it would change"
         }
       ],
-      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
-    },
-    {
-      "id": "kf4-retranslation",
-      "game": "holyland",
-      "repo": "PerdueEgg/holyland-mods",
-      "owner": "PerdueEgg",
-      "name": "Retranslation",
-      "summary": "A new English translation from the Japanese release: all the text, item and spell names, and the signs as new pictures. A draft, mostly written with AI.",
-      "about": [
-        "A draft, looking for a translator or writer: most of this translation was written with AI (Claude) from the Japanese text, then edited by hand in places. No professional translator or editor has been through it yet, so expect mistakes and stiff lines. If you would like to help polish it, please open an issue on the mod's GitHub repository; corrections from players are welcome too.",
-        "A new English translation of King's Field: The Ancient City, made from the Japanese release (King's Field IV). It covers every message, item and spell description, lore page, character profile and line of dialogue, the item and spell names, and the signs, gravestones and inscriptions, which are new pictures in the game's style, drawn four times as fine for higher resolutions.",
-        "It works with the US disc. With the Journal and Modern Menus mods, their names and descriptions follow the translation. With Sharper Signs also on, each sign this mod translates shows its own picture.",
-        "The translation is made from a workbook (KF4_retranslation.ods in the mod's folder) with the Japanese, the US text and the new English side by side; build_text.py builds the game's text from it."
-      ],
-      "categories": [
-        "translation"
-      ],
-      "version": "v1.0.5",
-      "published": "2026-12-09T03:40:56Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
-      "download": {
-        "name": "kf4-retranslation-1.0.1.zip",
-        "pattern": "kf4-retranslation-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-retranslation-1.0.1.zip",
-        "size_bytes": 25558806,
-        "sha256": "89a2b4692ced87b4090f636adb811e840cabbabaabec1baaaca211b02cf84665",
-        "install_as": "folder",
-        "folder": "kf4-retranslation"
-      },
-      "hasCode": false,
-      "game_mod_id": "kf4-retranslation",
-      "requires": [],
-      "settings": [],
-      "keys": [],
-      "screenshots": [],
-      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
+      "sourceCommit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74"
     },
     {
       "id": "kf4-signs",
@@ -208,11 +172,11 @@
       "keys": [],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/654a6e9f350f3e6fe18e8afd7945f442f14857fc/screenshots/signs.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/signs.png",
           "caption": "A shop sign, four times as fine"
         }
       ],
-      "sourceCommit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc"
+      "sourceCommit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74"
     }
   ],
   "repos": [
@@ -226,8 +190,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"a1263331de5894db0c85b461302a07d9d31319e5e5b976c6db8bf7e79fe45195\"",
-        "releases_etag": "W/\"8684de9935dd835d83a78a65b29f31a4759e9acd34ef506d72cc6ba06a079c36\""
+        "commit_etag": "W/\"db2c4d2421c7d0d6843387116b6c5fe2eacca1445456b5cd596ec60ef8494f9b\"",
+        "releases_etag": "W/\"a6911267e989d418f47047eb9379c4faea60bc8f897b64cefe7d9cd8cf4d637d\""
       }
     },
     {
@@ -240,25 +204,26 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"a2ebdafbb08be6b601733ca0da50a460f38225b1163295a5e74108c9011f498e\"",
-        "releases_etag": "W/\"09c4f53eb9673f5e55d49bf0034844ee11a20823f1a2e8def66f8d99d5995bc1\""
+        "commit_etag": "W/\"1567db7535a867163216ca8d4cc6ae078260378fa25ecb1cf4040d2c0d1efb1e\"",
+        "releases_etag": "W/\"62992d66c351c5d408c70fa0ff5e38b76f4f9b22f42e0a7879d59403cc03d4a1\""
       }
     },
     {
       "repo": "PerdueEgg/holyland-mods",
       "state": "listed",
       "mods": [
-        "kf4-retranslation",
         "kf4-signs",
         "kf4-journal",
         "kf4-modern-menus"
       ],
-      "problems": [],
+      "problems": [
+        "mods[0] (kf4-retranslation): \"summary\" is 181 characters; at most 160."
+      ],
       "conflicts": [],
       "seen": {
-        "commit": "654a6e9f350f3e6fe18e8afd7945f442f14857fc",
-        "commit_etag": "W/\"b4818de986a0b3aa5f55501d71ec65589d225b9236cd3466980bbdf7f486a0c2\"",
-        "releases_etag": "W/\"bc03347c02e75926e77eb117560533e511f942cb9d3c2892e310ab0b8fba21c4\""
+        "commit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74",
+        "commit_etag": "W/\"c20e86765f039158f13e0126749af428a68a6c98c11c2e020c79fd9fe123f466\"",
+        "releases_etag": "W/\"540a83b03ea4a8ca3639822acf44ffa81d4e43aabefc759ad771c23064c30b6a\""
       }
     },
     {
@@ -275,32 +240,6 @@
     }
   ],
   "checked": [
-    {
-      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
-      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
-      "install_as": "folder",
-      "folder": "kf4-swing-speed",
-      "game_mod_id": "kf4-swing-speed",
-      "hasCode": true,
-      "name": "Swing Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Swing Speed",
-          "help": "How fast the swing animation plays."
-        },
-        {
-          "label": "Gauge Recovery",
-          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
     {
       "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
       "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
@@ -332,15 +271,28 @@
       "problems": []
     },
     {
-      "key": "holyland:853556732:2026-12-09T03:39:29Z@kf4-retranslation-1.0.1.zip",
-      "sha256": "89a2b4692ced87b4090f636adb811e840cabbabaabec1baaaca211b02cf84665",
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
       "install_as": "folder",
-      "folder": "kf4-retranslation",
-      "game_mod_id": "kf4-retranslation",
-      "hasCode": false,
-      "name": "Retranslation",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
       "requires": [],
-      "settings": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
       "keys": [],
       "problems": []
     },
