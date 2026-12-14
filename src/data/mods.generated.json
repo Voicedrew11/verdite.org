@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T16:32:10.416Z",
+  "updated": "2026-12-14T05:34:16.623Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -19,15 +19,15 @@
         "interface",
         "content"
       ],
-      "version": "v1.0.5",
-      "published": "2026-12-09T03:40:56Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
+      "version": "v1.1",
+      "published": "2026-12-14T01:21:48Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1",
       "download": {
-        "name": "kf4-journal-1.0.2.zip",
+        "name": "kf4-journal-1.1.zip",
         "pattern": "kf4-journal-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-journal-1.0.2.zip",
-        "size_bytes": 3203474,
-        "sha256": "a9a18f39f32da7b91080d767833e9ff479d5c954830bcaca855f6c020d9e84a4",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1/kf4-journal-1.1.zip",
+        "size_bytes": 3500203,
+        "sha256": "ac2d147d34d30e927fdee5574799a0bd3caecf28964f3b23cd4270a376f12bd8",
         "install_as": "folder",
         "folder": "kf4-journal"
       },
@@ -38,6 +38,10 @@
         {
           "label": "Show Everything",
           "help": "Every creature, person and chronicle page, as if all were found. Off again brings back what this game has found: nothing is lost."
+        },
+        {
+          "label": "Model Tuning Keys",
+          "help": "For making the Journal's data: T in the Journal tunes the shown model's framing (size, place, tilt, facing, animation), saved to tuning.json in the mod's data folder."
         }
       ],
       "keys": [
@@ -48,11 +52,11 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/journal-bestiary.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f34147cf079f4f71d50005219b7fdaff5b9ad52b/screenshots/journal-bestiary.png",
           "caption": "The Bestiary"
         }
       ],
-      "sourceCommit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74"
+      "sourceCommit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b"
     },
     {
       "id": "kf4-modern-menus",
@@ -72,13 +76,13 @@
       "categories": [
         "interface"
       ],
-      "version": "v1.0.5",
-      "published": "2026-12-09T03:40:56Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
+      "version": "v1.1",
+      "published": "2026-12-14T01:21:48Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1",
       "download": {
         "name": "kf4-modern-menus-1.0.5.zip",
         "pattern": "kf4-modern-menus-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-modern-menus-1.0.5.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1/kf4-modern-menus-1.0.5.zip",
         "size_bytes": 2320595,
         "sha256": "3a39e3a0712e6a8abc5423028af5b5d148e0bfb5493823d41cff7cbeefac01df",
         "install_as": "folder",
@@ -129,15 +133,122 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/modern-menus-equipment.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f34147cf079f4f71d50005219b7fdaff5b9ad52b/screenshots/modern-menus-equipment.png",
           "caption": "Equipment: a box for each slot, with the weapon swap's slots"
         },
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/modern-menus-equipment-grid.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f34147cf079f4f71d50005219b7fdaff5b9ad52b/screenshots/modern-menus-equipment-grid.png",
           "caption": "Choosing a weapon, with what it would change"
         }
       ],
-      "sourceCommit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74"
+      "sourceCommit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b"
+    },
+    {
+      "id": "kf4-move-speed",
+      "game": "holyland",
+      "repo": "nell-otsuka/kf4-move-speed",
+      "owner": "nell-otsuka",
+      "name": "Movement Speed",
+      "summary": "Faster walking and running, each with its own speed from 1x to 3x.",
+      "about": [
+        "Walk and run faster, each with its own setting from 1x (original) to 3x. Both start at 1.5x, and an on/off switch takes effect at once, without a restart.",
+        "Speeding up and stopping scale too, so moving feels the same, only quicker. Being overweight, ailments and hard landings still slow you down, and turning is unchanged.",
+        "Water and slow ground keep their original speed unless you turn on Also in Water.",
+        "Windows only for now."
+      ],
+      "categories": [
+        "gameplay"
+      ],
+      "version": "v1.0.0",
+      "published": "2026-12-11T11:54:07Z",
+      "releaseUrl": "https://github.com/nell-otsuka/kf4-move-speed/releases/tag/v1.0.0",
+      "download": {
+        "name": "kf4-move-speed-1.0.0.zip",
+        "pattern": "kf4-move-speed-*.zip",
+        "url": "https://github.com/nell-otsuka/kf4-move-speed/releases/download/v1.0.0/kf4-move-speed-1.0.0.zip",
+        "size_bytes": 8485,
+        "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+        "install_as": "folder",
+        "folder": "kf4-move-speed"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-move-speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
+      "keys": [],
+      "screenshots": [],
+      "sourceCommit": "e41b239e3c7fe44ea893a661003410067cf88500"
+    },
+    {
+      "id": "kf4-retranslation",
+      "game": "holyland",
+      "repo": "PerdueEgg/holyland-mods",
+      "owner": "PerdueEgg",
+      "name": "Retranslation",
+      "summary": "A new English translation from the Japanese release, with sharp new signs. Four toggles mix it with the US text, itself fixed. A draft, mostly written with AI.",
+      "about": [
+        "A draft, looking for a translator or writer: most of this translation was written with AI (Claude) from the Japanese text, then edited by hand in places. No professional translator or editor has been through it yet, so expect mistakes and stiff lines. If you would like to help polish it, please open an issue on the mod's GitHub repository; corrections from players are welcome too.",
+        "A new English translation of King's Field: The Ancient City, made from the Japanese release (King's Field IV). It covers every message, item and spell description, lore page, character profile and line of dialogue, the item and spell names, and the signs, gravestones and inscriptions, which are new pictures in the game's style, drawn four times as fine for higher resolutions.",
+        "Four toggles mix it with the US text: Translation (every message, description, line of dialogue and sign), Character Names, Item and Spell Names, and Enemies and Terms. Each name toggle works in every text, the US text included, and items named after a people or a person follow those toggles, so the names always agree. With every toggle off you get the US text with its typos and clear errors fixed. A change applies at the next start.",
+        "It works with the US disc. Modern Menus shows the names as the toggles have them, and the Journal's creature names and descriptions follow the Character Names and Enemies and Terms toggles. With Sharper Signs also on, each sign the toggles change shows this mod's picture, and the rest Sharper Signs' pictures. It runs its own code (a plugin), so it starts off: turn it on in the player menu's Mods.",
+        "The translation is made from a workbook (KF4_retranslation.ods in the mod's folder) with the Japanese, the US text, the fixed US text and the new English side by side; build_text.py builds the game's text from it for every mix of the toggles."
+      ],
+      "categories": [
+        "translation"
+      ],
+      "version": "v1.1",
+      "published": "2026-12-14T01:21:48Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1",
+      "download": {
+        "name": "kf4-retranslation-1.1.zip",
+        "pattern": "kf4-retranslation-*.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1/kf4-retranslation-1.1.zip",
+        "size_bytes": 42851041,
+        "sha256": "0947920ac4c6a7a5fbcbe315b956b7764d8bb16ff79377df84afc3d23583e6d3",
+        "install_as": "folder",
+        "folder": "kf4-retranslation"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-retranslation",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Translation",
+          "help": "The new translation of every message, description, line of dialogue and sign. Off: the US text, with its typos and clear errors fixed. Applies at the next start."
+        },
+        {
+          "label": "Character Names",
+          "help": "The characters' names from the Japanese release (Krose Icht, Zwaik, Serrak Sou...) in place of the US ones (Septiego, Zastari, Serrak Rezmach...), in every text. Applies at the next start."
+        },
+        {
+          "label": "Item and Spell Names",
+          "help": "The retranslated item and spell names, in the menus and in every text. Items named after a term or a person follow those toggles instead. Applies at the next start."
+        },
+        {
+          "label": "Enemies and Terms",
+          "help": "The retranslated names of peoples, places, enemies and things (Ophidians, Heliodor, Homeward Guidepost...) in place of the US ones (Widda, Heladin, Marker...), in every text and in the Journal. Applies at the next start."
+        }
+      ],
+      "keys": [],
+      "screenshots": [],
+      "sourceCommit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b"
     },
     {
       "id": "kf4-signs",
@@ -153,13 +264,13 @@
       "categories": [
         "graphics"
       ],
-      "version": "v1.0.5",
-      "published": "2026-12-09T03:40:56Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.0.5",
+      "version": "v1.1",
+      "published": "2026-12-14T01:21:48Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1",
       "download": {
         "name": "kf4-signs-1.0.zip",
         "pattern": "kf4-signs-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.0.5/kf4-signs-1.0.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1/kf4-signs-1.0.zip",
         "size_bytes": 22936150,
         "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
         "install_as": "folder",
@@ -172,17 +283,66 @@
       "keys": [],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74/screenshots/signs.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/f34147cf079f4f71d50005219b7fdaff5b9ad52b/screenshots/signs.png",
           "caption": "A shop sign, four times as fine"
         }
       ],
-      "sourceCommit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74"
+      "sourceCommit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b"
+    },
+    {
+      "id": "kf4-swing-speed",
+      "game": "holyland",
+      "repo": "nell-otsuka/kf4-swing-speed",
+      "owner": "nell-otsuka",
+      "name": "Swing Speed",
+      "summary": "Faster melee swings and a faster refilling attack gauge, from 1x up to 3x and 4x.",
+      "about": [
+        "Melee swings play faster, and the attack gauge refills sooner after each one. Both have their own setting, and an on/off switch takes effect at once, without a restart.",
+        "Swing Speed: 1x (original) to 3x. Gauge Recovery: 1x (original) to 4x, including the wait before the gauge starts to fill. Both start at 1.5x.",
+        "Every frame of a swing still does its own hit, sound and weapon magic checks, only sooner. Bows are unchanged.",
+        "Windows only for now."
+      ],
+      "categories": [
+        "gameplay"
+      ],
+      "version": "v1.0.0",
+      "published": "2026-12-11T11:53:51Z",
+      "releaseUrl": "https://github.com/nell-otsuka/kf4-swing-speed/releases/tag/v1.0.0",
+      "download": {
+        "name": "kf4-swing-speed-1.0.0.zip",
+        "pattern": "kf4-swing-speed-*.zip",
+        "url": "https://github.com/nell-otsuka/kf4-swing-speed/releases/download/v1.0.0/kf4-swing-speed-1.0.0.zip",
+        "size_bytes": 8433,
+        "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+        "install_as": "folder",
+        "folder": "kf4-swing-speed"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-swing-speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "screenshots": [],
+      "sourceCommit": "e8337386f0d0b710b6b984f2454a3ed656f9a059"
     }
   ],
   "repos": [
     {
       "repo": "nell-otsuka/kf4-move-speed",
-      "state": "awaiting-approval",
+      "state": "listed",
       "mods": [
         "kf4-move-speed"
       ],
@@ -190,13 +350,13 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"db2c4d2421c7d0d6843387116b6c5fe2eacca1445456b5cd596ec60ef8494f9b\"",
-        "releases_etag": "W/\"a6911267e989d418f47047eb9379c4faea60bc8f897b64cefe7d9cd8cf4d637d\""
+        "commit_etag": "W/\"c379896877d331ccfc3b5692777c2b602e4677a8d466d4be59f6ff64f48a918d\"",
+        "releases_etag": "W/\"f8e9cae1f251e59e8ffd33d20c923f94d0bb0c3e5ed6afe55fe9f24d59f41c22\""
       }
     },
     {
       "repo": "nell-otsuka/kf4-swing-speed",
-      "state": "awaiting-approval",
+      "state": "listed",
       "mods": [
         "kf4-swing-speed"
       ],
@@ -204,26 +364,25 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"1567db7535a867163216ca8d4cc6ae078260378fa25ecb1cf4040d2c0d1efb1e\"",
-        "releases_etag": "W/\"62992d66c351c5d408c70fa0ff5e38b76f4f9b22f42e0a7879d59403cc03d4a1\""
+        "commit_etag": "W/\"67f0706b321b489dc857e7da50d355dcfb660a3ca356856d6f63f725ec4e9c8d\"",
+        "releases_etag": "W/\"34f9cb9e985020454a637de455338c30f160a2738eeeceec97ba3223fe4c5a36\""
       }
     },
     {
       "repo": "PerdueEgg/holyland-mods",
       "state": "listed",
       "mods": [
+        "kf4-retranslation",
         "kf4-signs",
         "kf4-journal",
         "kf4-modern-menus"
       ],
-      "problems": [
-        "mods[0] (kf4-retranslation): \"summary\" is 181 characters; at most 160."
-      ],
+      "problems": [],
       "conflicts": [],
       "seen": {
-        "commit": "f3bd4cfa05c1e7c8d383608efc8310f2aaf8de74",
-        "commit_etag": "W/\"c20e86765f039158f13e0126749af428a68a6c98c11c2e020c79fd9fe123f466\"",
-        "releases_etag": "W/\"540a83b03ea4a8ca3639822acf44ffa81d4e43aabefc759ad771c23064c30b6a\""
+        "commit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b",
+        "commit_etag": "W/\"f080a9143141e9e4117339e3e94d0c889a8b4bb0b7b3c04ca3cfec028e059e3f\"",
+        "releases_etag": "W/\"87b3982e6b8595f4c591d24ac5c3795ed327aed36e16c3339451b0d90272cd84\""
       }
     },
     {
@@ -240,6 +399,32 @@
     }
   ],
   "checked": [
+    {
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "install_as": "folder",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
     {
       "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
       "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
@@ -271,33 +456,37 @@
       "problems": []
     },
     {
-      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
-      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "key": "holyland:877190037:2026-12-14T01:10:35Z@kf4-retranslation-1.1.zip",
+      "sha256": "0947920ac4c6a7a5fbcbe315b956b7764d8bb16ff79377df84afc3d23583e6d3",
       "install_as": "folder",
-      "folder": "kf4-swing-speed",
-      "game_mod_id": "kf4-swing-speed",
+      "folder": "kf4-retranslation",
+      "game_mod_id": "kf4-retranslation",
       "hasCode": true,
-      "name": "Swing Speed",
+      "name": "Retranslation",
       "requires": [],
       "settings": [
         {
-          "label": "Enabled",
-          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+          "label": "Translation",
+          "help": "The new translation of every message, description, line of dialogue and sign. Off: the US text, with its typos and clear errors fixed. Applies at the next start."
         },
         {
-          "label": "Swing Speed",
-          "help": "How fast the swing animation plays."
+          "label": "Character Names",
+          "help": "The characters' names from the Japanese release (Krose Icht, Zwaik, Serrak Sou...) in place of the US ones (Septiego, Zastari, Serrak Rezmach...), in every text. Applies at the next start."
         },
         {
-          "label": "Gauge Recovery",
-          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+          "label": "Item and Spell Names",
+          "help": "The retranslated item and spell names, in the menus and in every text. Items named after a term or a person follow those toggles instead. Applies at the next start."
+        },
+        {
+          "label": "Enemies and Terms",
+          "help": "The retranslated names of peoples, places, enemies and things (Ophidians, Heliodor, Homeward Guidepost...) in place of the US ones (Widda, Heladin, Marker...), in every text and in the Journal. Applies at the next start."
         }
       ],
       "keys": [],
       "problems": []
     },
     {
-      "key": "holyland:853560659:2026-12-09T03:40:52Z@kf4-signs-1.0.zip",
+      "key": "holyland:877191366:2026-12-14T01:10:49Z@kf4-signs-1.0.zip",
       "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
       "install_as": "folder",
       "folder": "kf4-signs",
@@ -310,8 +499,8 @@
       "problems": []
     },
     {
-      "key": "holyland:853556701:2026-12-09T03:39:27Z@kf4-journal-1.0.2.zip",
-      "sha256": "a9a18f39f32da7b91080d767833e9ff479d5c954830bcaca855f6c020d9e84a4",
+      "key": "holyland:877191104:2026-12-14T01:10:42Z@kf4-journal-1.1.zip",
+      "sha256": "ac2d147d34d30e927fdee5574799a0bd3caecf28964f3b23cd4270a376f12bd8",
       "install_as": "folder",
       "folder": "kf4-journal",
       "game_mod_id": "kf4-journal",
@@ -322,6 +511,10 @@
         {
           "label": "Show Everything",
           "help": "Every creature, person and chronicle page, as if all were found. Off again brings back what this game has found: nothing is lost."
+        },
+        {
+          "label": "Model Tuning Keys",
+          "help": "For making the Journal's data: T in the Journal tunes the shown model's framing (size, place, tilt, facing, animation), saved to tuning.json in the mod's data folder."
         }
       ],
       "keys": [
@@ -333,7 +526,7 @@
       "problems": []
     },
     {
-      "key": "holyland:853555649:2026-12-09T03:39:07Z@kf4-modern-menus-1.0.5.zip",
+      "key": "holyland:877190780:2026-12-14T01:10:36Z@kf4-modern-menus-1.0.5.zip",
       "sha256": "3a39e3a0712e6a8abc5423028af5b5d148e0bfb5493823d41cff7cbeefac01df",
       "install_as": "folder",
       "folder": "kf4-modern-menus",
