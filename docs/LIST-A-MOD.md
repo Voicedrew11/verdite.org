@@ -30,7 +30,7 @@ Put it at the root of the repo's default branch. One repo can list several mods.
 
 - `id`: the page's address, `/mods/<game>/<id>/`. Lower-case letters, digits and dashes. Use the mod's folder
   name if it has one.
-- `game`: the port the mod is for. Today only `holyland` takes mods.
+- `game`: the port the mod is for. `holyland` or `verdite1`.
 - `summary`: one line. Required. Write it from what the mod actually does; ask the modder if you can't tell.
 - `about` (optional): longer description, blank lines between paragraphs.
 - `categories` (optional): up to 3 of `gameplay`, `content`, `graphics`, `audio`, `interface`, `translation`,
@@ -44,7 +44,7 @@ Put it at the root of the repo's default branch. One repo can list several mods.
 ## 2. Make the release zip
 
 Each GitHub release needs a zip that holds exactly one folder, the mod's, with everything inside it, as players
-put it in the game's mods folder:
+put it in the game's mods folder. For Holyland:
 
 ```
 my-mod-1.0.zip
@@ -53,9 +53,23 @@ my-mod-1.0.zip
     └── files/ ...
 ```
 
+For Verdite1:
+
+```
+my-mod-1.0.zip
+└── my-mod/
+    ├── mod.json      (id, name, version, author, api_version, menu)
+    ├── main.lua
+    └── assets/ ...   (optional: files that replace the disc's)
+```
+
+It needs a `mod.json` or a `main.lua` directly in the folder, even when it only replaces files.
+
 - The folder's name must not start with `.` or `_`.
-- A `.dll`, `.so`, `.dylib` or `.exe` in it, or a `plugin` in `mod.json`, marks the mod as containing code. That
-  is allowed; the site says so on the mod's page.
+- Holyland: a `.dll`, `.so`, `.dylib` or `.exe` in it, or a `plugin` in `mod.json`, marks the mod as containing
+  code. That is allowed; the site says so on the mod's page.
+- Verdite1: no `.dll`, `.so`, `.dylib` or `.exe`; at most 4096 files and 64 MB unpacked; and when `mod.json` has an
+  `id`, the folder must have that exact name.
 - Pre-releases and drafts are not listed.
 
 If the repo has no way to build this zip, offer to add a GitHub Actions workflow that builds it and attaches it

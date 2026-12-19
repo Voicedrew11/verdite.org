@@ -11,6 +11,8 @@ import type { CheckedAsset, DownloadFacts } from "../../src/data/mods.ts";
 /** A zip's names, and its files read on request. */
 export interface ZipView {
   names: string[];
+  /** All its files together, unpacked, as the zip says. */
+  unpacked_bytes: number;
   /** A file's bytes, or null when it's missing or larger than maxBytes. */
   read(name: string, maxBytes: number): Uint8Array | null;
 }
@@ -39,8 +41,13 @@ export function checkDownload(key: string, bytes: Uint8Array, expectedSha256: st
 /** The zip's view, or why it can't be used. */
 export function openZip(bytes: Uint8Array): ZipView | string {
   const names: string[] = [];
+  let unpacked_bytes = 0;
   try {
-    unzipSync(bytes, { filter: (file) => (names.push(file.name), false) });
+    unzipSync(bytes, { filter: (file) => {
+      names.push(file.name);
+      unpacked_bytes += file.originalSize;
+      return false;
+    } });
   } catch (err) {
     return `The download isn't a zip that can be read: ${(err as Error).message}`;
   }
@@ -49,6 +56,7 @@ export function openZip(bytes: Uint8Array): ZipView | string {
   if (bad !== undefined) return `The download has an unsafe path in it: "${bad.slice(0, 120)}".`;
   return {
     names,
+    unpacked_bytes,
     read(name, maxBytes) {
       const files = unzipSync(bytes, { filter: (f) => f.name === name && f.originalSize <= maxBytes });
       return files[name] ?? null;

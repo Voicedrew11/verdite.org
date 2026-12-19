@@ -8,7 +8,9 @@
 /** How a port loads mods; each has a checker in tools/mod-sync/formats/. */
 export type ModFormatName =
   /** Holyland: one folder per mod, optional mod.json, plugins as .dll/.so. */
-  "holyland";
+  | "holyland"
+  /** Verdite1: one folder per mod, Lua scripts and replacement files, optional mod.json. */
+  | "verdite1";
 
 export interface ModGame {
   slug: string;
@@ -17,11 +19,24 @@ export interface ModGame {
   folders: { system: string; path: string }[];
   /** The last install step: how the player turns a mod on. */
   turn_on: string;
+  /** What its mods' scripts are, when they run in a sandbox rather than as code with the game's rights. */
+  scripts?: string;
   /** The launcher's link scheme, when it installs from a mod's page: `<scheme>://install/<id>` (docs/MODS.md). */
   link_scheme?: string;
 }
 
 export const modGames: ModGame[] = [
+  {
+    slug: "verdite1",
+    format: "verdite1",
+    folders: [
+      { system: "Windows", path: "%APPDATA%\\Verdite\\Verdite1\\mods\\" },
+      { system: "Linux", path: "~/.local/share/Verdite/Verdite1/mods/" },
+      { system: "macOS", path: "~/Library/Application Support/Verdite/Verdite1/mods/" },
+    ],
+    turn_on: "Turn the mod on under MODS on the title screen. No restart needed. On Android, don't unzip it: open the menu, then Mods, Install mod..., and pick the zip.",
+    scripts: "Lua, sandboxed",
+  },
   {
     slug: "holyland",
     format: "holyland",

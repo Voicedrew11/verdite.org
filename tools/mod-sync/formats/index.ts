@@ -4,5 +4,6 @@
 import type { ModFormatName } from "../../../src/data/mod-games.ts";
 import type { ModFormat } from "../download.ts";
 import { holyland } from "./holyland.ts";
+import { verdite1 } from "./verdite1.ts";
 
-export const formats: Record<ModFormatName, ModFormat> = { holyland };
+export const formats: Record<ModFormatName, ModFormat> = { holyland, verdite1 };

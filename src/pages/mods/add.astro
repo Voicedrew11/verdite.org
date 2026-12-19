@@ -59,7 +59,11 @@ const aiPrompt = `Read ${aiGuide} and follow it to list the mod in this repo on 
 
       <h2>2. Publish a release</h2>
       <p>Make a GitHub release with a zip of your mod. Pre-releases and drafts are skipped.</p>
-      <p>The zip holds exactly one folder, your mod's, with its <code>mod.json</code>, <code>files/</code> and the rest, the way it goes into Holyland's mods folder. A <code>.dll</code> or <code>.so</code> in it marks the mod as containing code.</p>
+      <p>The zip holds exactly one folder, your mod's, the way it goes into the port's mods folder:</p>
+      <ul>
+        <li><strong>Holyland</strong>: <code>mod.json</code>, <code>files/</code> and the rest. A <code>.dll</code> or <code>.so</code> in it marks the mod as containing code.</li>
+        <li><strong>Verdite1</strong>: <code>mod.json</code> or <code>main.lua</code>, and any <code>assets/</code>. The folder has the same name as the <code>id</code> in <code>mod.json</code>. Lua only, at most 64 MB unpacked.</li>
+      </ul>
 
       <h2>3. Connect the repo</h2>
       <p>Install the Verdite Mods app on your repo. It can only read the repos you pick, and it can't change anything. The repo must be public.</p>

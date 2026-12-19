@@ -69,7 +69,9 @@ const installLink = install.link_scheme ? `${install.link_scheme}://install/${mo
         <dl class="mod-facts">
           <div><dt>Version</dt><dd><a href={mod.releaseUrl}>{mod.version}</a>{released && <span class="mod-fact-sub">{released}</span>}</dd></div>
           <div><dt>Downloads</dt><dd>{downloads.total.toLocaleString("en-US")}<span class="mod-fact-sub">{downloads.recent.toLocaleString("en-US")} in last 30 days</span></dd></div>
-          <div><dt>Contains code</dt><dd>{mod.hasCode ? "Yes" : "No"}</dd></div>
+          {install.scripts
+            ? <div><dt>Scripts</dt><dd>{install.scripts}</dd></div>
+            : <div><dt>Contains code</dt><dd>{mod.hasCode ? "Yes" : "No"}</dd></div>}
           <div><dt>Mod ID</dt><dd><code>{mod.game_mod_id}</code></dd></div>
           <div><dt>File</dt><dd>{mod.download.name}</dd></div>
         </dl>

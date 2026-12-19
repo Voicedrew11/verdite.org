@@ -126,6 +126,50 @@ test("download: plugins are found without mod.json", () => {
   assert.equal(holyland(zip({ "a/bin/x.so": "1" })).hasCode, true);
 });
 
+function verdite1(files: Record<string, string>) {
+  return checkDownload("k", zip(files), "", formats.verdite1);
+}
+
+test("verdite1: a Lua mod is read, and is not code with the game's rights", () => {
+  const facts = verdite1({
+    "compass/mod.json": JSON.stringify({ id: "compass", name: "Compass", menu: [{ key: "size", label: "SIZE", type: "number" }, { key: "x" }] }),
+    "compass/main.lua": "", "compass/lib/util.lua": "",
+  });
+  assert.deepEqual(facts.problems, []);
+  assert.equal(facts.folder, "compass");
+  assert.equal(facts.game_mod_id, "compass");
+  assert.equal(facts.name, "Compass");
+  assert.equal(facts.hasCode, false);
+  assert.deepEqual(facts.settings, [{ label: "SIZE", help: "" }]);
+});
+
+test("verdite1: main.lua alone is a mod, and a Mac's extra files are ignored", () => {
+  assert.deepEqual(verdite1({ "a1/main.lua": "", "a1/.DS_Store": "x", "__MACOSX/a1/._main.lua": "x" }).problems, []);
+});
+
+test("verdite1: what the game would refuse is not listed", () => {
+  const problem = (files: Record<string, string>) => verdite1(files).problems[0] ?? "";
+  assert.match(problem({ "main.lua": "" }), /exactly one folder/);
+  assert.match(problem({ "a/main.lua": "", "b/main.lua": "" }), /exactly one folder/);
+  assert.match(problem({ "a/assets/KF/X.TIM": "x" }), /mod\.json or a main\.lua/);
+  assert.match(problem({ "a/b/main.lua": "" }), /mod\.json or a main\.lua/);
+  assert.match(problem({ ".a/main.lua": "" }), /not start with a dot/);
+  assert.match(problem({ "my mod/main.lua": "" }), /letters, digits/);
+  assert.match(problem({ "nul/main.lua": "" }), /letters, digits/);
+  assert.match(problem({ "a/main.lua": "", "a/x.DLL": "MZ" }), /Lua: take out/);
+  assert.match(problem({ "a/main.lua": "", "a/aux.txt": "" }), /Not every system/);
+  assert.match(problem({ "a/main.lua": "", "a/Main.lua": "" }), /two files named/);
+  assert.match(problem({ "a/mod.json": '{"id":"b"}' }), /same name/);
+  assert.match(problem({ "a/mod.json": "[]" }), /must be an object/);
+});
+
+test("verdite1: too many files or too many bytes are refused", () => {
+  const view = (names: string[], unpacked_bytes: number) => ({ names, unpacked_bytes, read: () => null });
+  const many = ["a/main.lua", ...Array.from({ length: 4096 }, (_, i) => `a/${i}.txt`)];
+  assert.match(formats.verdite1.inspect(view(many, 1)).problems[0] ?? "", /at most 4096/);
+  assert.match(formats.verdite1.inspect(view(["a/main.lua"], 64 * 1024 * 1024 + 1)).problems[0] ?? "", /64 MB/);
+});
+
 test("release: newest with exactly one match", () => {
   const asset = (id: number, name: string) => ({ id, name, url: "", size_bytes: 1, updated_at: "", sha256: "" });
   const releases = [

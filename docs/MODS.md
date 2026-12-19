@@ -36,7 +36,11 @@ and its format. Each format is a checker in `tools/mod-sync/formats/`:
 - `holyland`: the zip holds one folder (the mod's), with an optional `mod.json` (settings, keys, plugin). Code is a
   plugin, `.dll`/`.so`. See `docs/port/MODS.md` and `MODDING.md` in holyland.
 
-The other ports show "Coming soon" on `/mods/` until they're added. Verdite1-3 already load C# mods
+- `verdite1`: the zip holds one folder with a `mod.json` or `main.lua`. Lua only, in the game's sandbox, so it never
+  "contains code"; its pages show `scripts` from `mod-games.ts` instead. The limits are the game's own
+  (`libverdite/src/mod_archive.cpp` in verdite1; keep them alike). See `docs/MODDING.md` there.
+
+The other ports show "Coming soon" on `/mods/` until they're added. Verdite2 and 3 already load C# mods
 (`RecompOne.Runtime/Modding/ModLoader.cs`): `mod.json` with an `id`, a zip with it at the root or one folder
 holding it, and `dependencies`; the listing already has `install_as`, `game_mod_id` and `requires` for that.
 
@@ -65,7 +69,8 @@ ones and re-downloads; it's the same number GitHub shows on the release.
 
 ## Installing from a mod's page
 
-A port whose launcher installs mods has a `link_scheme` in `mod-games.ts` (Holyland: `holyland`). Its mod pages
+A port whose launcher installs mods has a `link_scheme` in `mod-games.ts` (Holyland: `holyland`; Verdite1's,
+`verdite1`, goes in once a release that takes the links is out). Its mod pages
 then show **Install**, a link to `<scheme>://install/<id>`, with the zip as a second button and the by-hand steps
 kept. The launcher, given that link:
 
