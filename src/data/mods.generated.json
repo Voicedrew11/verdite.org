@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T18:44:19.510Z",
+  "updated": "2026-12-20T22:13:09.669Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -350,8 +350,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"19e5a822857299132ae673102cd80bddc7d57ae90c8dfb44c3fe98e09b22bc8b\"",
-        "releases_etag": "W/\"215d3b7a78d3a63822e4749054f032b1bf650f384b14f9c14aac4e9bb757a71e\""
+        "commit_etag": "W/\"75a9e3bdcebf476ef4b166a9891fcf1eb8c1c53c8aceffd5908bdce031c889d7\"",
+        "releases_etag": "W/\"96538aff3419c494016dbfb76162ee4fb734113b842583e9bfd67ed304f22b9e\""
       }
     },
     {
@@ -364,8 +364,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"8023f4e8bb838c23d5b6c9586b9e8d4445fa51b988789c595791dffccf11306c\"",
-        "releases_etag": "W/\"d54f1bc6d783de16ceed7f2463c094986aa6cbb57c1e494e8ef55d5fbdf9992e\""
+        "commit_etag": "W/\"ba9d42d5cf977444521d00af784393469decb68925e12e2c375bf7c63da2632a\"",
+        "releases_etag": "W/\"893bf2d270f43e0cd3b3aaf4298f3490a5185b1003ada3b13772af52d699c2dd\""
       }
     },
     {
@@ -381,8 +381,8 @@
       "conflicts": [],
       "seen": {
         "commit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b",
-        "commit_etag": "W/\"59de568b9b561a658c9a41f3718b662e7fd7c0fef8878846ca4f2a004c304a50\"",
-        "releases_etag": "W/\"cd5ab63a5e68eafddc49410eeaa6cc5bbed273565a73fc670dd231a2815ec1db\""
+        "commit_etag": "W/\"820d590b515cf9998819d99995dc7daae1057b8ff8d622f617b36697f14f757d\"",
+        "releases_etag": "W/\"800737957c17608e4a42bf6cd76164299d6f205def2e4edcfbbaace7679bc013\""
       }
     },
     {
@@ -420,36 +420,6 @@
         {
           "label": "Gauge Recovery",
           "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
-      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
-      "install_as": "folder",
-      "folder": "kf4-move-speed",
-      "game_mod_id": "kf4-move-speed",
-      "hasCode": true,
-      "name": "Movement Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: walking and running as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Walk Speed",
-          "help": "How fast you walk."
-        },
-        {
-          "label": "Run Speed",
-          "help": "How fast you run, on top of running's own 1.6x."
-        },
-        {
-          "label": "Also in Water",
-          "help": "Off: wading, swimming and slow ground stay at the original speed."
         }
       ],
       "keys": [],
@@ -495,6 +465,36 @@
       "name": "Sharper Signs",
       "requires": [],
       "settings": [],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
+      "hasCode": true,
+      "name": "Movement Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
       "keys": [],
       "problems": []
     },
