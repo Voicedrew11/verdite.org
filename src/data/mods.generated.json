@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T22:13:09.669Z",
+  "updated": "2026-12-21T01:30:25.247Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -350,8 +350,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"75a9e3bdcebf476ef4b166a9891fcf1eb8c1c53c8aceffd5908bdce031c889d7\"",
-        "releases_etag": "W/\"96538aff3419c494016dbfb76162ee4fb734113b842583e9bfd67ed304f22b9e\""
+        "commit_etag": "W/\"04d6c69220666cd98394f283dd953f115ae87aadea5a7508daa3339173c501f0\"",
+        "releases_etag": "W/\"233684b20f4c8273f58498e3448d809bd02be0c8292fb5d31bebe9ecb3fb859a\""
       }
     },
     {
@@ -364,8 +364,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"ba9d42d5cf977444521d00af784393469decb68925e12e2c375bf7c63da2632a\"",
-        "releases_etag": "W/\"893bf2d270f43e0cd3b3aaf4298f3490a5185b1003ada3b13772af52d699c2dd\""
+        "commit_etag": "W/\"39f9a0ed83251005b8161ea3fdb2f48988050ef88d650aff7eb75ec404be6b55\"",
+        "releases_etag": "W/\"c6a5543743ef8cd2a310ad19ed916050702cba42f92820d88e501e66147c5b4c\""
       }
     },
     {
@@ -381,8 +381,8 @@
       "conflicts": [],
       "seen": {
         "commit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b",
-        "commit_etag": "W/\"820d590b515cf9998819d99995dc7daae1057b8ff8d622f617b36697f14f757d\"",
-        "releases_etag": "W/\"800737957c17608e4a42bf6cd76164299d6f205def2e4edcfbbaace7679bc013\""
+        "commit_etag": "W/\"b54f5481b46a56a166b3a1454ce92cfb8e111f4763c5ef03197da90cfabb3a03\"",
+        "releases_etag": "W/\"f5ae5b06ef006c72c7e28c2d8acbdd742db42bd93db94db1ad54eb9fd755fd28\""
       }
     },
     {
@@ -399,6 +399,36 @@
     }
   ],
   "checked": [
+    {
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
+      "hasCode": true,
+      "name": "Movement Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
     {
       "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
       "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
@@ -465,36 +495,6 @@
       "name": "Sharper Signs",
       "requires": [],
       "settings": [],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
-      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
-      "install_as": "folder",
-      "folder": "kf4-move-speed",
-      "game_mod_id": "kf4-move-speed",
-      "hasCode": true,
-      "name": "Movement Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: walking and running as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Walk Speed",
-          "help": "How fast you walk."
-        },
-        {
-          "label": "Run Speed",
-          "help": "How fast you run, on top of running's own 1.6x."
-        },
-        {
-          "label": "Also in Water",
-          "help": "Off: wading, swimming and slow ground stay at the original speed."
-        }
-      ],
       "keys": [],
       "problems": []
     },
