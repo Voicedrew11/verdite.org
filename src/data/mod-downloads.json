@@ -160,6 +160,17 @@
         "holyland/kf4-retranslation": 38,
         "holyland/kf4-signs": 49
       }
+    },
+    {
+      "date": "2026-12-23",
+      "totals": {
+        "holyland/kf4-swing-speed": 28,
+        "holyland/kf4-move-speed": 25,
+        "holyland/kf4-journal": 123,
+        "holyland/kf4-modern-menus": 133,
+        "holyland/kf4-retranslation": 39,
+        "holyland/kf4-signs": 57
+      }
     }
   ]
 }
