@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T20:44:36.077Z",
+  "updated": "2026-12-23T01:10:32.434Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -350,8 +350,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"38673f0214ab12944b7fca06848c9db27b294f8239e639249ce0c999b298d30f\"",
-        "releases_etag": "W/\"24d7b5b000e45e734b1aaad76e36df0adcfe111c309ae8d18493cd4475e92bb6\""
+        "commit_etag": "W/\"8f3215197dbdf3ea58b163ef3f3b5b913a02018e11d6ef508b43d7595318eef9\"",
+        "releases_etag": "W/\"346b7017c6a9917da01b0565a0bcf237487f80b4451531779e6480fafb2bc879\""
       }
     },
     {
@@ -364,8 +364,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"98267306879752ce3cf50293ae0938c74f6a7f2928571069cb70e4f7ad1f9eaa\"",
-        "releases_etag": "W/\"d9c2d5bef4a8cc0d692bf1c8edc3b98774aa42927791ed701382293c303573dd\""
+        "commit_etag": "W/\"b57a2b21472e06299eb01fb1cefc558b817a7a744e863efca4369e36b888ff36\"",
+        "releases_etag": "W/\"69724817fc7e7cb558e11dd8018f2b0dd6b983d1c4573969e39056980ef54178\""
       }
     },
     {
@@ -381,8 +381,8 @@
       "conflicts": [],
       "seen": {
         "commit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b",
-        "commit_etag": "W/\"8991b6e723c344d8d043b995f0f2fad3fc54c7f48b96855fea8e1eceb77a0301\"",
-        "releases_etag": "W/\"e01d6a8856070e167dc435121670e23104f181e1dd6afc9b7f127e74a151b5b4\""
+        "commit_etag": "W/\"066e84f2026e962c51b55926188b4e6c887414435508648de035fc9934846e77\"",
+        "releases_etag": "W/\"8e847a0e584b33782c063fbcafb4ed4a56d457ca516e598d2e9125de8acc87ee\""
       }
     },
     {
@@ -430,32 +430,6 @@
       "problems": []
     },
     {
-      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
-      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
-      "install_as": "folder",
-      "folder": "kf4-swing-speed",
-      "game_mod_id": "kf4-swing-speed",
-      "hasCode": true,
-      "name": "Swing Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Swing Speed",
-          "help": "How fast the swing animation plays."
-        },
-        {
-          "label": "Gauge Recovery",
-          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
       "key": "holyland:877190037:2026-12-14T01:10:35Z@kf4-retranslation-1.1.zip",
       "sha256": "0947920ac4c6a7a5fbcbe315b956b7764d8bb16ff79377df84afc3d23583e6d3",
       "install_as": "folder",
@@ -495,6 +469,32 @@
       "name": "Sharper Signs",
       "requires": [],
       "settings": [],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "install_as": "folder",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
       "keys": [],
       "problems": []
     },
