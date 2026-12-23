@@ -10,7 +10,7 @@ import { checkDownload, sha256Hex } from "./download.ts";
 import { formats } from "./formats/index.ts";
 import { assembleListing, NOT_SEEN, type RepoReport, type Rules } from "./listing.ts";
 import { matchesPattern, parseManifest, repoPath } from "./manifest.ts";
-import { newestDownload } from "./sync.ts";
+import { modVersion, newestDownload } from "./sync.ts";
 import { publicKeyHex, signEntries } from "./sign.ts";
 import { generateKeyPairSync, verify } from "node:crypto";
 import { modEntryText } from "../../src/data/mod-entry.ts";
@@ -239,6 +239,13 @@ function report(repo: string, mods: ListedMod[], unreachable = false): RepoRepor
 }
 const EMPTY: ModListing = { updated: "then", mods: [], repos: [], checked: [] };
 const RULES: Rules = { approved_owners: ["Alice", "bob"], declined_owners: ["Mallory"], hidden_repos: ["bob/hidden"] };
+
+test("release: a tag's version, with or without the mod's id", () => {
+  assert.equal(modVersion("my-mod-1.2", "my-mod"), "1.2");
+  assert.equal(modVersion("my-mod-v1.2", "my-mod"), "v1.2");
+  assert.equal(modVersion("v3", "my-mod"), "v3");
+  assert.equal(modVersion("my-mod-extra-1.0", "my-mod"), "my-mod-extra-1.0");
+});
 
 test("listing: approval and hiding", () => {
   const listing = assembleListing(

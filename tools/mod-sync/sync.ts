@@ -162,7 +162,7 @@ async function readMod(
     summary: mod.summary,
     about: mod.about,
     categories: mod.categories,
-    version: release.tag,
+    version: modVersion(release.tag, mod.id),
     published: release.published,
     releaseUrl: release.page,
     download: {
@@ -182,6 +182,12 @@ async function readMod(
     screenshots,
     sourceCommit: commit,
   };
+}
+
+/** The version a release's tag says. A repo of several mods names the mod in its tags: "my-mod-1.2" of "my-mod" is "1.2". */
+export function modVersion(tag: string, id: string): string {
+  const rest = tag.startsWith(`${id}-`) ? tag.slice(id.length + 1) : "";
+  return /^v?\d/.test(rest) ? rest : tag;
 }
 
 /** The newest release with exactly one file matching the pattern, or why there is none. */

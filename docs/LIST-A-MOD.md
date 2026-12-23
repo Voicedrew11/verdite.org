@@ -82,6 +82,8 @@ my-mod.stmod
   `id`, the folder must have that exact name.
 - Zeptar: scripts (`.gd`) or a plugin mark the mod as containing code. Never include files copied from the disc: a
   `.delta` holds only the differences.
+- A repo with several mods: one release for each, tagged `<id>-<version>` (`my-mod-1.2`; the page then says 1.2), and a
+  `download` for each that matches only its own file (`my-mod*.zip`).
 - Pre-releases and drafts are not listed.
 
 If the repo has no way to build this zip, offer to add a GitHub Actions workflow that builds it and attaches it

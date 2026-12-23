@@ -23,7 +23,7 @@ export interface ListedMod {
   about: string[];
   /** Ids from mod-categories.ts. */
   categories: string[];
-  /** The release tag the download comes from. */
+  /** From the release tag the download comes from, without the mod's id in front. */
   version: string;
   /** ISO date the release was published. */
   published: string;
