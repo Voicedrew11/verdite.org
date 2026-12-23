@@ -53,16 +53,17 @@ const aiPrompt = `Read ${aiGuide} and follow it to list the mod in this repo on 
         <li><strong>categories</strong>: up to {MAX_CATEGORIES} of {modCategories.map((c, i) => <>{i > 0 && ", "}<code>{c.id}</code></>)}. They file the mod in its port's list.</li>
         <li><strong>name</strong>: taken from your <code>mod.json</code> if you leave it out.</li>
         <li><strong>screenshots</strong>: up to 8 PNG, JPEG or WebP files in the repo, 8 MB each at most.</li>
-        <li><strong>download</strong>: which release file is the mod, where <code>*</code> matches anything. Leave it out if each release has one zip.</li>
+        <li><strong>download</strong>: which release file is the mod, where <code>*</code> matches anything. Leave it out if each release has one zip (for Zeptar, one <code>.stmod</code>).</li>
       </ul>
       <p>Editors that understand JSON Schema check the file as you type, from the <code>$schema</code> line.</p>
 
       <h2>2. Publish a release</h2>
-      <p>Make a GitHub release with a zip of your mod. Pre-releases and drafts are skipped.</p>
+      <p>Make a GitHub release with a zip of your mod (Zeptar: the <code>.stmod</code> that Verdot's Make Mod writes). Pre-releases and drafts are skipped.</p>
       <p>The zip holds exactly one folder, your mod's, the way it goes into the port's mods folder:</p>
       <ul>
         <li><strong>Holyland</strong>: <code>mod.json</code>, <code>files/</code> and the rest. A <code>.dll</code> or <code>.so</code> in it marks the mod as containing code.</li>
         <li><strong>Verdite1</strong>: <code>mod.json</code> or <code>main.lua</code>, and any <code>assets/</code>. The folder has the same name as the <code>id</code> in <code>mod.json</code>. Lua only, at most 64 MB unpacked.</li>
+        <li><strong>Zeptar</strong>: a <code>mod.json</code> with <code>"game": "zeptar"</code>, and the rest of the mod. Scripts or a plugin mark the mod as containing code. Share only your changes (<code>.delta</code> files), never files copied from the disc.</li>
       </ul>
 
       <h2>3. Connect the repo</h2>

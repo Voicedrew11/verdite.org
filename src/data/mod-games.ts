@@ -10,11 +10,15 @@ export type ModFormatName =
   /** Holyland: one folder per mod, optional mod.json, plugins as .dll/.so. */
   | "holyland"
   /** Verdite1: one folder per mod, Lua scripts and replacement files, optional mod.json. */
-  | "verdite1";
+  | "verdite1"
+  /** Zeptar: one .stmod file per mod, a zip of its folder, installed as it is. */
+  | "zeptar";
 
 export interface ModGame {
   slug: string;
   format: ModFormatName;
+  /** What its mods' release files end in: ".zip" when left out. */
+  package_ending?: ".stmod";
   /** The mods folder on each system. */
   folders: { system: string; path: string }[];
   /** The last install step: how the player turns a mod on. */
@@ -47,9 +51,25 @@ export const modGames: ModGame[] = [
     turn_on: "Open the player menu's Mods page in Holyland and turn the mod on. Mods with code are off by default. Restart the game to apply changes.",
     link_scheme: "holyland",
   },
+  {
+    slug: "zeptar",
+    format: "zeptar",
+    package_ending: ".stmod",
+    folders: [
+      { system: "Windows", path: "%APPDATA%\\zeptar\\mods\\" },
+      { system: "Linux", path: "~/.local/share/zeptar/mods/" },
+    ],
+    turn_on: "Start Zeptar: it installs the file. Mods with code are off by default: press F1, open Mods, turn the mod on and restart Zeptar.",
+    link_scheme: "zeptar",
+  },
 ];
 
 export const modGameSlugs: string[] = modGames.map((g) => g.slug);
+
+/** What a release file of a game's mods ends in. */
+export function packageEnding(slug: string): string {
+  return modGame(slug)?.package_ending ?? ".zip";
+}
 
 export function modGame(slug: string): ModGame | undefined {
   return modGames.find((g) => g.slug === slug);

@@ -30,7 +30,7 @@ Put it at the root of the repo's default branch. One repo can list several mods.
 
 - `id`: the page's address, `/mods/<game>/<id>/`. Lower-case letters, digits and dashes. Use the mod's folder
   name if it has one.
-- `game`: the port the mod is for. `holyland` or `verdite1`.
+- `game`: the port the mod is for. `holyland`, `verdite1` or `zeptar`.
 - `summary`: one line. Required. Write it from what the mod actually does; ask the modder if you can't tell.
 - `about` (optional): longer description, blank lines between paragraphs.
 - `categories` (optional): up to 3 of `gameplay`, `content`, `graphics`, `audio`, `interface`, `translation`,
@@ -39,7 +39,7 @@ Put it at the root of the repo's default branch. One repo can list several mods.
 - `screenshots` (optional): up to 8 PNG, JPEG or WebP files committed in the repo, 8 MB each at most. Paths are
   relative to the repo root.
 - `download` (optional): which release file is the mod, `*` matching anything. Only needed when a release has
-  more than one zip.
+  more than one zip. For Zeptar the file ends in `.stmod` instead.
 
 ## 2. Make the release zip
 
@@ -65,11 +65,23 @@ my-mod-1.0.zip
 
 It needs a `mod.json` or a `main.lua` directly in the folder, even when it only replaces files.
 
+For Zeptar, the release file is the `.stmod` that Verdot's Make Mod writes (a zip with that ending):
+
+```
+my-mod.stmod
+└── my-mod/
+    ├── mod.json      (required: "game": "zeptar", and name, version, script, settings, needs)
+    ├── files/ ...    (changes to the disc's files, as .delta)
+    └── scripts/ ...
+```
+
 - The folder's name must not start with `.` or `_`.
 - Holyland: a `.dll`, `.so`, `.dylib` or `.exe` in it, or a `plugin` in `mod.json`, marks the mod as containing
   code. That is allowed; the site says so on the mod's page.
 - Verdite1: no `.dll`, `.so`, `.dylib` or `.exe`; at most 4096 files and 64 MB unpacked; and when `mod.json` has an
   `id`, the folder must have that exact name.
+- Zeptar: scripts (`.gd`) or a plugin mark the mod as containing code. Never include files copied from the disc: a
+  `.delta` holds only the differences.
 - Pre-releases and drafts are not listed.
 
 If the repo has no way to build this zip, offer to add a GitHub Actions workflow that builds it and attaches it

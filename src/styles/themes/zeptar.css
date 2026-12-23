@@ -1,0 +1,19 @@
+/* Zeptar: the site's colours swapped for the orange of the game's menu
+   (Zeptar's own F1 menu uses it too), with Rurufon from the game's memory card
+   icon scattered behind the page. Applies only to body[data-theme="zeptar"]. */
+
+body[data-theme="zeptar"] {
+  --bg: #08090b;
+  --surface: #101317;
+  --surface-2: #161a20;
+  --line: rgba(248, 128, 0, 0.13);
+  --line-strong: rgba(248, 128, 0, 0.26);
+  --accent: #f88000;
+  --accent-strong: #ffa040;
+  --accent-ink: #1c0d00;
+  --accent-glow: rgba(248, 128, 0, 0.2);
+}
+
+body[data-theme="zeptar"] .nav { background: rgba(9, 10, 12, 0.75); }
+
+body[data-theme="zeptar"] .game-ambience { display: block; }

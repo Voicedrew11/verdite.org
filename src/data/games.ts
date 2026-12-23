@@ -9,6 +9,7 @@ import verdite1Icon from "../assets/ports/verdite1.png";
 import verdite2Icon from "../assets/ports/verdite2.png";
 import verdite3Icon from "../assets/ports/verdite3.png";
 import holylandIcon from "../assets/ports/holyland.png";
+import zeptarIcon from "../assets/ports/zeptar.png";
 import holylandIdol from "../assets/ports/holyland-idol.png";
 
 /** A cut-out picture, turned and mirrored freely, rim-lit with `glow` (a CSS
@@ -89,6 +90,19 @@ export const games: Game[] = [
     edition: "North America, PlayStation 2",
     needs: "SLUS-20318",
     summary: "King’s Field: The Ancient City, the series’ PlayStation 2 entry, as a native program.",
+  },
+  {
+    name: "Zeptar",
+    repo: "verdite-project/zeptar",
+    theme: "zeptar",
+    // Rurufon, one of the icons the game gives its saves on a memory card.
+    icon: zeptarIcon,
+    iconArt: "pixel",
+    iconPixels: 16,
+    game: "Shadow Tower",
+    edition: "North America, PlayStation, 1999",
+    needs: "SLUS-00863",
+    summary: "Shadow Tower, FromSoftware’s 1998 PlayStation dungeon crawler, as a native program.",
   },
 ];
 

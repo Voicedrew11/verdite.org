@@ -52,9 +52,9 @@ export interface ModDownload {
   size_bytes: number;
   /** Hex, from GitHub's digest of the asset, checked against the bytes. */
   sha256: string;
-  /** "folder": unzip it into the mods folder, giving `folder`. "zip": put the zip there as it is. */
+  /** "folder": unzip it into the mods folder, giving `folder`. "zip": put the file there as it is. */
   install_as: "folder" | "zip";
-  /** The one top-level folder in the zip ("" when installed as a zip). */
+  /** The one top-level folder in the zip. */
   folder: string;
 }
 

@@ -56,7 +56,7 @@ const schema = {
               ],
             },
           },
-          download: { type: "string", pattern: "^[A-Za-z0-9._+*-]+\\.zip$", default: "*.zip", description: "The release file that is the mod; * matches anything." },
+          download: { type: "string", pattern: "^[A-Za-z0-9._+*-]+\\.(zip|stmod)$", description: "The release file that is the mod; * matches anything. Left out: *.zip, or *.stmod for Zeptar." },
         },
       },
     },

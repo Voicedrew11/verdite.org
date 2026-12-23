@@ -170,6 +170,49 @@ test("verdite1: too many files or too many bytes are refused", () => {
   assert.match(formats.verdite1.inspect(view(["a/main.lua"], 64 * 1024 * 1024 + 1)).problems[0] ?? "", /64 MB/);
 });
 
+function zeptar(files: Record<string, string>) {
+  return checkDownload("k", zip(files), "", formats.zeptar);
+}
+const ZEPTAR_JSON = JSON.stringify({ game: "zeptar", name: "Outfits", script: "scripts/main.gd", needs: ["base"], settings: [{ key: "outfit", label: "Outfit", type: "choice" }] });
+
+test("zeptar: a mod is read, installed as the file it is, and scripts are code", () => {
+  const facts = zeptar({ "outfits/mod.json": ZEPTAR_JSON, "outfits/scripts/main.gd": "", "outfits/files/CHR1/M17.T/0005.delta": "x" });
+  assert.deepEqual(facts.problems, []);
+  assert.equal(facts.install_as, "zip");
+  assert.equal(facts.folder, "outfits");
+  assert.equal(facts.game_mod_id, "outfits");
+  assert.equal(facts.name, "Outfits");
+  assert.equal(facts.hasCode, true);
+  assert.deepEqual(facts.requires, ["base"]);
+  assert.deepEqual(facts.settings, [{ label: "Outfit", help: "" }]);
+  assert.equal(zeptar({ "a/mod.json": '{"game":"zeptar"}', "a/files/x.delta": "x" }).hasCode, false);
+  assert.equal(zeptar({ "a/mod.json": '{"game":"zeptar"}', "a/scripts/areas/017.gd": "" }).hasCode, true);
+  assert.equal(zeptar({ "a/mod.json": '{"game":"zeptar","plugin":{}}' }).hasCode, true);
+});
+
+test("zeptar: what the game would refuse is not listed", () => {
+  const ok = '{"game":"zeptar"}';
+  const problem = (files: Record<string, string>) => zeptar(files).problems[0] ?? "";
+  assert.match(problem({ "mod.json": ok }), /exactly one folder/);
+  assert.match(problem({ "a/mod.json": ok, "b/x": "" }), /exactly one folder/);
+  assert.match(problem({ "a/b/mod.json": ok }), /needs a mod\.json/);
+  assert.match(problem({ "a/mod.json": '{"game":"holyland"}' }), /"game": "zeptar"/);
+  assert.match(problem({ "a/mod.json": "{}" }), /"game": "zeptar"/);
+  assert.match(problem({ "_a/mod.json": ok }), /not start with/);
+  assert.match(problem({ "my mod/mod.json": ok }), /letters, digits/);
+  assert.match(problem({ "a/mod.json": ok, "a/aux.txt": "" }), /Not every system/);
+  assert.match(problem({ "a/mod.json": ok, [`a/${"x".repeat(201)}`]: "" }), /Not every system/);
+  const view = { names: ["a/mod.json"], unpacked_bytes: 512 * 1024 * 1024 + 1, read: () => null };
+  assert.match(formats.zeptar.inspect(view).problems[0] ?? "", /512 MB/);
+});
+
+test("manifest: a Zeptar mod's file ends in .stmod", () => {
+  const read = (download?: string) => parseManifest(JSON.stringify({ mods: [{ id: "aa", game: "zeptar", summary: "s", download }] }), ["zeptar"]);
+  assert.equal(read().mods[0]?.download, "*.stmod");
+  assert.equal(read("a-*.stmod").mods[0]?.download, "a-*.stmod");
+  assert.match(read("a.zip").problems[0] ?? "", /ending in \.stmod/);
+});
+
 test("release: newest with exactly one match", () => {
   const asset = (id: number, name: string) => ({ id, name, url: "", size_bytes: 1, updated_at: "", sha256: "" });
   const releases = [

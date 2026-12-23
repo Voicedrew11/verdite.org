@@ -56,7 +56,7 @@ const installLink = install.link_scheme ? `${install.link_scheme}://install/${mo
             <a class="btn btn-primary" href={installLink}><DownloadIcon />Install</a>
             <p class="mod-install-note">Opens the {game.name} launcher</p>
             <div class="mod-download-row">
-              <a class="btn btn-ghost" href={mod.download.url}><DownloadIcon />Zip <span class="file-size">{megabytes} MB</span></a>
+              <a class="btn btn-ghost" href={mod.download.url}><DownloadIcon />{mod.download.install_as === "zip" ? "File" : "Zip"} <span class="file-size">{megabytes} MB</span></a>
               <a class="btn btn-ghost" href={repoUrl} title={mod.repo}><GitHubIcon />Source</a>
             </div>
           </>
@@ -110,7 +110,7 @@ const installLink = install.link_scheme ? `${install.link_scheme}://install/${mo
             )}
             <li>
               {mod.download.install_as === "zip"
-                ? <>Put <code>{mod.download.name}</code> in the mods folder. Don't unzip it.</>
+                ? <>Put <code>{mod.download.name}</code> in the mods folder as it is.</>
                 : <>Unzip <code>{mod.download.name}</code> into the mods folder. You should end up with a <code>{mod.download.folder}</code> folder inside it.</>}
               <ul>{install.folders.map((f) => <li>{f.system}: <code>{f.path}</code></li>)}</ul>
             </li>

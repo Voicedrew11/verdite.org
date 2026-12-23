@@ -5,6 +5,7 @@
 // same for editors; keep them alike.
 
 import { MAX_CATEGORIES, modCategoryIds } from "../../src/data/mod-categories.ts";
+import { packageEnding } from "../../src/data/mod-games.ts";
 
 export const MANIFEST_FILE = "verdite-mods.json";
 
@@ -39,7 +40,7 @@ export const LIMITS = {
 };
 
 const ID = /^[a-z0-9][a-z0-9-]{1,39}$/;
-const PATTERN = /^[A-Za-z0-9._+*-]+\.zip$/;
+const PATTERN = /^[A-Za-z0-9._+*-]+$/;
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 
 /** Reads the manifest's text. `games` are the slugs that take mods. */
@@ -96,9 +97,10 @@ function parseMod(entry: unknown, games: readonly string[], where: string, probl
   const categories = parseCategories(entry, failMod);
   const screenshots = parseScreenshots(entry.screenshots, failMod);
 
-  const download = entry.download === undefined ? "*.zip" : entry.download;
-  if (typeof download !== "string" || !PATTERN.test(download)) {
-    failMod(`"download" is a release file name ending in .zip, where * matches anything (like "my-mod-*.zip").`);
+  const ending = packageEnding(game);
+  const download = entry.download === undefined ? `*${ending}` : entry.download;
+  if (typeof download !== "string" || !PATTERN.test(download) || !download.endsWith(ending)) {
+    failMod(`"download" is a release file name ending in ${ending}, where * matches anything (like "my-mod-*${ending}").`);
   }
 
   if (problems.length > before) return null;
