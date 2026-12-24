@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T08:33:45.621Z",
+  "updated": "2026-12-24T16:15:41.928Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -398,8 +398,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"1dbf8a9db521f6f66dd238d3e6e9b3f2aa5e0fee8e629c63dff45b188937d2e9\"",
-        "releases_etag": "W/\"28f6286ea1b4aacefc0379924a4df622e490f93cac1f93724c7c6b29579120e0\""
+        "commit_etag": "W/\"21ff880f9e873458f1a016a06e83b5b2a8c483f4450a5bbc9bb44011426c858f\"",
+        "releases_etag": "W/\"bd0d65ed10ccd0226aef1f64fe5faf304b7631bf7d46953179c960e251a1ecc3\""
       }
     },
     {
@@ -412,8 +412,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"b1796b887689018e3a026d0ed0a9b052e8ef2897d05aea8872472e1b742dec99\"",
-        "releases_etag": "W/\"64496c5794062cfc4065d310bf46cbd3b8fe43c7fb3de067a52963f3bf81935b\""
+        "commit_etag": "W/\"3e458f8d2a9d7f8fbacbc59e00d7e03c08704fc7bfc66f52bf7dbec9b7525602\"",
+        "releases_etag": "W/\"cbffac35a363dd444c170fa356ee61bc5fe920eb361797e988fb7932abc73a67\""
       }
     },
     {
@@ -429,8 +429,8 @@
       "conflicts": [],
       "seen": {
         "commit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b",
-        "commit_etag": "W/\"1fca068734ae140d9c1cfad36c6ad8823d014c46ca64f4095fa16b764b360a53\"",
-        "releases_etag": "W/\"61fcfa62e4aa3e968d85a8dbb74e073a3a8645df60fc6c17be510799c4f31f79\""
+        "commit_etag": "W/\"53f81377c3127e3ee6c5dda5829a8dd5080a749ccc6711d75832c4057a556989\"",
+        "releases_etag": "W/\"9974d4a92fe3461c1d682e1ee0e291004cc63495e978264465b1eea3aa722d53\""
       }
     },
     {
@@ -455,30 +455,12 @@
       "conflicts": [],
       "seen": {
         "commit": "43e2965398c1122a57bff78dfc4e43f9116acefa",
-        "commit_etag": "W/\"bc3480a9cd018f98a8606bde16b76984b9d888a811e1535bfbd1f2abc397c335\"",
-        "releases_etag": "W/\"0a913b2224dc5f226bdc2d530d0e6cc022beb4036d6d5257eb9f961e6e0d970c\""
+        "commit_etag": "W/\"db305e010a33f14069dcf76a995f30f7e5e86f8b0ad3871c764c9cf9b9f56282\"",
+        "releases_etag": "W/\"f6a515b69816589bb7e5ad9ecc50669864ccdb7334906e46c693f285163057a7\""
       }
     }
   ],
   "checked": [
-    {
-      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
-      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
-      "install_as": "zip",
-      "folder": "rurufon-outfits",
-      "game_mod_id": "rurufon-outfits",
-      "hasCode": true,
-      "name": "Rurufon Outfits",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Outfit",
-          "help": "Changes once you are in play. Seen when Zeptar starts again."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
     {
       "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
       "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
@@ -500,6 +482,24 @@
         {
           "label": "Gauge Recovery",
           "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
+      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
+      "install_as": "zip",
+      "folder": "rurufon-outfits",
+      "game_mod_id": "rurufon-outfits",
+      "hasCode": true,
+      "name": "Rurufon Outfits",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Outfit",
+          "help": "Changes once you are in play. Seen when Zeptar starts again."
         }
       ],
       "keys": [],
