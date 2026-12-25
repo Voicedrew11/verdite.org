@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T16:23:30.733Z",
+  "updated": "2026-12-25T21:28:55.533Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -344,10 +344,10 @@
       "repo": "Voicedrew11/zeptar-mods",
       "owner": "Voicedrew11",
       "name": "Rurufon Outfits",
-      "summary": "New clothes for Rurufon: a maid uniform, or Emilia's dress from Re:Zero.",
+      "summary": "New clothes for Rurufon: a maid uniform, Emilia's dress from Re:Zero, a Santa costume, or a shrine maiden's hakama.",
       "about": [
-        "Rurufon keeps her scythe, horns, face and animations, and wears one of two new outfits wherever you meet her.",
-        "Choose Maid or Emilia with the Outfit setting on the Mods page. A new outfit shows after you restart Zeptar."
+        "Rurufon keeps her scythe, horns, face and animations, and wears one of four new outfits wherever you meet her.",
+        "Choose Maid, Emilia, Santa or Shrine Maiden with the Outfit setting on the Mods page. A new outfit shows after you restart Zeptar."
       ],
       "categories": [
         "graphics"
@@ -376,15 +376,23 @@
       "keys": [],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/Voicedrew11/zeptar-mods/43e2965398c1122a57bff78dfc4e43f9116acefa/rurufon-outfits/pictures/maid.jpg",
+          "url": "https://raw.githubusercontent.com/Voicedrew11/zeptar-mods/092a782208a7b4f9cebfef6ca8367c257b22b29d/rurufon-outfits/pictures/maid.jpg",
           "caption": "Maid"
         },
         {
-          "url": "https://raw.githubusercontent.com/Voicedrew11/zeptar-mods/43e2965398c1122a57bff78dfc4e43f9116acefa/rurufon-outfits/pictures/emilia.jpg",
+          "url": "https://raw.githubusercontent.com/Voicedrew11/zeptar-mods/092a782208a7b4f9cebfef6ca8367c257b22b29d/rurufon-outfits/pictures/emilia.jpg",
           "caption": "Emilia"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Voicedrew11/zeptar-mods/092a782208a7b4f9cebfef6ca8367c257b22b29d/rurufon-outfits/pictures/santa.jpg",
+          "caption": "Santa"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Voicedrew11/zeptar-mods/092a782208a7b4f9cebfef6ca8367c257b22b29d/rurufon-outfits/pictures/shrine.jpg",
+          "caption": "Shrine Maiden"
         }
       ],
-      "sourceCommit": "43e2965398c1122a57bff78dfc4e43f9116acefa"
+      "sourceCommit": "092a782208a7b4f9cebfef6ca8367c257b22b29d"
     }
   ],
   "repos": [
@@ -398,8 +406,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"f075f64701df5b3358b3b5cfd409d67d53506e385b9f7ce7e0aaef2b85bce671\"",
-        "releases_etag": "W/\"75e24b4f95ccbdbec8a0e77c4b6eb40d04c9191fda08e6efb08b6ba56b7326aa\""
+        "commit_etag": "W/\"03c6eaa86ba8f32853fe74535c336c2458c1d62bc421efe3e4bafd0901586c99\"",
+        "releases_etag": "W/\"75096f53185fc9a950b1739c7ef7172cef6511cbd3c7eb6254a0b6bda7b0b0cd\""
       }
     },
     {
@@ -412,8 +420,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"dbade1a1f191e1598af0d452dc14b06e1fd55e0409de4497dbed83e714736290\"",
-        "releases_etag": "W/\"6e5049dc89c8ca3f27929eb9e1008511de5ae8eb5df88ad0cc4a231cf10f3818\""
+        "commit_etag": "W/\"df27b403d6b3b6249354f55e6446d23539776f6874812ab24875a6c7541f6446\"",
+        "releases_etag": "W/\"224b5eaa63613871f670e12b30431e83cfb6d7bfa7bfdcc59f21dccc62b878eb\""
       }
     },
     {
@@ -429,8 +437,8 @@
       "conflicts": [],
       "seen": {
         "commit": "f34147cf079f4f71d50005219b7fdaff5b9ad52b",
-        "commit_etag": "W/\"036bcbb0f1d90435663779d68d81cbaa4b83155bad7114ab3fa3d91212220d54\"",
-        "releases_etag": "W/\"b5cea16c79754607a324601c1a3c52e06230411e7b7fd39361d35b347b0b025d\""
+        "commit_etag": "W/\"c743b791a908bc2e2fec0bf61c9db54d54dbdd93c987c81fb1eef2fdc5512d37\"",
+        "releases_etag": "W/\"3f452036997ed25c07a69a24082735a773daa5728a3369bf0f71c04b2de34cc8\""
       }
     },
     {
@@ -454,39 +462,13 @@
       "problems": [],
       "conflicts": [],
       "seen": {
-        "commit": "43e2965398c1122a57bff78dfc4e43f9116acefa",
-        "commit_etag": "W/\"36c2b06d24f707e9420b7166e5525a9a29986c5af363b443384b6c0a6d30ccf1\"",
-        "releases_etag": "W/\"6d6262f3c4848eca1a15845daf865d94ce1cfb499c4e3fab7b970bcc4413cc6a\""
+        "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
+        "commit_etag": "W/\"f4b516795c4ba1d82638d1018ca6094c7189c63f0e460ee9706ad8ffd65bcdd0\"",
+        "releases_etag": "W/\"cc8eea1ad2ca62d46908ca326db0829a39d1cd458b63236f3c39bfdefbc67769\""
       }
     }
   ],
   "checked": [
-    {
-      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
-      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
-      "install_as": "folder",
-      "folder": "kf4-swing-speed",
-      "game_mod_id": "kf4-swing-speed",
-      "hasCode": true,
-      "name": "Swing Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Swing Speed",
-          "help": "How fast the swing animation plays."
-        },
-        {
-          "label": "Gauge Recovery",
-          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
     {
       "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
       "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
@@ -575,6 +557,32 @@
       "name": "Sharper Signs",
       "requires": [],
       "settings": [],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "install_as": "folder",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
       "keys": [],
       "problems": []
     },
