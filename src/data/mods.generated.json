@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T01:39:23.970Z",
+  "updated": "2026-12-26T08:26:23.712Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -406,8 +406,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"7bee9bb464fcc2a97c0b25d59eca5cfdc92609c177a6808d981f5cc27388d6f1\"",
-        "releases_etag": "W/\"32301730098418505c75cc885b9f10e6c569958f6f341eab004702621500dd01\""
+        "commit_etag": "W/\"8eb814e3a56c9fd3d5c18b8012ef6ccb46369fefb1362154a4e88e91db8d1a70\"",
+        "releases_etag": "W/\"16e5045772690518c097028ed0a98cf5e19864c42f7887a7c22d46112ee7fb0a\""
       }
     },
     {
@@ -420,8 +420,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"e7494697282376bfc2876298242c7e5a63451c670b15e873a5ddda1db9a62b86\"",
-        "releases_etag": "W/\"001ab699c4928dbf71959b826949d7831bb808b83f25addd23937db05f401bd0\""
+        "commit_etag": "W/\"245d212ff109c38310085d4eadc42c1091289d91231e1dcd47af98a5d9328e8e\"",
+        "releases_etag": "W/\"7b365c3fe546d8a44cc20419c47fd5fa023e8e3a2e4abc8bb3685cf8b7cf7a75\""
       }
     },
     {
@@ -437,8 +437,8 @@
       "conflicts": [],
       "seen": {
         "commit": "3f8eded308d3fb358b81a562329ca745176d15e3",
-        "commit_etag": "W/\"0ee21a876a002274e639155889e67a41376cca621365f9a79f9ef9250a6ae5e3\"",
-        "releases_etag": "W/\"26393ae3c257d1a4def936c357bdc768c7988e46e0c5e6eaef7d7d45387f18e6\""
+        "commit_etag": "W/\"9c8a8fb64f0d368861a5aac58a356f34aa6671e7124019e20c3953bf046827ac\"",
+        "releases_etag": "W/\"3100d824652d7f82dfee06bc026f32e4c63abe10d306bf9ffefbd3b983c4493f\""
       }
     },
     {
@@ -463,37 +463,25 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"ece18b8999ee6caba965bc2b825a8213cf8673147eddbf8b372b70fd080f19c5\"",
-        "releases_etag": "W/\"761f44a4ec76579a851b2435389d96e398d2befc669b5bf88ad5fb83263717d9\""
+        "commit_etag": "W/\"63f035f1a47e07829da5b8ffdd0d7a31c111074dc871d48a3194217dd863719d\"",
+        "releases_etag": "W/\"7ad45a6a6578fcd5325f9d15b92ff3422c89f1ea44adef9f29c4e7907048018d\""
       }
     }
   ],
   "checked": [
     {
-      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
-      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
-      "install_as": "folder",
-      "folder": "kf4-move-speed",
-      "game_mod_id": "kf4-move-speed",
+      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
+      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
+      "install_as": "zip",
+      "folder": "rurufon-outfits",
+      "game_mod_id": "rurufon-outfits",
       "hasCode": true,
-      "name": "Movement Speed",
+      "name": "Rurufon Outfits",
       "requires": [],
       "settings": [
         {
-          "label": "Enabled",
-          "help": "Off: walking and running as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Walk Speed",
-          "help": "How fast you walk."
-        },
-        {
-          "label": "Run Speed",
-          "help": "How fast you run, on top of running's own 1.6x."
-        },
-        {
-          "label": "Also in Water",
-          "help": "Off: wading, swimming and slow ground stay at the original speed."
+          "label": "Outfit",
+          "help": "Changes once you are in play. Seen when Zeptar starts again."
         }
       ],
       "keys": [],
@@ -526,18 +514,30 @@
       "problems": []
     },
     {
-      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
-      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
-      "install_as": "zip",
-      "folder": "rurufon-outfits",
-      "game_mod_id": "rurufon-outfits",
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
       "hasCode": true,
-      "name": "Rurufon Outfits",
+      "name": "Movement Speed",
       "requires": [],
       "settings": [
         {
-          "label": "Outfit",
-          "help": "Changes once you are in play. Seen when Zeptar starts again."
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
         }
       ],
       "keys": [],
