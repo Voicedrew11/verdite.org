@@ -207,6 +207,18 @@
         "holyland/kf4-retranslation": 44,
         "holyland/kf4-signs": 64
       }
+    },
+    {
+      "date": "2026-12-27",
+      "totals": {
+        "zeptar/rurufon-outfits": 7,
+        "holyland/kf4-swing-speed": 42,
+        "holyland/kf4-move-speed": 39,
+        "holyland/kf4-journal": 145,
+        "holyland/kf4-modern-menus": 152,
+        "holyland/kf4-retranslation": 44,
+        "holyland/kf4-signs": 67
+      }
     }
   ]
 }
