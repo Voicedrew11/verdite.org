@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T09:34:33.556Z",
+  "updated": "2026-12-28T20:41:33.858Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -406,8 +406,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"d962525bc86638c5e5b9dca1518df3b0a0a13686a6bc379ed93037c309362027\"",
-        "releases_etag": "W/\"4abbbb6cfe65e47dfb7129ef61a32c36c9b1d8c87f54c79486cc381d83df2c28\""
+        "commit_etag": "W/\"bf608adf2a833223e03dd6af285e7a0a049eb576f3b3e1b86bb8793d8a181fc2\"",
+        "releases_etag": "W/\"0761d143fc001b6858d74286507866db22260642a4d8113e13399af3bc06cfd2\""
       }
     },
     {
@@ -420,8 +420,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"cd380fe818391c89909d12d08b8eb068621f5e3c0be651c250a345241a1def37\"",
-        "releases_etag": "W/\"fb4cd2afe3d9d6228c34dcf6e7696ce1868216f5a0296aba82a4ce2eef96bbaa\""
+        "commit_etag": "W/\"94c00dd1397e501ecc7989fb282ff32e5615c3491051b4841cfb431a31814d7f\"",
+        "releases_etag": "W/\"be8e19cf278942d4e0e6afb3412a57707e18948abf02a16bf68956a5ea40ed72\""
       }
     },
     {
@@ -437,8 +437,8 @@
       "conflicts": [],
       "seen": {
         "commit": "3f8eded308d3fb358b81a562329ca745176d15e3",
-        "commit_etag": "W/\"bba24eb06a144c5c1be68b00c569bf7c09fbafa08d8c90959fc021b7f3e3a252\"",
-        "releases_etag": "W/\"b71df33cb2ac072eb09efb4af896ec855723e180887199a7686ac48ed0530504\""
+        "commit_etag": "W/\"48a2867541d44af06de6e2151a043964772693e1ea354313d82fb3d2c2cb0e9a\"",
+        "releases_etag": "W/\"144068a3e6e97374659f66b76b5e04c2b0c8329cbed7543ffe849e347f86dd58\""
       }
     },
     {
@@ -463,8 +463,8 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"a5d4b37b7a373c308f3e6e50edae1fc55fe99be446f149d569394fcca14cbbab\"",
-        "releases_etag": "W/\"559f4a3da260fd92ce0c8b5e7bb08648164ffcdd2627e9d8b78b4203f5628259\""
+        "commit_etag": "W/\"7a1cb7ae0a71df8030c092fc2e57103428b485ee25078a34afb769dfc8d1c3c6\"",
+        "releases_etag": "W/\"e096b9b8224f6f5aa584d874270982898af3a4d59142bf0410c08a4c0d38771d\""
       }
     }
   ],
