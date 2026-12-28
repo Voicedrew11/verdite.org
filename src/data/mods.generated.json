@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T21:19:49.650Z",
+  "updated": "2026-12-28T01:32:03.464Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -406,8 +406,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"a6c84bba6f9964c6dc8d8d3d82e783e4c61d3b4dc933226a18aa7a10acfaa3c6\"",
-        "releases_etag": "W/\"66be8869af0377689c565368d5a6c722937f25a7e4f71674946856352cae7b5a\""
+        "commit_etag": "W/\"d09b4d846d381a1adcd30f480bceafdb6080c60435eccb634b50cf855b18ef96\"",
+        "releases_etag": "W/\"433690b8a980751ef642988a05d834831436467be6e2151df1d2843029742a9c\""
       }
     },
     {
@@ -420,8 +420,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"9d07415f1b1028352ff90a0632594dc5b87870daac35b375f0087cfddf4cfe7a\"",
-        "releases_etag": "W/\"df870fb1b7d002134ccbfd37964f701e65670bd9fd7584f40f15cd66d4b1b94c\""
+        "commit_etag": "W/\"39c991d18cac2b46aa1224cde2db8338dfe5657065037df62bdeb1583d9a5195\"",
+        "releases_etag": "W/\"c4944ed43f7af3cb39f9baa30f0f2d1b64510b1b251e85d7e83d5793316debb3\""
       }
     },
     {
@@ -437,8 +437,8 @@
       "conflicts": [],
       "seen": {
         "commit": "3f8eded308d3fb358b81a562329ca745176d15e3",
-        "commit_etag": "W/\"a7a89cd30d03bd95c88d63a9fcb0eb179710137f4b31a61074df1caa02315fa0\"",
-        "releases_etag": "W/\"f50ac46434e359dd13b8f0ecb7e49f94bae39e5f1519c02f1e9d5c0811d7cc11\""
+        "commit_etag": "W/\"c396fe69360dbedacaa2bbe383e8adf85828c981a814a3e1991808223e6fdce4\"",
+        "releases_etag": "W/\"a3ac8e93ae146d914524b4fc5a15b8f1e22a850f03591f3abe552928bec1aba3\""
       }
     },
     {
@@ -463,8 +463,8 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"4b7959dd21b5a39834186fcf1dc4a09b77becd442c5a94dd53eefb2f8270916d\"",
-        "releases_etag": "W/\"87aa4ffdbf94cdfb5c232d4d66c9120a4cd26f1054c7780b079620f55a7c3097\""
+        "commit_etag": "W/\"d48719959d8b4310823277d887445cf375572aac24bde0587b76041f6386c753\"",
+        "releases_etag": "W/\"2a8d64370d4f6cb93b66a7ab529e7a9acc4ffce285a639e41c85544588fe114a\""
       }
     }
   ],
@@ -496,6 +496,24 @@
       "problems": []
     },
     {
+      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
+      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
+      "install_as": "zip",
+      "folder": "rurufon-outfits",
+      "game_mod_id": "rurufon-outfits",
+      "hasCode": true,
+      "name": "Rurufon Outfits",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Outfit",
+          "help": "Changes once you are in play. Seen when Zeptar starts again."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
       "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
       "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
       "install_as": "folder",
@@ -520,24 +538,6 @@
         {
           "label": "Also in Water",
           "help": "Off: wading, swimming and slow ground stay at the original speed."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
-      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
-      "install_as": "zip",
-      "folder": "rurufon-outfits",
-      "game_mod_id": "rurufon-outfits",
-      "hasCode": true,
-      "name": "Rurufon Outfits",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Outfit",
-          "help": "Changes once you are in play. Seen when Zeptar starts again."
         }
       ],
       "keys": [],
