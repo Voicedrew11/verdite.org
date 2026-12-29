@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T12:11:22.163Z",
+  "updated": "2026-12-29T20:20:28.702Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -406,8 +406,8 @@
       "conflicts": [],
       "seen": {
         "commit": "4f49f63770a03c7da1426f4750e39d8be066f321",
-        "commit_etag": "W/\"3610c4116eb5d058b5c15d6d951e4c7da956f05e8ec10f2f07f21132c21f96da\"",
-        "releases_etag": "W/\"bb9eb3adfda22c0aed623a37a28e3abe5ca53784a456629fcf618b51377981a9\""
+        "commit_etag": "W/\"7fea7585851d68696ed433dd2d2c62b74300441711384b171022545629442461\"",
+        "releases_etag": "W/\"1d6d55071b23c4789eb44165f20531e9fb98f3087a336227dd9ef19b9bf4e772\""
       }
     },
     {
@@ -420,8 +420,8 @@
       "conflicts": [],
       "seen": {
         "commit": "9e1aa34f9155dbbfbd13b29e144f112a017df387",
-        "commit_etag": "W/\"905c9e8ff90efb9ec1d91932ef39bb39d91c6f0f238322c7ea6898938ef578a8\"",
-        "releases_etag": "W/\"8cdf38b2ac2440ab1a1ad7ed7aa45a684b69fbe9166c6b843126845949dba46e\""
+        "commit_etag": "W/\"7278cf5c4e5fc059988ba751e7304a69823db26c9ab80eefaf542d107e6a6b9c\"",
+        "releases_etag": "W/\"0aa90e69d1b17b09f792c6a76339eafb9fa8ebdf78d024eff6c1fd28ceaf56b4\""
       }
     },
     {
@@ -434,8 +434,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"a01018f528053f7db0763ebc0d7dfa08c6183fb0ac294f2e5ec1d69e7e494afc\"",
-        "releases_etag": "W/\"dc5b6f39fbbf8dec18cafa8b77b819daad6f804dc57517071f0d00328922ee81\""
+        "commit_etag": "W/\"ad18fbf7bf5d62f6de5239d8d6a5e1cba869404ff4dd9a6f5a2e8756a59e2fb5\"",
+        "releases_etag": "W/\"6eed305c42afd7799f406313132ee4440dad9bc66a6a799df254de0f30780ab0\""
       }
     },
     {
@@ -448,8 +448,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"fe7c259291e46ef8681a987fc5fd06517ce3e4974a6020f423dc6ab14bb737dc\"",
-        "releases_etag": "W/\"d00c8d941056591d769c85b8d0a46592eb328f7b43fb0947fd6716e823f7c649\""
+        "commit_etag": "W/\"205f3bc9afc6e43a2f9a6f94a4b16fca2834cd3dd16e57eadb2fb089885ac58d\"",
+        "releases_etag": "W/\"ddfb491d84222dbdac944a421e46f4d777d12a83d6612dd371fec9f1371f03cd\""
       }
     },
     {
@@ -465,8 +465,8 @@
       "conflicts": [],
       "seen": {
         "commit": "84993f81099387b24af2c900c8fb426ced4cad2c",
-        "commit_etag": "W/\"31b91fe98a7545903e23e5027a66fc0cabcf8f144b18523b469bd7eeac62b3fc\"",
-        "releases_etag": "W/\"0aa0ad671b60829885f221d0b67396d569c288ca644445ac77c1b7e291e61c6a\""
+        "commit_etag": "W/\"af9b1ce0fbd94a13c60f4e4f22ef727bce73f49362cc96d3b5a68a858e60524a\"",
+        "releases_etag": "W/\"746ad24c3f1159a3bf4d3e7aecdb1801a9cdf38b5c749b8980ef982f1e559616\""
       }
     },
     {
@@ -491,12 +491,38 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"4f292f0aa0e2f353b69253206af9a7cc4d0ec3620807055cb70c77e6aef5a871\"",
-        "releases_etag": "W/\"04b1882fdadbe24a5fe45c2cc99fdbb6f628da7a610a1ad62caccb45f277d1b5\""
+        "commit_etag": "W/\"201875cfcf0330516b0f5f9384bc25dea105225f5d495c8cf9d2daa55833ae0d\"",
+        "releases_etag": "W/\"ab35fb146befa77c025db4dc022dda6a308df9c96dca80784b70b49f41dfdcf5\""
       }
     }
   ],
   "checked": [
+    {
+      "key": "holyland:962705306:2026-12-29T04:10:55Z@kf4-visible-weapon-1.1.zip",
+      "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
+      "install_as": "folder",
+      "folder": "kf4-visible-weapon",
+      "game_mod_id": "kf4-visible-weapon",
+      "hasCode": true,
+      "name": "Visible Weapon",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show the Weapon",
+          "help": "Off: the weapon shows only while attacking, as in the original game."
+        },
+        {
+          "label": "Walking Sway",
+          "help": "How much the weapon sways as you walk."
+        },
+        {
+          "label": "Adjusting Mode Key",
+          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
     {
       "key": "holyland:962053051:2026-12-29T01:38:01Z@kf4-menu-keys-1.0.zip",
       "sha256": "0130a06394c0f7258e43aa00d7cf2b10a609e7037f5b38dac066d52db2b286c6",
@@ -625,32 +651,6 @@
         {
           "label": "Also in Water",
           "help": "Off: wading, swimming and slow ground stay at the original speed."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:962705306:2026-12-29T04:10:55Z@kf4-visible-weapon-1.1.zip",
-      "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
-      "install_as": "folder",
-      "folder": "kf4-visible-weapon",
-      "game_mod_id": "kf4-visible-weapon",
-      "hasCode": true,
-      "name": "Visible Weapon",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Show the Weapon",
-          "help": "Off: the weapon shows only while attacking, as in the original game."
-        },
-        {
-          "label": "Walking Sway",
-          "help": "How much the weapon sways as you walk."
-        },
-        {
-          "label": "Adjusting Mode Key",
-          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
         }
       ],
       "keys": [],
