@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T20:20:28.702Z",
+  "updated": "2026-12-30T01:29:36.248Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -19,15 +19,15 @@
         "interface",
         "content"
       ],
-      "version": "v1.1.3",
-      "published": "2026-12-29T00:11:58Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.3",
+      "version": "v1.1.4",
+      "published": "2026-12-29T23:55:26Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.4",
       "download": {
-        "name": "kf4-journal-1.1.1.zip",
+        "name": "kf4-journal-1.1.2.zip",
         "pattern": "kf4-journal-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.3/kf4-journal-1.1.1.zip",
-        "size_bytes": 3629016,
-        "sha256": "16b68d3cf9c3597fa65ab52820b9d804d63ce6dec49f696fa683b96d5e00e132",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.4/kf4-journal-1.1.2.zip",
+        "size_bytes": 3639324,
+        "sha256": "f171619e090c0e8078698ea93f3f10a867f6c4d17f281ff2660d6791c35a5ffb",
         "install_as": "folder",
         "folder": "kf4-journal"
       },
@@ -52,11 +52,11 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/84993f81099387b24af2c900c8fb426ced4cad2c/screenshots/journal-bestiary.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/74f244da4d4c8a365366c8c41a99260dbff46a66/screenshots/journal-bestiary.png",
           "caption": "The Bestiary"
         }
       ],
-      "sourceCommit": "84993f81099387b24af2c900c8fb426ced4cad2c"
+      "sourceCommit": "74f244da4d4c8a365366c8c41a99260dbff46a66"
     },
     {
       "id": "kf4-modern-menus",
@@ -64,27 +64,27 @@
       "repo": "PerdueEgg/holyland-mods",
       "owner": "PerdueEgg",
       "name": "Modern Menus",
-      "summary": "All of the game's menus remade in the style of Dark Souls and Elden Ring. Needs the Journal mod for its Journal.",
+      "summary": "All of the game's menus remade in the style of Dark Souls and Elden Ring. Goes with the Journal mod.",
       "about": [
         "All of the menus of King's Field: The Ancient City remade in the style of Dark Souls and Elden Ring, each the whole screen over the world, with the HUD hidden.",
         "Main menu: in place of the game's own, opened by its menu button, with the game's own buttons and your status. Its System line opens the game's own System screen for loading, settings and quitting.",
         "Equipment: a box for each slot with the game's pictures of the items, a grid of what can go in it, and your character in their gear, built from the game's own equipment models. It works with Holyland's weapon swap: two weapons, two spells and five shortcuts.",
         "Status: everything about your character, with records kept with each save (play time, distance traveled, enemies killed, hits, spells cast, items used).",
         "Items and Magic: grids of what you carry, by category, and your spells, to use or cast. Arrange: what the other menus show.",
-        "The main menu's Journal line needs the Journal mod, which is styled to match; without it that line is dimmed."
+        "The main menu's Journal line opens the Journal mod, which is styled to match; without it, that line opens the game's own Journal screen."
       ],
       "categories": [
         "interface"
       ],
-      "version": "v1.1.3",
-      "published": "2026-12-29T00:11:58Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.3",
+      "version": "v1.1.4",
+      "published": "2026-12-29T23:55:26Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.4",
       "download": {
-        "name": "kf4-modern-menus-1.0.8.zip",
+        "name": "kf4-modern-menus-1.0.9.zip",
         "pattern": "kf4-modern-menus-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.3/kf4-modern-menus-1.0.8.zip",
-        "size_bytes": 2346921,
-        "sha256": "9e6ad01284b18be0dbeca0aad6bda7b34c95257b884ab58bab1ce5c52ae7886f",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.4/kf4-modern-menus-1.0.9.zip",
+        "size_bytes": 2339531,
+        "sha256": "b70928e234275fbdf4f450ef6efb872bd9cde2089bbc73817169e7e48999a714",
         "install_as": "folder",
         "folder": "kf4-modern-menus"
       },
@@ -133,15 +133,15 @@
       ],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/84993f81099387b24af2c900c8fb426ced4cad2c/screenshots/modern-menus-equipment.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/74f244da4d4c8a365366c8c41a99260dbff46a66/screenshots/modern-menus-equipment.png",
           "caption": "Equipment: a box for each slot, with the weapon swap's slots"
         },
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/84993f81099387b24af2c900c8fb426ced4cad2c/screenshots/modern-menus-equipment-grid.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/74f244da4d4c8a365366c8c41a99260dbff46a66/screenshots/modern-menus-equipment-grid.png",
           "caption": "Choosing a weapon, with what it would change"
         }
       ],
-      "sourceCommit": "84993f81099387b24af2c900c8fb426ced4cad2c"
+      "sourceCommit": "74f244da4d4c8a365366c8c41a99260dbff46a66"
     },
     {
       "id": "kf4-move-speed",
@@ -213,13 +213,13 @@
       "categories": [
         "translation"
       ],
-      "version": "v1.1.3",
-      "published": "2026-12-29T00:11:58Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.3",
+      "version": "v1.1.4",
+      "published": "2026-12-29T23:55:26Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.4",
       "download": {
         "name": "kf4-retranslation-1.1.zip",
         "pattern": "kf4-retranslation-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.3/kf4-retranslation-1.1.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.4/kf4-retranslation-1.1.zip",
         "size_bytes": 42851041,
         "sha256": "0947920ac4c6a7a5fbcbe315b956b7764d8bb16ff79377df84afc3d23583e6d3",
         "install_as": "folder",
@@ -248,7 +248,7 @@
       ],
       "keys": [],
       "screenshots": [],
-      "sourceCommit": "84993f81099387b24af2c900c8fb426ced4cad2c"
+      "sourceCommit": "74f244da4d4c8a365366c8c41a99260dbff46a66"
     },
     {
       "id": "kf4-signs",
@@ -264,13 +264,13 @@
       "categories": [
         "graphics"
       ],
-      "version": "v1.1.3",
-      "published": "2026-12-29T00:11:58Z",
-      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.3",
+      "version": "v1.1.4",
+      "published": "2026-12-29T23:55:26Z",
+      "releaseUrl": "https://github.com/PerdueEgg/holyland-mods/releases/tag/v1.1.4",
       "download": {
         "name": "kf4-signs-1.0.zip",
         "pattern": "kf4-signs-*.zip",
-        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.3/kf4-signs-1.0.zip",
+        "url": "https://github.com/PerdueEgg/holyland-mods/releases/download/v1.1.4/kf4-signs-1.0.zip",
         "size_bytes": 22936150,
         "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
         "install_as": "folder",
@@ -283,11 +283,11 @@
       "keys": [],
       "screenshots": [
         {
-          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/84993f81099387b24af2c900c8fb426ced4cad2c/screenshots/signs.png",
+          "url": "https://raw.githubusercontent.com/PerdueEgg/holyland-mods/74f244da4d4c8a365366c8c41a99260dbff46a66/screenshots/signs.png",
           "caption": "A shop sign, four times as fine"
         }
       ],
-      "sourceCommit": "84993f81099387b24af2c900c8fb426ced4cad2c"
+      "sourceCommit": "74f244da4d4c8a365366c8c41a99260dbff46a66"
     },
     {
       "id": "kf4-swing-speed",
@@ -406,8 +406,8 @@
       "conflicts": [],
       "seen": {
         "commit": "4f49f63770a03c7da1426f4750e39d8be066f321",
-        "commit_etag": "W/\"7fea7585851d68696ed433dd2d2c62b74300441711384b171022545629442461\"",
-        "releases_etag": "W/\"1d6d55071b23c4789eb44165f20531e9fb98f3087a336227dd9ef19b9bf4e772\""
+        "commit_etag": "W/\"70c8c73c4ec9ca7d69d46605fb39449dd5b9dd89d4ebcd540c79a3302bb77c69\"",
+        "releases_etag": "W/\"d63ea602047ce0fd0f2aa31e50cd20724612e423f749e292178bca97d315189c\""
       }
     },
     {
@@ -420,8 +420,8 @@
       "conflicts": [],
       "seen": {
         "commit": "9e1aa34f9155dbbfbd13b29e144f112a017df387",
-        "commit_etag": "W/\"7278cf5c4e5fc059988ba751e7304a69823db26c9ab80eefaf542d107e6a6b9c\"",
-        "releases_etag": "W/\"0aa90e69d1b17b09f792c6a76339eafb9fa8ebdf78d024eff6c1fd28ceaf56b4\""
+        "commit_etag": "W/\"24928a051ec43aa27a83845a2a1b161c9723b6361ea7d9a2c13691d3ccc9e330\"",
+        "releases_etag": "W/\"1e39a166dfb60dc5cb2fdc499b0a32fc75087519eb0ec666e14be88322e64961\""
       }
     },
     {
@@ -434,8 +434,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"ad18fbf7bf5d62f6de5239d8d6a5e1cba869404ff4dd9a6f5a2e8756a59e2fb5\"",
-        "releases_etag": "W/\"6eed305c42afd7799f406313132ee4440dad9bc66a6a799df254de0f30780ab0\""
+        "commit_etag": "W/\"f36718093adf7b8bcf78e995a25bec25b7879b737d00b40c28d445a620a8fdcc\"",
+        "releases_etag": "W/\"f3f093629838417dd8ebf262293e9e808b4435a5db44a41206662a623adf4fbd\""
       }
     },
     {
@@ -448,8 +448,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"205f3bc9afc6e43a2f9a6f94a4b16fca2834cd3dd16e57eadb2fb089885ac58d\"",
-        "releases_etag": "W/\"ddfb491d84222dbdac944a421e46f4d777d12a83d6612dd371fec9f1371f03cd\""
+        "commit_etag": "W/\"344738386496aff51b34a4dc34419f9ed9657ed4620b79398a7fa1d55394d950\"",
+        "releases_etag": "W/\"1f3294dd090cf9b6b6679762c81ca2cca296b0d0207c010e436113b6ca53b67d\""
       }
     },
     {
@@ -464,9 +464,9 @@
       "problems": [],
       "conflicts": [],
       "seen": {
-        "commit": "84993f81099387b24af2c900c8fb426ced4cad2c",
-        "commit_etag": "W/\"af9b1ce0fbd94a13c60f4e4f22ef727bce73f49362cc96d3b5a68a858e60524a\"",
-        "releases_etag": "W/\"746ad24c3f1159a3bf4d3e7aecdb1801a9cdf38b5c749b8980ef982f1e559616\""
+        "commit": "74f244da4d4c8a365366c8c41a99260dbff46a66",
+        "commit_etag": "W/\"0f8c5eab52380ef666b996d5611953155aac6c5e2ba53100a70aa86df96204a5\"",
+        "releases_etag": "W/\"c3cd36735961c17a6e8576c67aa3baa8bcfa1a1ba7e3cd507e086f0d05f2ab9d\""
       }
     },
     {
@@ -491,8 +491,8 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"201875cfcf0330516b0f5f9384bc25dea105225f5d495c8cf9d2daa55833ae0d\"",
-        "releases_etag": "W/\"ab35fb146befa77c025db4dc022dda6a308df9c96dca80784b70b49f41dfdcf5\""
+        "commit_etag": "W/\"b29190e06087d4b0840914c74980057a49b50a4b2391c631a8400d5f7080614e\"",
+        "releases_etag": "W/\"3f1dcc1597b00ab7048064ea394d1961acb9fcef98e63f441a2578b150d6380f\""
       }
     }
   ],
@@ -583,6 +583,36 @@
       "problems": []
     },
     {
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
+      "hasCode": true,
+      "name": "Movement Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
       "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
       "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
       "install_as": "zip",
@@ -627,37 +657,7 @@
       "problems": []
     },
     {
-      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
-      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
-      "install_as": "folder",
-      "folder": "kf4-move-speed",
-      "game_mod_id": "kf4-move-speed",
-      "hasCode": true,
-      "name": "Movement Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: walking and running as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Walk Speed",
-          "help": "How fast you walk."
-        },
-        {
-          "label": "Run Speed",
-          "help": "How fast you run, on top of running's own 1.6x."
-        },
-        {
-          "label": "Also in Water",
-          "help": "Off: wading, swimming and slow ground stay at the original speed."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:961684645:2026-12-29T00:10:43Z@kf4-retranslation-1.1.zip",
+      "key": "holyland:968246018:2026-12-29T23:53:58Z@kf4-retranslation-1.1.zip",
       "sha256": "0947920ac4c6a7a5fbcbe315b956b7764d8bb16ff79377df84afc3d23583e6d3",
       "install_as": "folder",
       "folder": "kf4-retranslation",
@@ -687,7 +687,7 @@
       "problems": []
     },
     {
-      "key": "holyland:961684527:2026-12-29T00:10:26Z@kf4-signs-1.0.zip",
+      "key": "holyland:968245820:2026-12-29T23:53:55Z@kf4-signs-1.0.zip",
       "sha256": "8b5f00743b32ff2f34c86f898a5ea142bb984d420781cc9ffaa52d1dbfadc8b1",
       "install_as": "folder",
       "folder": "kf4-signs",
@@ -700,8 +700,8 @@
       "problems": []
     },
     {
-      "key": "holyland:961686022:2026-12-29T00:10:44Z@kf4-journal-1.1.1.zip",
-      "sha256": "16b68d3cf9c3597fa65ab52820b9d804d63ce6dec49f696fa683b96d5e00e132",
+      "key": "holyland:968243143:2026-12-29T23:53:18Z@kf4-journal-1.1.2.zip",
+      "sha256": "f171619e090c0e8078698ea93f3f10a867f6c4d17f281ff2660d6791c35a5ffb",
       "install_as": "folder",
       "folder": "kf4-journal",
       "game_mod_id": "kf4-journal",
@@ -727,8 +727,8 @@
       "problems": []
     },
     {
-      "key": "holyland:961681748:2026-12-29T00:09:50Z@kf4-modern-menus-1.0.8.zip",
-      "sha256": "9e6ad01284b18be0dbeca0aad6bda7b34c95257b884ab58bab1ce5c52ae7886f",
+      "key": "holyland:968242514:2026-12-29T23:53:17Z@kf4-modern-menus-1.0.9.zip",
+      "sha256": "b70928e234275fbdf4f450ef6efb872bd9cde2089bbc73817169e7e48999a714",
       "install_as": "folder",
       "folder": "kf4-modern-menus",
       "game_mod_id": "kf4-modern-menus",
