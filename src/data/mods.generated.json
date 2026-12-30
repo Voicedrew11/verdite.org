@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T01:29:36.248Z",
+  "updated": "2026-12-30T07:08:21.480Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -57,6 +57,89 @@
         }
       ],
       "sourceCommit": "74f244da4d4c8a365366c8c41a99260dbff46a66"
+    },
+    {
+      "id": "kf4-menu-keys",
+      "game": "holyland",
+      "repo": "meirameirameira/Menu-keys-for-Modern-Menus",
+      "owner": "meirameirameira",
+      "name": "Menu Keys",
+      "summary": "Choose your own keys for moving in the menus, and scroll wheel action during game.",
+      "about": [
+        "Lets you choose the keys for moving in the menus: Choose, Back, the four directions, and the previous and next section. They work in Holyland's settings menu (F1) and in mods' pages such as Modern Menus and Journal, and the key pictures on screen follow your choice. F1 always opens and closes the settings.",
+        "You can also choose the key that hides and shows the item text on Modern Menus' Equipment page.",
+        "During game, the mouse wheel can go through your hotkeys, swap weapon or swap spell, with a choice for each direction. This needs Holyland's hands and hotkeys turned on. In menus the wheel scrolls as always.",
+        "The mod uses 8 of the 16 keys Holyland has for all mods together. If there is no room left, the keys that don't fit stay as they were.",
+        "Made for Holyland 0.4.0."
+      ],
+      "categories": [
+        "interface"
+      ],
+      "version": "1.0",
+      "published": "2026-12-29T01:38:08Z",
+      "releaseUrl": "https://github.com/meirameirameira/Menu-keys-for-Modern-Menus/releases/tag/1.0",
+      "download": {
+        "name": "kf4-menu-keys-1.0.zip",
+        "pattern": "kf4-menu-keys-*.zip",
+        "url": "https://github.com/meirameirameira/Menu-keys-for-Modern-Menus/releases/download/1.0/kf4-menu-keys-1.0.zip",
+        "size_bytes": 29785,
+        "sha256": "0130a06394c0f7258e43aa00d7cf2b10a609e7037f5b38dac066d52db2b286c6",
+        "install_as": "folder",
+        "folder": "kf4-menu-keys"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-menu-keys",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Hide / Show Item Text",
+          "help": "The key that hides and shows the item text on Modern Menus' Equipment page. A key you gave to one of the menu keys does that instead. A list, as Holyland has only 16 keys for all mods together."
+        },
+        {
+          "label": "Scroll Up in Play",
+          "help": "What turning the mouse wheel up does during play. Needs Holyland's hands and hotkeys turned on. In menus the wheel scrolls as always."
+        },
+        {
+          "label": "Scroll Down in Play",
+          "help": "What turning the mouse wheel down does during play. Needs Holyland's hands and hotkeys turned on. In menus the wheel scrolls as always."
+        }
+      ],
+      "keys": [
+        {
+          "label": "Menu: Choose",
+          "default_key": "Return"
+        },
+        {
+          "label": "Menu: Back",
+          "default_key": "Escape"
+        },
+        {
+          "label": "Menu: Up",
+          "default_key": "Up"
+        },
+        {
+          "label": "Menu: Down",
+          "default_key": "Down"
+        },
+        {
+          "label": "Menu: Left",
+          "default_key": "Left"
+        },
+        {
+          "label": "Menu: Right",
+          "default_key": "Right"
+        },
+        {
+          "label": "Menu: Previous Section",
+          "default_key": "Q"
+        },
+        {
+          "label": "Menu: Next Section",
+          "default_key": "E"
+        }
+      ],
+      "screenshots": [],
+      "sourceCommit": "4f49f63770a03c7da1426f4750e39d8be066f321"
     },
     {
       "id": "kf4-modern-menus",
@@ -339,6 +422,85 @@
       "sourceCommit": "e8337386f0d0b710b6b984f2454a3ed656f9a059"
     },
     {
+      "id": "kf4-visible-weapon",
+      "game": "holyland",
+      "repo": "meirameirameira/Visible-Weapon-for-King-s-Field-4",
+      "owner": "meirameirameira",
+      "name": "Visible Weapon",
+      "summary": "Keeps your equipped weapon visible in hand at all times, not only while attacking.",
+      "about": [
+        "Shows the equipped weapon in hand while you explore, using the game's own models.",
+        "One-handed weapons show one arm at rest, while two-handed weapons, bows and crossbows keep both.",
+        "Every weapon comes with a hand-tuned position. To change one, press F7 during play to open the adjusting mode, where you can move, turn and pose each weapon with the keyboard and mouse. Your changes are saved when you close it, and any weapon can be put back to its default. Weapons that share a model share a position.",
+        "The mod's settings turn it on or off, set how much the weapon sways as you walk (Off, Light or Strong) and choose another key for the adjusting mode.",
+        "Needs Holyland 0.4.0 or newer; tested on 0.4.7."
+      ],
+      "categories": [
+        "graphics"
+      ],
+      "version": "1.1",
+      "published": "2026-12-29T04:11:00Z",
+      "releaseUrl": "https://github.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/releases/tag/1.1",
+      "download": {
+        "name": "kf4-visible-weapon-1.1.zip",
+        "pattern": "kf4-visible-weapon-*.zip",
+        "url": "https://github.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/releases/download/1.1/kf4-visible-weapon-1.1.zip",
+        "size_bytes": 39699,
+        "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
+        "install_as": "folder",
+        "folder": "kf4-visible-weapon"
+      },
+      "hasCode": true,
+      "game_mod_id": "kf4-visible-weapon",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show the Weapon",
+          "help": "Off: the weapon shows only while attacking, as in the original game."
+        },
+        {
+          "label": "Walking Sway",
+          "help": "How much the weapon sways as you walk."
+        },
+        {
+          "label": "Adjusting Mode Key",
+          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
+        }
+      ],
+      "keys": [],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/banner.png",
+          "caption": "The Moonlight Sword in hand"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/before.png",
+          "caption": "Original game: no weapon in view"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/after.png",
+          "caption": "With the mod: the weapon stays in hand"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/one-handed.png",
+          "caption": "A one-handed weapon: the Short Sword"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/two-handed.png",
+          "caption": "A two-handed weapon: the Crescent Ax"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/bow.png",
+          "caption": "A bow"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/meirameirameira/Visible-Weapon-for-King-s-Field-4/9e1aa34f9155dbbfbd13b29e144f112a017df387/docs/images/adjusting-mode.png",
+          "caption": "The adjusting mode (F7), to place each weapon your way"
+        }
+      ],
+      "sourceCommit": "9e1aa34f9155dbbfbd13b29e144f112a017df387"
+    },
+    {
       "id": "rurufon-outfits",
       "game": "zeptar",
       "repo": "Voicedrew11/zeptar-mods",
@@ -398,7 +560,7 @@
   "repos": [
     {
       "repo": "meirameirameira/Menu-keys-for-Modern-Menus",
-      "state": "awaiting-approval",
+      "state": "listed",
       "mods": [
         "kf4-menu-keys"
       ],
@@ -406,13 +568,13 @@
       "conflicts": [],
       "seen": {
         "commit": "4f49f63770a03c7da1426f4750e39d8be066f321",
-        "commit_etag": "W/\"70c8c73c4ec9ca7d69d46605fb39449dd5b9dd89d4ebcd540c79a3302bb77c69\"",
-        "releases_etag": "W/\"d63ea602047ce0fd0f2aa31e50cd20724612e423f749e292178bca97d315189c\""
+        "commit_etag": "W/\"db360d43df68f17d2fe9b699a67a92eecfabe7979e0a5720abfb380926cd5106\"",
+        "releases_etag": "W/\"e7c661c33f6d532785b1bb5baafb2a69ee29c14c1e1e1c8e4acf5747ce916c8d\""
       }
     },
     {
       "repo": "meirameirameira/Visible-Weapon-for-King-s-Field-4",
-      "state": "awaiting-approval",
+      "state": "listed",
       "mods": [
         "kf4-visible-weapon"
       ],
@@ -420,8 +582,8 @@
       "conflicts": [],
       "seen": {
         "commit": "9e1aa34f9155dbbfbd13b29e144f112a017df387",
-        "commit_etag": "W/\"24928a051ec43aa27a83845a2a1b161c9723b6361ea7d9a2c13691d3ccc9e330\"",
-        "releases_etag": "W/\"1e39a166dfb60dc5cb2fdc499b0a32fc75087519eb0ec666e14be88322e64961\""
+        "commit_etag": "W/\"753371e66ca4efd572139db809f43768fb820a12d40771e986e6addf336d6fc3\"",
+        "releases_etag": "W/\"4dbe682af92fab2a6f28d22ed0df7c466d3a5713cc468b09187ef8551861ca4a\""
       }
     },
     {
@@ -434,8 +596,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"f36718093adf7b8bcf78e995a25bec25b7879b737d00b40c28d445a620a8fdcc\"",
-        "releases_etag": "W/\"f3f093629838417dd8ebf262293e9e808b4435a5db44a41206662a623adf4fbd\""
+        "commit_etag": "W/\"aa29c3df71b656e63adcab20327dbe22188c84e4ae0d9a482d64a92f451f4151\"",
+        "releases_etag": "W/\"26ff371a382227944c8f1aaa9e6f2b1806cfcda4a3618be1739626bbb0b5f483\""
       }
     },
     {
@@ -448,8 +610,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"344738386496aff51b34a4dc34419f9ed9657ed4620b79398a7fa1d55394d950\"",
-        "releases_etag": "W/\"1f3294dd090cf9b6b6679762c81ca2cca296b0d0207c010e436113b6ca53b67d\""
+        "commit_etag": "W/\"f7077d61521f7dffac796aa8f1a59c851b82d52ddcc96cd93a93045d2cd0355a\"",
+        "releases_etag": "W/\"2c18c10f004620601742fcda20e6320c93366a20e27669584d1655204907ace0\""
       }
     },
     {
@@ -465,8 +627,8 @@
       "conflicts": [],
       "seen": {
         "commit": "74f244da4d4c8a365366c8c41a99260dbff46a66",
-        "commit_etag": "W/\"0f8c5eab52380ef666b996d5611953155aac6c5e2ba53100a70aa86df96204a5\"",
-        "releases_etag": "W/\"c3cd36735961c17a6e8576c67aa3baa8bcfa1a1ba7e3cd507e086f0d05f2ab9d\""
+        "commit_etag": "W/\"93f3d37ddb917048d908fe150cebcc9af30270f51743dd0c03068659a5f870d9\"",
+        "releases_etag": "W/\"21c6547257e2241942684ee93b680992c9b6790ba34545f471778fac9a07adff\""
       }
     },
     {
@@ -491,38 +653,12 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"b29190e06087d4b0840914c74980057a49b50a4b2391c631a8400d5f7080614e\"",
-        "releases_etag": "W/\"3f1dcc1597b00ab7048064ea394d1961acb9fcef98e63f441a2578b150d6380f\""
+        "commit_etag": "W/\"eda5e03071e08cb3ecc5f5d1e4c98e1281a5585d89637b4db90f7ec5f9e406fb\"",
+        "releases_etag": "W/\"f01b9b5cada9d536b2256abbbac38105086e191d2bc684665fb7194627211971\""
       }
     }
   ],
   "checked": [
-    {
-      "key": "holyland:962705306:2026-12-29T04:10:55Z@kf4-visible-weapon-1.1.zip",
-      "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
-      "install_as": "folder",
-      "folder": "kf4-visible-weapon",
-      "game_mod_id": "kf4-visible-weapon",
-      "hasCode": true,
-      "name": "Visible Weapon",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Show the Weapon",
-          "help": "Off: the weapon shows only while attacking, as in the original game."
-        },
-        {
-          "label": "Walking Sway",
-          "help": "How much the weapon sways as you walk."
-        },
-        {
-          "label": "Adjusting Mode Key",
-          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
     {
       "key": "holyland:962053051:2026-12-29T01:38:01Z@kf4-menu-keys-1.0.zip",
       "sha256": "0130a06394c0f7258e43aa00d7cf2b10a609e7037f5b38dac066d52db2b286c6",
@@ -651,6 +787,32 @@
         {
           "label": "Gauge Recovery",
           "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:962705306:2026-12-29T04:10:55Z@kf4-visible-weapon-1.1.zip",
+      "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
+      "install_as": "folder",
+      "folder": "kf4-visible-weapon",
+      "game_mod_id": "kf4-visible-weapon",
+      "hasCode": true,
+      "name": "Visible Weapon",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show the Weapon",
+          "help": "Off: the weapon shows only while attacking, as in the original game."
+        },
+        {
+          "label": "Walking Sway",
+          "help": "How much the weapon sways as you walk."
+        },
+        {
+          "label": "Adjusting Mode Key",
+          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
         }
       ],
       "keys": [],
