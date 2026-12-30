@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T07:08:21.480Z",
+  "updated": "2026-12-30T08:31:46.765Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -568,8 +568,8 @@
       "conflicts": [],
       "seen": {
         "commit": "4f49f63770a03c7da1426f4750e39d8be066f321",
-        "commit_etag": "W/\"db360d43df68f17d2fe9b699a67a92eecfabe7979e0a5720abfb380926cd5106\"",
-        "releases_etag": "W/\"e7c661c33f6d532785b1bb5baafb2a69ee29c14c1e1e1c8e4acf5747ce916c8d\""
+        "commit_etag": "W/\"8b88f833237258d9b5e293311db233729846f7c60ec8e6a2fb0db1b25c981685\"",
+        "releases_etag": "W/\"c7d546b25129d5c1be032713f67dadef025defa032ddfb77175fd6a044a45fb6\""
       }
     },
     {
@@ -582,8 +582,8 @@
       "conflicts": [],
       "seen": {
         "commit": "9e1aa34f9155dbbfbd13b29e144f112a017df387",
-        "commit_etag": "W/\"753371e66ca4efd572139db809f43768fb820a12d40771e986e6addf336d6fc3\"",
-        "releases_etag": "W/\"4dbe682af92fab2a6f28d22ed0df7c466d3a5713cc468b09187ef8551861ca4a\""
+        "commit_etag": "W/\"6d1e0ea37890d2070c9ed8513ff9bfc4fc6433dc479032e93854671a298e5082\"",
+        "releases_etag": "W/\"507b2428a47cb6c9653a2ad75ae8f00eea43e8e67c5c14c9c0ac2fb78d4ba35b\""
       }
     },
     {
@@ -596,8 +596,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"aa29c3df71b656e63adcab20327dbe22188c84e4ae0d9a482d64a92f451f4151\"",
-        "releases_etag": "W/\"26ff371a382227944c8f1aaa9e6f2b1806cfcda4a3618be1739626bbb0b5f483\""
+        "commit_etag": "W/\"3ae81e5acf9056cca524c846d2c1f3b105b6a2d9e7053e9bf2e67227018f5cd0\"",
+        "releases_etag": "W/\"e57177a8f72ef1a1bb3ea4cf1bea4d1ec668dbac1e20ca705fef30b624466694\""
       }
     },
     {
@@ -610,8 +610,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"f7077d61521f7dffac796aa8f1a59c851b82d52ddcc96cd93a93045d2cd0355a\"",
-        "releases_etag": "W/\"2c18c10f004620601742fcda20e6320c93366a20e27669584d1655204907ace0\""
+        "commit_etag": "W/\"1b9560a47b83c8bda2f01e1b61df74e48cbd2dab0cd2bded0d444063d87a5a50\"",
+        "releases_etag": "W/\"5ca9bc7f8869483477bcf858a5c52ca569510ec830ccc7b4ef47186769c0f27f\""
       }
     },
     {
@@ -627,8 +627,8 @@
       "conflicts": [],
       "seen": {
         "commit": "74f244da4d4c8a365366c8c41a99260dbff46a66",
-        "commit_etag": "W/\"93f3d37ddb917048d908fe150cebcc9af30270f51743dd0c03068659a5f870d9\"",
-        "releases_etag": "W/\"21c6547257e2241942684ee93b680992c9b6790ba34545f471778fac9a07adff\""
+        "commit_etag": "W/\"9eae3d129b95a3c55b16822e8238068b560b27df8e09df732f9bccc02c109311\"",
+        "releases_etag": "W/\"51065dc5c2e3d9a9f4d095cb0af050d7bd5e7353bc6a4398cffd10e608ffbd63\""
       }
     },
     {
@@ -653,12 +653,112 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"eda5e03071e08cb3ecc5f5d1e4c98e1281a5585d89637b4db90f7ec5f9e406fb\"",
-        "releases_etag": "W/\"f01b9b5cada9d536b2256abbbac38105086e191d2bc684665fb7194627211971\""
+        "commit_etag": "W/\"b286183dd0c60d7373e55ff67f6d9d8ce152d059a6d782d9e2f552a15efc08e8\"",
+        "releases_etag": "W/\"503c8047f24569857f10bbdb093a98f359a6ef78fabd080e7fee7a283c799b82\""
       }
     }
   ],
   "checked": [
+    {
+      "key": "holyland:962705306:2026-12-29T04:10:55Z@kf4-visible-weapon-1.1.zip",
+      "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
+      "install_as": "folder",
+      "folder": "kf4-visible-weapon",
+      "game_mod_id": "kf4-visible-weapon",
+      "hasCode": true,
+      "name": "Visible Weapon",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Show the Weapon",
+          "help": "Off: the weapon shows only while attacking, as in the original game."
+        },
+        {
+          "label": "Walking Sway",
+          "help": "How much the weapon sways as you walk."
+        },
+        {
+          "label": "Adjusting Mode Key",
+          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
+      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
+      "install_as": "zip",
+      "folder": "rurufon-outfits",
+      "game_mod_id": "rurufon-outfits",
+      "hasCode": true,
+      "name": "Rurufon Outfits",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Outfit",
+          "help": "Changes once you are in play. Seen when Zeptar starts again."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
+      "hasCode": true,
+      "name": "Movement Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "install_as": "folder",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
     {
       "key": "holyland:962053051:2026-12-29T01:38:01Z@kf4-menu-keys-1.0.zip",
       "sha256": "0130a06394c0f7258e43aa00d7cf2b10a609e7037f5b38dac066d52db2b286c6",
@@ -716,106 +816,6 @@
           "default_key": "E"
         }
       ],
-      "problems": []
-    },
-    {
-      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
-      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
-      "install_as": "folder",
-      "folder": "kf4-move-speed",
-      "game_mod_id": "kf4-move-speed",
-      "hasCode": true,
-      "name": "Movement Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: walking and running as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Walk Speed",
-          "help": "How fast you walk."
-        },
-        {
-          "label": "Run Speed",
-          "help": "How fast you run, on top of running's own 1.6x."
-        },
-        {
-          "label": "Also in Water",
-          "help": "Off: wading, swimming and slow ground stay at the original speed."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
-      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
-      "install_as": "zip",
-      "folder": "rurufon-outfits",
-      "game_mod_id": "rurufon-outfits",
-      "hasCode": true,
-      "name": "Rurufon Outfits",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Outfit",
-          "help": "Changes once you are in play. Seen when Zeptar starts again."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
-      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
-      "install_as": "folder",
-      "folder": "kf4-swing-speed",
-      "game_mod_id": "kf4-swing-speed",
-      "hasCode": true,
-      "name": "Swing Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Swing Speed",
-          "help": "How fast the swing animation plays."
-        },
-        {
-          "label": "Gauge Recovery",
-          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:962705306:2026-12-29T04:10:55Z@kf4-visible-weapon-1.1.zip",
-      "sha256": "e02e4f10d609c8d998f739588ce659c757fd991f635474f04427a68b531fe8fe",
-      "install_as": "folder",
-      "folder": "kf4-visible-weapon",
-      "game_mod_id": "kf4-visible-weapon",
-      "hasCode": true,
-      "name": "Visible Weapon",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Show the Weapon",
-          "help": "Off: the weapon shows only while attacking, as in the original game."
-        },
-        {
-          "label": "Walking Sway",
-          "help": "How much the weapon sways as you walk."
-        },
-        {
-          "label": "Adjusting Mode Key",
-          "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
-        }
-      ],
-      "keys": [],
       "problems": []
     },
     {
