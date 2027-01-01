@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T01:33:01.122Z",
+  "updated": "2027-01-01T09:31:40.750Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -568,8 +568,8 @@
       "conflicts": [],
       "seen": {
         "commit": "4f49f63770a03c7da1426f4750e39d8be066f321",
-        "commit_etag": "W/\"b675140fbb8b3103830251c51166572261181ec05357b65f2245c1a72e22929e\"",
-        "releases_etag": "W/\"73a142e3b1db2c7f429c29b0fac8111c74052afbc85a4f11f675b3e800bb28c1\""
+        "commit_etag": "W/\"3c042b4545a12fe6a77093cf55fa3ef7c90c4f803235d6ec58e31d629242be9d\"",
+        "releases_etag": "W/\"aa38b1e6100f4ef98f72d4d6861d2889c5d9e6b502944e00ad56f10258a6ddaf\""
       }
     },
     {
@@ -582,8 +582,8 @@
       "conflicts": [],
       "seen": {
         "commit": "9e1aa34f9155dbbfbd13b29e144f112a017df387",
-        "commit_etag": "W/\"829abdf76f7eb205d6685ef840167d6d46b576fa15a8680fe45159f8e0f5163e\"",
-        "releases_etag": "W/\"ba593c8972f52693fb54f9d82a7f2bd1b5e6ff5bdec52c0fbe4b8f0fda120b24\""
+        "commit_etag": "W/\"b3403da0f9ecd21e2e19990036720a7d416a588fa7c9dab993f4138840afbbe8\"",
+        "releases_etag": "W/\"e128fa1391aa8c756276733540a6e97e9c5fb6e9ca06dd6adfb38ffc973583b8\""
       }
     },
     {
@@ -596,8 +596,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"91098c3efc1bb72b929b187cd29186b7882c45ce254d1165f43dea169acbe1f3\"",
-        "releases_etag": "W/\"167c63d04bec25cffadd439066440e72a328494ecc9074286669607492f734fd\""
+        "commit_etag": "W/\"da723e455ef20ceb5c088a2bb1951c27a60bcf5b71fe52bb26ddf3c99ab76cfb\"",
+        "releases_etag": "W/\"3a51821090149a212d4b75a1bb52894feaf20cb885cb21e772e8a3b9b581d070\""
       }
     },
     {
@@ -610,8 +610,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"02152e68438af6bff3356966387a5847213a5d77675803bcf11278b468864f8e\"",
-        "releases_etag": "W/\"82bb6c4b33ffaab0f5269e4b5e1ff96e834157c11d7cd97800082971e9ec170b\""
+        "commit_etag": "W/\"91c69952be3caa643f84567ca0ee62658efb486df68a6cc5d0d1a917ac933aa4\"",
+        "releases_etag": "W/\"5809ea8e62603cde2c94060bba541c28d2efbd2e594e6f0b5620890e8db24c67\""
       }
     },
     {
@@ -627,8 +627,8 @@
       "conflicts": [],
       "seen": {
         "commit": "74f244da4d4c8a365366c8c41a99260dbff46a66",
-        "commit_etag": "W/\"24039f725cf0af14a2dcb1ed434873e36122ad4f57798d72129abad89c3dbab4\"",
-        "releases_etag": "W/\"f74f108682d2f83c66dea49e0fda8d2f6de0425e8082dfa42beaab3377beda9c\""
+        "commit_etag": "W/\"9615eadb31afdd43f68c66c4bcfb8c18e2f4c448e421f3363d650799c15bd85e\"",
+        "releases_etag": "W/\"05ec3514c14dc88f01ea238a36caa0fddbd64738b7b8a05eba40d26f2ed07e59\""
       }
     },
     {
@@ -653,8 +653,8 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"ab3c547c64efd9055ddfcafbc11c5b565f7af34e15d13d25f7400a351d45cbe0\"",
-        "releases_etag": "W/\"704c54665df4dada786a5f29c4d55033e174bc87287ffdf40827359184332cff\""
+        "commit_etag": "W/\"e572c58a97beb8b02a00a9e9674ec8bb4db3647022338e0a86e42921d477f90f\"",
+        "releases_etag": "W/\"d45b52581a1473431b4a300ef11625e5ef46905d359596863805ac0c37bbb221\""
       }
     }
   ],
@@ -680,24 +680,6 @@
         {
           "label": "Adjusting Mode Key",
           "help": "Opens and closes the adjusting mode during play. It is a list because Holyland has only 16 keys for all mods together."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
-      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
-      "install_as": "zip",
-      "folder": "rurufon-outfits",
-      "game_mod_id": "rurufon-outfits",
-      "hasCode": true,
-      "name": "Rurufon Outfits",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Outfit",
-          "help": "Changes once you are in play. Seen when Zeptar starts again."
         }
       ],
       "keys": [],
@@ -763,6 +745,32 @@
       "problems": []
     },
     {
+      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
+      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
+      "install_as": "folder",
+      "folder": "kf4-swing-speed",
+      "game_mod_id": "kf4-swing-speed",
+      "hasCode": true,
+      "name": "Swing Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Swing Speed",
+          "help": "How fast the swing animation plays."
+        },
+        {
+          "label": "Gauge Recovery",
+          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+        }
+      ],
+      "keys": [],
+      "problems": []
+    },
+    {
       "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
       "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
       "install_as": "folder",
@@ -793,26 +801,18 @@
       "problems": []
     },
     {
-      "key": "holyland:865182117:2026-12-11T11:53:51Z@kf4-swing-speed-1.0.0.zip",
-      "sha256": "d012314c86740a832d2f43d714f5396869620be0c7ac905b9a0b8b8db3fc120a",
-      "install_as": "folder",
-      "folder": "kf4-swing-speed",
-      "game_mod_id": "kf4-swing-speed",
+      "key": "zeptar:929648702:2026-12-23T18:15:20Z@rurufon-outfits.stmod",
+      "sha256": "3d9b74be4df6f0e55013d9a4d5c68fa505306f8b5f9e600880423ed9d2365da8",
+      "install_as": "zip",
+      "folder": "rurufon-outfits",
+      "game_mod_id": "rurufon-outfits",
       "hasCode": true,
-      "name": "Swing Speed",
+      "name": "Rurufon Outfits",
       "requires": [],
       "settings": [
         {
-          "label": "Enabled",
-          "help": "Off: swings and the gauge as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Swing Speed",
-          "help": "How fast the swing animation plays."
-        },
-        {
-          "label": "Gauge Recovery",
-          "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
+          "label": "Outfit",
+          "help": "Changes once you are in play. Seen when Zeptar starts again."
         }
       ],
       "keys": [],
