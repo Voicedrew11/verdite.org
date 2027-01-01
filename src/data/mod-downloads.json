@@ -271,6 +271,20 @@
         "holyland/kf4-retranslation": 53,
         "holyland/kf4-signs": 83
       }
+    },
+    {
+      "date": "2027-01-01",
+      "totals": {
+        "holyland/kf4-visible-weapon": 21,
+        "holyland/kf4-menu-keys": 8,
+        "zeptar/rurufon-outfits": 13,
+        "holyland/kf4-swing-speed": 51,
+        "holyland/kf4-move-speed": 48,
+        "holyland/kf4-journal": 180,
+        "holyland/kf4-modern-menus": 194,
+        "holyland/kf4-retranslation": 56,
+        "holyland/kf4-signs": 84
+      }
     }
   ]
 }
