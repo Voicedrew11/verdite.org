@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T23:59:06.686Z",
+  "updated": "2027-01-02T05:53:20.091Z",
   "mods": [
     {
       "id": "kf4-journal",
@@ -568,8 +568,8 @@
       "conflicts": [],
       "seen": {
         "commit": "4f49f63770a03c7da1426f4750e39d8be066f321",
-        "commit_etag": "W/\"542f8a8dacb1a523b7923e4e0bd7dbaa9f8ee103388f65117894037fb146e09c\"",
-        "releases_etag": "W/\"ee5b1992a7024d63b2ec55d340f4db8a7f292a7204eb98306503347eeefb55ef\""
+        "commit_etag": "W/\"65e10396f0aa4bb9539f77bd25f537f5bd9efd45a70f4c9a1fececc60a3bdd31\"",
+        "releases_etag": "W/\"f11e9024a8aec3a6875f81b41cc9d663798988bcbb35d514c22989e1ad652f49\""
       }
     },
     {
@@ -582,8 +582,8 @@
       "conflicts": [],
       "seen": {
         "commit": "9e1aa34f9155dbbfbd13b29e144f112a017df387",
-        "commit_etag": "W/\"fd79d013fd27c44af4d995cd664b38e8e71e863a4d8004e949629ca8c1ced413\"",
-        "releases_etag": "W/\"280b0462c2c7491d8a8639bf46de6a9f63cb2fe57c946c853c05c93a7b3b57e7\""
+        "commit_etag": "W/\"125314cfdcc0e3f46e427485381933433a91cedc7c4db716d15b088cca48b595\"",
+        "releases_etag": "W/\"63dfb0aac58e2b810e98ed9985e12e4364d1e5be09dc04b8ee253f1832dbd017\""
       }
     },
     {
@@ -596,8 +596,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e41b239e3c7fe44ea893a661003410067cf88500",
-        "commit_etag": "W/\"3c2b4746f5a23e9926fb2029e33020f552c1733a557473117c190de067c68906\"",
-        "releases_etag": "W/\"c820e3ec2116e441df6d40d436381df0aa92ceddf06cffdb9555a8827118fe9e\""
+        "commit_etag": "W/\"be290861e742ab61b55b4c6c3de18b716bf476c6d6b2fdcb5143fe59078b7946\"",
+        "releases_etag": "W/\"a5327534d7c31ca63667a05af8aabd37a7f854d5f2b33b7a5b52a37a3523ef06\""
       }
     },
     {
@@ -610,8 +610,8 @@
       "conflicts": [],
       "seen": {
         "commit": "e8337386f0d0b710b6b984f2454a3ed656f9a059",
-        "commit_etag": "W/\"fed2b0e7841ed03eb2ed2fb9b5f7e9a9d9aa40a66a64e2e3d122f26d8729458e\"",
-        "releases_etag": "W/\"cc8b2434e212c71eb91622833823ec396571a4f1c1b4825f284dcf4e66eb3ffc\""
+        "commit_etag": "W/\"c88ec751aca130e0012a9753ba6ef77f023b563a93b5024691df3b46813496a2\"",
+        "releases_etag": "W/\"0cbcc8b8f78c1fb86b51dfc91f7f1b9e00de0b8fa711f2429cab024d8e577b00\""
       }
     },
     {
@@ -627,8 +627,8 @@
       "conflicts": [],
       "seen": {
         "commit": "74f244da4d4c8a365366c8c41a99260dbff46a66",
-        "commit_etag": "W/\"f125da3e3499f4c3ff1d1c72c92889d39b0c6a051936c379c472770aba61b08f\"",
-        "releases_etag": "W/\"6b8f7663597008b3efc5f7f63a8612f0824f0dc64acc18503a1e2236a4fda7d7\""
+        "commit_etag": "W/\"9ae03776611999ecff4c7eea029f34a9b496b5455b423b5fa8f405b981675433\"",
+        "releases_etag": "W/\"6df4c6decfbb71f8bc7ded7c0de6a9e769c9050d400ae173158734e8ac489774\""
       }
     },
     {
@@ -653,8 +653,8 @@
       "conflicts": [],
       "seen": {
         "commit": "092a782208a7b4f9cebfef6ca8367c257b22b29d",
-        "commit_etag": "W/\"67e1c5e2fe6a31c8c5e306112d53cc2bdd73e9cbed021d2c4c3c3b4a1be64d71\"",
-        "releases_etag": "W/\"bf692af2fcb885227b64449121ab58d3800f450639be815ae24c4dece9d6eaa0\""
+        "commit_etag": "W/\"03e107ae9742bef7c9fbb9e762e28809beee4fe2baee943597c2540b8faeb9bf\"",
+        "releases_etag": "W/\"75adbddbb5bd192012bdc9941c3939378387270f44e359e3cea7ab5624d5fcf0\""
       }
     }
   ],
@@ -706,36 +706,6 @@
         {
           "label": "Gauge Recovery",
           "help": "How fast the attack gauge refills after a swing, including the wait before it starts."
-        }
-      ],
-      "keys": [],
-      "problems": []
-    },
-    {
-      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
-      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
-      "install_as": "folder",
-      "folder": "kf4-move-speed",
-      "game_mod_id": "kf4-move-speed",
-      "hasCode": true,
-      "name": "Movement Speed",
-      "requires": [],
-      "settings": [
-        {
-          "label": "Enabled",
-          "help": "Off: walking and running as in the original game. Takes effect at once."
-        },
-        {
-          "label": "Walk Speed",
-          "help": "How fast you walk."
-        },
-        {
-          "label": "Run Speed",
-          "help": "How fast you run, on top of running's own 1.6x."
-        },
-        {
-          "label": "Also in Water",
-          "help": "Off: wading, swimming and slow ground stay at the original speed."
         }
       ],
       "keys": [],
@@ -798,6 +768,36 @@
           "default_key": "E"
         }
       ],
+      "problems": []
+    },
+    {
+      "key": "holyland:865182971:2026-12-11T11:54:06Z@kf4-move-speed-1.0.0.zip",
+      "sha256": "6187a93be8375f85d7bad738dae501d802a20258fcb93d92edced139c9ff1bab",
+      "install_as": "folder",
+      "folder": "kf4-move-speed",
+      "game_mod_id": "kf4-move-speed",
+      "hasCode": true,
+      "name": "Movement Speed",
+      "requires": [],
+      "settings": [
+        {
+          "label": "Enabled",
+          "help": "Off: walking and running as in the original game. Takes effect at once."
+        },
+        {
+          "label": "Walk Speed",
+          "help": "How fast you walk."
+        },
+        {
+          "label": "Run Speed",
+          "help": "How fast you run, on top of running's own 1.6x."
+        },
+        {
+          "label": "Also in Water",
+          "help": "Off: wading, swimming and slow ground stay at the original speed."
+        }
+      ],
+      "keys": [],
       "problems": []
     },
     {
